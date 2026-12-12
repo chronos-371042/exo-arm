@@ -153,9 +153,54 @@ def bci_session(profile, seconds: float = 180.0, seed: int = 11, artefacts: bool
     }
 
 
+def _stop_trial(s: ExoArmSystem, t_before: float) -> dict:
+    s.run(t_before)
+    v0 = float(np.degrees(np.max(np.abs(s.telemetry.joint.qd))))
+    q_press = np.asarray(s.telemetry.joint.q, float).copy()
+    s.press_stop()
+    s.run(1.5)
+    st = s.metrics.stops[-1] if s.metrics.stops else {}
+    dist = float(np.degrees(np.max(np.abs(np.asarray(s.telemetry.joint.q) - q_press))))
+    return {"speed_at_stop_deg_s": v0, "stop_distance_deg": dist, **{k2: st.get(k2) for k2 in ("t_first_stop_cmd", "t_cmd_zero", "t_still")},
+            "state": s.sup.state.value}
+
+
+def _fast_move(s: ExoArmSystem, sign: float) -> bool:
+    """A long sweep (~100 deg base yaw) planned at full joint speed through the normal
+    planner -> authorize_plan -> executor path (manual source)."""
+    from exoarm.autonomy.planner import ActionCandidate, Waypoint
+    q0 = np.asarray(s.telemetry.joint.q, float)
+    p0 = s.kin.fk(q0)
+    a = np.radians(100.0) * sign
+    R = np.array([[np.cos(a), -np.sin(a), 0], [np.sin(a), np.cos(a), 0], [0, 0, 1]])
+    cand = ActionCandidate(RC.MOVE_LEFT if sign > 0 else RC.MOVE_RIGHT, [Waypoint(R @ p0, 1.0, "sweep")])
+    plan = s.planner.plan(cand, q0, 1.0, vmax_scale=1.0)
+    if plan is None:
+        return False
+    s.sup.manual_input()
+    ok, _ = s.executor.submit(plan, CommandSource.MANUAL)
+    return ok
+
+
+def _summ(res: list[dict]) -> dict:
+    arr = lambda k: np.array([r[k] for r in res if r[k] is not None], float)  # noqa: E731
+    v = arr("speed_at_stop_deg_s")
+    return {"n": len(res),
+            "speed_at_stop_deg_s": {"min": float(v.min()), "median": float(np.median(v)), "max": float(v.max())},
+            "first_stop_command_ms_max": 1000 * float(arr("t_first_stop_cmd").max()),
+            "commanded_zero_velocity_ms_mean": 1000 * float(arr("t_cmd_zero").mean()),
+            "commanded_zero_velocity_ms_max": 1000 * float(arr("t_cmd_zero").max()),
+            "arm_still_ms_mean": 1000 * float(arr("t_still").mean()),
+            "arm_still_ms_max": 1000 * float(arr("t_still").max()),
+            "stop_distance_deg_max": float(arr("stop_distance_deg").max()),
+            "all_latched_estop": all(r["state"] == "ESTOP" for r in res)}
+
+
 def stop_campaign(n: int = 20, seed: int = 0) -> dict:
+    """Stop-input response. 'task' trials stop ordinary planner motions (steps, grasp approach);
+    'fast' trials stop a full-speed ~100 deg sweep at random times."""
     rng = np.random.default_rng(seed)
-    res = []
+    task, fast = [], []
     for k in range(n):
         s = ExoArmSystem()
         s.planner.goals.set_goals({})
@@ -163,22 +208,18 @@ def stop_campaign(n: int = 20, seed: int = 0) -> dict:
         s.sup.arm(); s.sup.activate()
         # GRASP = long approach motion, so the stop hits the arm at a range of speeds
         s.manual([RC.GRASP, RC.MOVE_LEFT, RC.GRASP, RC.EXTEND][k % 4])
-        s.run(float(rng.uniform(0.2, 1.2)))
-        v0 = float(np.degrees(np.max(np.abs(s.telemetry.joint.qd))))
-        s.press_stop()
-        s.run(1.5)
-        st = s.metrics.stops[-1] if s.metrics.stops else {}
-        res.append({"speed_at_stop_deg_s": v0, **{k2: st.get(k2) for k2 in ("t_first_stop_cmd", "t_cmd_zero", "t_still")},
-                    "state": s.sup.state.value})
-    arr = lambda k: np.array([r[k] for r in res if r[k] is not None], float)
-    v = arr("speed_at_stop_deg_s")
-    return {"n": n, "speed_at_stop_deg_s": {"min": float(v.min()), "median": float(np.median(v)), "max": float(v.max())},
-            "first_stop_command_ms_max": 1000 * float(arr("t_first_stop_cmd").max()),
-            "commanded_zero_velocity_ms_mean": 1000 * float(arr("t_cmd_zero").mean()),
-            "commanded_zero_velocity_ms_max": 1000 * float(arr("t_cmd_zero").max()),
-            "arm_still_ms_mean": 1000 * float(arr("t_still").mean()),
-            "arm_still_ms_max": 1000 * float(arr("t_still").max()),
-            "all_latched_estop": all(r["state"] == "ESTOP" for r in res), "trials": res}
+        task.append(_stop_trial(s, float(rng.uniform(0.2, 1.2))))
+    for k in range(n):
+        s = ExoArmSystem()
+        s.planner.goals.set_goals({})
+        s.run(0.05)
+        s.sup.arm(); s.sup.activate()
+        if not _fast_move(s, 1.0 if k % 2 else -1.0):
+            raise RuntimeError("fast sweep could not be planned")
+        fast.append(_stop_trial(s, float(rng.uniform(0.3, 1.5))))
+    out = {"task_motions": _summ(task), "fast_sweeps": _summ(fast), "trials": {"task": task, "fast": fast}}
+    out["all_latched_estop"] = out["task_motions"]["all_latched_estop"] and out["fast_sweeps"]["all_latched_estop"]
+    return out
 
 
 def fault_campaign() -> list[dict]:

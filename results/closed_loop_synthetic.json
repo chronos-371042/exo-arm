@@ -1,0 +1,716 @@
+{
+ "origin": "synthetic",
+ "note": "SYNTHETIC EEG + simulated arm. Decoding numbers here do not indicate real-EEG performance.",
+ "calibration_cv": {
+  "classification": {
+   "n": 199,
+   "accuracy": 0.7537688442211056,
+   "balanced_accuracy": 0.74915611814346,
+   "f1_macro": 0.7595021192124042,
+   "confusion_matrix": [
+    [
+     63,
+     7,
+     9
+    ],
+    [
+     13,
+     47,
+     0
+    ],
+    [
+     20,
+     0,
+     40
+    ]
+   ],
+   "classes": [
+    "rest",
+    "left_hand",
+    "right_hand"
+   ],
+   "chance_level": 0.3333333333333333
+  },
+  "with_rejection": {
+   "n": 199,
+   "rejection_rate": 0.4120603015075377,
+   "accuracy_accepted": 0.8547008547008547,
+   "false_action_rate": 0.020100502512562814,
+   "rest_false_positive_rate": 0.05063291139240506,
+   "rest_windows": 79
+  },
+  "origin": "synthetic",
+  "n_splits": 5
+ },
+ "bci_session": {
+  "origin": "synthetic",
+  "duration_s": 180,
+  "session": 0,
+  "run": 1,
+  "pipeline": "rc_tangent_space_lr",
+  "adaptation": null,
+  "reject_reasons": {
+   "low confidence": 182,
+   "quality": 81,
+   "out-of-distribution": 3
+  },
+  "state_transitions": [
+   [
+    3.0,
+    "DISARMED",
+    "READY",
+    "armed"
+   ],
+   [
+    3.0,
+    "READY",
+    "ACTIVE",
+    "activated"
+   ],
+   [
+    66.01,
+    "ACTIVE",
+    "READY",
+    "signal quality degraded > 2 s"
+   ],
+   [
+    73.26,
+    "READY",
+    "ACTIVE",
+    "operator re-activation after quality recovered"
+   ],
+   [
+    121.5,
+    "ACTIVE",
+    "READY",
+    "signal quality degraded > 2 s"
+   ],
+   [
+    129.26,
+    "READY",
+    "ACTIVE",
+    "operator re-activation after quality recovered"
+   ]
+  ],
+  "decisions": 720,
+  "rejection_rate": 0.36944444444444446,
+  "decoder_latency_ms_mean": 1.7675118294492778,
+  "decoder_latency_ms_p95": 1.989792101085186,
+  "bci_commands_correct": 32,
+  "bci_commands_wrong_direction": 0,
+  "bci_commands_during_rest": 2,
+  "false_actions_in_rest_per_min": 3.5189864361440972,
+  "control_latency_ms_mean": 0.0,
+  "control_latency_ms_max": 0.0,
+  "motion_onset_latency_ms_mean": 51.76470588234776,
+  "tracking_error_deg_mean": 0.2963023599329758,
+  "tracking_error_deg_p99": 2.2404094006098503,
+  "ee_tracking_error_mm_p99": 20.803345454839366,
+  "loop_compute_ms_mean": 0.3336537586362229,
+  "loop_compute_ms_p99": 2.58727722801267,
+  "realtime_factor": 29.646469966538355,
+  "cpu_percent_one_core": 100.0,
+  "rss_mb": 501.203125,
+  "final_state": "ACTIVE",
+  "operator_reactivations": [
+   73.26,
+   129.26
+  ]
+ },
+ "bci_session_cross_session": {
+  "origin": "synthetic",
+  "duration_s": 180,
+  "session": 1,
+  "run": 1,
+  "pipeline": "rc_tangent_space_lr",
+  "adaptation": null,
+  "reject_reasons": {
+   "out-of-distribution": 680,
+   "quality": 40
+  },
+  "state_transitions": [
+   [
+    3.0,
+    "DISARMED",
+    "READY",
+    "armed"
+   ],
+   [
+    3.0,
+    "READY",
+    "ACTIVE",
+    "activated"
+   ],
+   [
+    96.5,
+    "ACTIVE",
+    "READY",
+    "signal quality degraded > 2 s"
+   ],
+   [
+    100.75,
+    "READY",
+    "ACTIVE",
+    "operator re-activation after quality recovered"
+   ],
+   [
+    114.0,
+    "ACTIVE",
+    "READY",
+    "signal quality degraded > 2 s"
+   ],
+   [
+    117.0,
+    "READY",
+    "ACTIVE",
+    "operator re-activation after quality recovered"
+   ],
+   [
+    176.01,
+    "ACTIVE",
+    "READY",
+    "signal quality degraded > 2 s"
+   ],
+   [
+    180.77,
+    "READY",
+    "ACTIVE",
+    "operator re-activation after quality recovered"
+   ]
+  ],
+  "decisions": 720,
+  "rejection_rate": 1.0,
+  "decoder_latency_ms_mean": 1.8077006278973486,
+  "decoder_latency_ms_p95": 1.9590866751968858,
+  "bci_commands_correct": 0,
+  "bci_commands_wrong_direction": 0,
+  "bci_commands_during_rest": 0,
+  "false_actions_in_rest_per_min": 0.0,
+  "control_latency_ms_mean": null,
+  "control_latency_ms_max": null,
+  "motion_onset_latency_ms_mean": null,
+  "tracking_error_deg_mean": null,
+  "tracking_error_deg_p99": null,
+  "ee_tracking_error_mm_p99": null,
+  "loop_compute_ms_mean": 0.2776402960750249,
+  "loop_compute_ms_p99": 2.129881791770457,
+  "realtime_factor": 35.68202144920824,
+  "cpu_percent_one_core": 100.0,
+  "rss_mb": 514.828125,
+  "final_state": "ACTIVE",
+  "operator_reactivations": [
+   100.75,
+   117.0,
+   180.77
+  ]
+ },
+ "bci_session_cross_session_adapted": {
+  "origin": "synthetic",
+  "duration_s": 180,
+  "session": 1,
+  "run": 1,
+  "pipeline": "rc_tangent_space_lr",
+  "adaptation": {
+   "state": "done",
+   "seconds": 60.0,
+   "n_windows": 60,
+   "duration_s": 62.25
+  },
+  "reject_reasons": {
+   "low confidence": 218,
+   "quality": 35,
+   "out-of-distribution": 28
+  },
+  "state_transitions": [
+   [
+    183.0,
+    "DISARMED",
+    "READY",
+    "armed"
+   ],
+   [
+    183.0,
+    "READY",
+    "ACTIVE",
+    "activated"
+   ]
+  ],
+  "decisions": 720,
+  "rejection_rate": 0.3902777777777778,
+  "decoder_latency_ms_mean": 1.8508119754389756,
+  "decoder_latency_ms_p95": 2.01023374684155,
+  "bci_commands_correct": 44,
+  "bci_commands_wrong_direction": 1,
+  "bci_commands_during_rest": 0,
+  "false_actions_in_rest_per_min": 0.0,
+  "control_latency_ms_mean": 0.0,
+  "control_latency_ms_max": 0.0,
+  "motion_onset_latency_ms_mean": 59.55555555550139,
+  "tracking_error_deg_mean": 0.3026334081841549,
+  "tracking_error_deg_p99": 2.2251453285936518,
+  "ee_tracking_error_mm_p99": 20.640863988333574,
+  "loop_compute_ms_mean": 0.30329298238287944,
+  "loop_compute_ms_p99": 2.1703345142304897,
+  "realtime_factor": 27.84790087631956,
+  "cpu_percent_one_core": 100.0,
+  "rss_mb": 445.578125,
+  "final_state": "ACTIVE",
+  "operator_reactivations": []
+ },
+ "stop_response": {
+  "task_motions": {
+   "n": 20,
+   "speed_at_stop_deg_s": {
+    "min": 3.702135984156451e-05,
+    "median": 12.72898462034013,
+    "max": 29.963471753919258
+   },
+   "first_stop_command_ms_max": 0.0,
+   "commanded_zero_velocity_ms_mean": 16.500000000000014,
+   "commanded_zero_velocity_ms_max": 50.00000000000004,
+   "arm_still_ms_mean": 47.50000000000004,
+   "arm_still_ms_max": 160.00000000000014,
+   "stop_distance_deg_max": 0.8044501241328239,
+   "all_latched_estop": true
+  },
+  "fast_sweeps": {
+   "n": 20,
+   "speed_at_stop_deg_s": {
+    "min": 0.6887734037832022,
+    "median": 88.71486040485082,
+    "max": 89.66987677051972
+   },
+   "first_stop_command_ms_max": 0.0,
+   "commanded_zero_velocity_ms_mean": 114.50000000000011,
+   "commanded_zero_velocity_ms_max": 140.0000000000001,
+   "arm_still_ms_mean": 227.00000000000023,
+   "arm_still_ms_max": 280.0000000000002,
+   "stop_distance_deg_max": 6.789847421396543,
+   "all_latched_estop": true
+  },
+  "trials": {
+   "task": [
+    {
+     "speed_at_stop_deg_s": 22.278682415841796,
+     "stop_distance_deg": 0.4011524504805604,
+     "t_first_stop_cmd": 0.0,
+     "t_cmd_zero": 0.030000000000000027,
+     "t_still": 0.14000000000000012,
+     "state": "ESTOP"
+    },
+    {
+     "speed_at_stop_deg_s": 7.0187446202431385,
+     "stop_distance_deg": 0.005689280515408128,
+     "t_first_stop_cmd": 0.0,
+     "t_cmd_zero": 0.010000000000000009,
+     "t_still": 0.020000000000000018,
+     "state": "ESTOP"
+    },
+    {
+     "speed_at_stop_deg_s": 15.52729757990203,
+     "stop_distance_deg": 0.2580049263428275,
+     "t_first_stop_cmd": 0.0,
+     "t_cmd_zero": 0.020000000000000018,
+     "t_still": 0.030000000000000027,
+     "state": "ESTOP"
+    },
+    {
+     "speed_at_stop_deg_s": 14.056641689297765,
+     "stop_distance_deg": 0.22579667743563256,
+     "t_first_stop_cmd": 0.0,
+     "t_cmd_zero": 0.020000000000000018,
+     "t_still": 0.030000000000000027,
+     "state": "ESTOP"
+    },
+    {
+     "speed_at_stop_deg_s": 12.814248599695972,
+     "stop_distance_deg": 0.10889151483855912,
+     "t_first_stop_cmd": 0.0,
+     "t_cmd_zero": 0.020000000000000018,
+     "t_still": 0.10000000000000009,
+     "state": "ESTOP"
+    },
+    {
+     "speed_at_stop_deg_s": 6.273467414335241e-05,
+     "stop_distance_deg": 3.506027992699741e-06,
+     "t_first_stop_cmd": 0.0,
+     "t_cmd_zero": 0.0,
+     "t_still": 0.0,
+     "state": "ESTOP"
+    },
+    {
+     "speed_at_stop_deg_s": 23.723614458166587,
+     "stop_distance_deg": 0.45483213499520286,
+     "t_first_stop_cmd": 0.0,
+     "t_cmd_zero": 0.030000000000000027,
+     "t_still": 0.14000000000000012,
+     "state": "ESTOP"
+    },
+    {
+     "speed_at_stop_deg_s": 0.0033562538656837534,
+     "stop_distance_deg": 0.00019019373037246359,
+     "t_first_stop_cmd": 0.0,
+     "t_cmd_zero": 0.0,
+     "t_still": 0.0,
+     "state": "ESTOP"
+    },
+    {
+     "speed_at_stop_deg_s": 26.750854660710655,
+     "stop_distance_deg": 0.596842864507415,
+     "t_first_stop_cmd": 0.0,
+     "t_cmd_zero": 0.040000000000000036,
+     "t_still": 0.15000000000000013,
+     "state": "ESTOP"
+    },
+    {
+     "speed_at_stop_deg_s": 3.702135984156451e-05,
+     "stop_distance_deg": 2.068998204990801e-06,
+     "t_first_stop_cmd": 0.0,
+     "t_cmd_zero": 0.0,
+     "t_still": 0.0,
+     "state": "ESTOP"
+    },
+    {
+     "speed_at_stop_deg_s": 12.198530692301604,
+     "stop_distance_deg": 0.09319085146165011,
+     "t_first_stop_cmd": 0.0,
+     "t_cmd_zero": 0.010000000000000009,
+     "t_still": 0.020000000000000018,
+     "state": "ESTOP"
+    },
+    {
+     "speed_at_stop_deg_s": 12.643720640984288,
+     "stop_distance_deg": 0.18963378130126024,
+     "t_first_stop_cmd": 0.0,
+     "t_cmd_zero": 0.020000000000000018,
+     "t_still": 0.030000000000000027,
+     "state": "ESTOP"
+    },
+    {
+     "speed_at_stop_deg_s": 9.682018528026278,
+     "stop_distance_deg": 0.05461046208812758,
+     "t_first_stop_cmd": 0.0,
+     "t_cmd_zero": 0.010000000000000009,
+     "t_still": 0.020000000000000018,
+     "state": "ESTOP"
+    },
+    {
+     "speed_at_stop_deg_s": 14.99208562806891,
+     "stop_distance_deg": 0.24489873667500758,
+     "t_first_stop_cmd": 0.0,
+     "t_cmd_zero": 0.020000000000000018,
+     "t_still": 0.030000000000000027,
+     "state": "ESTOP"
+    },
+    {
+     "speed_at_stop_deg_s": 17.507235449891546,
+     "stop_distance_deg": 0.23239148931543724,
+     "t_first_stop_cmd": 0.0,
+     "t_cmd_zero": 0.020000000000000018,
+     "t_still": 0.030000000000000027,
+     "state": "ESTOP"
+    },
+    {
+     "speed_at_stop_deg_s": 18.389368137894163,
+     "stop_distance_deg": 0.25447640734470506,
+     "t_first_stop_cmd": 0.0,
+     "t_cmd_zero": 0.020000000000000018,
+     "t_still": 0.030000000000000027,
+     "state": "ESTOP"
+    },
+    {
+     "speed_at_stop_deg_s": 9.682018528026278,
+     "stop_distance_deg": 0.05461046208812758,
+     "t_first_stop_cmd": 0.0,
+     "t_cmd_zero": 0.010000000000000009,
+     "t_still": 0.020000000000000018,
+     "state": "ESTOP"
+    },
+    {
+     "speed_at_stop_deg_s": 0.041930820412165545,
+     "stop_distance_deg": 0.0023432313314673933,
+     "t_first_stop_cmd": 0.0,
+     "t_cmd_zero": 0.0,
+     "t_still": 0.0,
+     "state": "ESTOP"
+    },
+    {
+     "speed_at_stop_deg_s": 29.963471753919258,
+     "stop_distance_deg": 0.8044501241328239,
+     "t_first_stop_cmd": 0.0,
+     "t_cmd_zero": 0.050000000000000044,
+     "t_still": 0.16000000000000014,
+     "state": "ESTOP"
+    },
+    {
+     "speed_at_stop_deg_s": 0.899008594359944,
+     "stop_distance_deg": 0.03372835699495455,
+     "t_first_stop_cmd": 0.0,
+     "t_cmd_zero": 0.0,
+     "t_still": 0.0,
+     "state": "ESTOP"
+    }
+   ],
+   "fast": [
+    {
+     "speed_at_stop_deg_s": 74.09043525916236,
+     "stop_distance_deg": 5.028995603288931,
+     "t_first_stop_cmd": 0.0,
+     "t_cmd_zero": 0.12000000000000005,
+     "t_still": 0.25000000000000017,
+     "state": "ESTOP"
+    },
+    {
+     "speed_at_stop_deg_s": 89.66987677051972,
+     "stop_distance_deg": 6.789847421396543,
+     "t_first_stop_cmd": 0.0,
+     "t_cmd_zero": 0.14000000000000012,
+     "t_still": 0.28000000000000025,
+     "state": "ESTOP"
+    },
+    {
+     "speed_at_stop_deg_s": 88.7131541567719,
+     "stop_distance_deg": 6.736533032281199,
+     "t_first_stop_cmd": 0.0,
+     "t_cmd_zero": 0.14000000000000012,
+     "t_still": 0.28000000000000025,
+     "state": "ESTOP"
+    },
+    {
+     "speed_at_stop_deg_s": 88.71486040485082,
+     "stop_distance_deg": 6.73654114319604,
+     "t_first_stop_cmd": 0.0,
+     "t_cmd_zero": 0.14000000000000012,
+     "t_still": 0.28000000000000025,
+     "state": "ESTOP"
+    },
+    {
+     "speed_at_stop_deg_s": 88.71317562344487,
+     "stop_distance_deg": 6.736534245995737,
+     "t_first_stop_cmd": 0.0,
+     "t_cmd_zero": 0.14000000000000012,
+     "t_still": 0.28000000000000025,
+     "state": "ESTOP"
+    },
+    {
+     "speed_at_stop_deg_s": 88.7357271208123,
+     "stop_distance_deg": 6.73676014322485,
+     "t_first_stop_cmd": 0.0,
+     "t_cmd_zero": 0.14000000000000012,
+     "t_still": 0.28000000000000025,
+     "state": "ESTOP"
+    },
+    {
+     "speed_at_stop_deg_s": 0.6887734037832022,
+     "stop_distance_deg": 0.12367234968971859,
+     "t_first_stop_cmd": 0.0,
+     "t_cmd_zero": 0.0,
+     "t_still": 0.050000000000000044,
+     "state": "ESTOP"
+    },
+    {
+     "speed_at_stop_deg_s": 5.4231723296172785,
+     "stop_distance_deg": 0.1021160913482168,
+     "t_first_stop_cmd": 0.0,
+     "t_cmd_zero": 0.0,
+     "t_still": 0.010000000000000009,
+     "state": "ESTOP"
+    },
+    {
+     "speed_at_stop_deg_s": 88.73142821660092,
+     "stop_distance_deg": 6.736517110540694,
+     "t_first_stop_cmd": 0.0,
+     "t_cmd_zero": 0.14000000000000012,
+     "t_still": 0.28000000000000025,
+     "state": "ESTOP"
+    },
+    {
+     "speed_at_stop_deg_s": 88.71486040485082,
+     "stop_distance_deg": 6.73654114319604,
+     "t_first_stop_cmd": 0.0,
+     "t_cmd_zero": 0.14000000000000012,
+     "t_still": 0.28000000000000025,
+     "state": "ESTOP"
+    },
+    {
+     "speed_at_stop_deg_s": 88.71314940953545,
+     "stop_distance_deg": 6.428384615724539,
+     "t_first_stop_cmd": 0.0,
+     "t_cmd_zero": 0.14000000000000012,
+     "t_still": 0.14000000000000012,
+     "state": "ESTOP"
+    },
+    {
+     "speed_at_stop_deg_s": 88.71676207255533,
+     "stop_distance_deg": 6.736737020536261,
+     "t_first_stop_cmd": 0.0,
+     "t_cmd_zero": 0.14000000000000012,
+     "t_still": 0.28000000000000025,
+     "state": "ESTOP"
+    },
+    {
+     "speed_at_stop_deg_s": 89.50397623438103,
+     "stop_distance_deg": 6.781370070692079,
+     "t_first_stop_cmd": 0.0,
+     "t_cmd_zero": 0.14000000000000012,
+     "t_still": 0.28000000000000025,
+     "state": "ESTOP"
+    },
+    {
+     "speed_at_stop_deg_s": 79.97644773330744,
+     "stop_distance_deg": 5.042456651512335,
+     "t_first_stop_cmd": 0.0,
+     "t_cmd_zero": 0.13000000000000012,
+     "t_still": 0.26000000000000023,
+     "state": "ESTOP"
+    },
+    {
+     "speed_at_stop_deg_s": 88.7150681798491,
+     "stop_distance_deg": 6.736552890415995,
+     "t_first_stop_cmd": 0.0,
+     "t_cmd_zero": 0.14000000000000012,
+     "t_still": 0.28000000000000025,
+     "state": "ESTOP"
+    },
+    {
+     "speed_at_stop_deg_s": 88.75201052453538,
+     "stop_distance_deg": 6.737680554745541,
+     "t_first_stop_cmd": 0.0,
+     "t_cmd_zero": 0.14000000000000012,
+     "t_still": 0.28000000000000025,
+     "state": "ESTOP"
+    },
+    {
+     "speed_at_stop_deg_s": 88.73195493205463,
+     "stop_distance_deg": 6.736546887940011,
+     "t_first_stop_cmd": 0.0,
+     "t_cmd_zero": 0.14000000000000012,
+     "t_still": 0.28000000000000025,
+     "state": "ESTOP"
+    },
+    {
+     "speed_at_stop_deg_s": 31.48617641642299,
+     "stop_distance_deg": 0.641095533276227,
+     "t_first_stop_cmd": 0.0,
+     "t_cmd_zero": 0.050000000000000044,
+     "t_still": 0.16000000000000014,
+     "state": "ESTOP"
+    },
+    {
+     "speed_at_stop_deg_s": 19.631965043178432,
+     "stop_distance_deg": 0.15630223362766826,
+     "t_first_stop_cmd": 0.0,
+     "t_cmd_zero": 0.030000000000000027,
+     "t_still": 0.030000000000000027,
+     "state": "ESTOP"
+    },
+    {
+     "speed_at_stop_deg_s": 88.73867540067079,
+     "stop_distance_deg": 6.736926814795861,
+     "t_first_stop_cmd": 0.0,
+     "t_cmd_zero": 0.14000000000000012,
+     "t_still": 0.28000000000000025,
+     "state": "ESTOP"
+    }
+   ]
+  },
+  "all_latched_estop": true
+ },
+ "faults": [
+  {
+   "fault": "stuck_joint",
+   "detected_after_s": 1.1000000000000008,
+   "state": "FAULT",
+   "reasons": [
+    "anomaly: joint 0 stalled (command moved 6.0 deg, joint < 0.5 deg)"
+   ],
+   "still_latched_after_clear": true,
+   "actuator_cmd_timed_out": false,
+   "max_tracking_err_deg": 5.983431861406656,
+   "sim_rejected_commands": 0
+  },
+  {
+   "fault": "weak_motor",
+   "detected_after_s": 0.46000000000000024,
+   "state": "FAULT",
+   "reasons": [
+    "anomaly: tracking error 20.6 deg"
+   ],
+   "still_latched_after_clear": true,
+   "actuator_cmd_timed_out": false,
+   "max_tracking_err_deg": 22.212583125862317,
+   "sim_rejected_commands": 0
+  },
+  {
+   "fault": "encoder_nan",
+   "detected_after_s": 0.010000000000000002,
+   "state": "FAULT",
+   "reasons": [
+    "anomaly: non-finite joint telemetry"
+   ],
+   "still_latched_after_clear": true,
+   "actuator_cmd_timed_out": false,
+   "max_tracking_err_deg": 0.0,
+   "sim_rejected_commands": 0
+  },
+  {
+   "fault": "encoder_offset",
+   "detected_after_s": 0.2600000000000001,
+   "state": "FAULT",
+   "reasons": [
+    "anomaly: tracking error 39.9 deg"
+   ],
+   "still_latched_after_clear": true,
+   "actuator_cmd_timed_out": false,
+   "max_tracking_err_deg": 40.00121380948845,
+   "sim_rejected_commands": 0
+  },
+  {
+   "fault": "telemetry_drop",
+   "detected_after_s": 0.20000000000000007,
+   "state": "FAULT",
+   "reasons": [
+    "communication timeout: no robot telemetry"
+   ],
+   "still_latched_after_clear": true,
+   "actuator_cmd_timed_out": false,
+   "max_tracking_err_deg": 0.0,
+   "sim_rejected_commands": 0
+  },
+  {
+   "fault": "push",
+   "detected_after_s": 0.3800000000000002,
+   "state": "FAULT",
+   "reasons": [
+    "anomaly: tracking error 19.9 deg"
+   ],
+   "still_latched_after_clear": true,
+   "actuator_cmd_timed_out": false,
+   "max_tracking_err_deg": 21.918934579288603,
+   "sim_rejected_commands": 0
+  },
+  {
+   "fault": "transport_delay",
+   "detected_after_s": 1.1000000000000008,
+   "state": "FAULT",
+   "reasons": [
+    "anomaly: joint 0 stalled (command moved 6.0 deg, joint < 0.5 deg)"
+   ],
+   "still_latched_after_clear": true,
+   "actuator_cmd_timed_out": false,
+   "max_tracking_err_deg": 6.015207778901503,
+   "sim_rejected_commands": 344
+  },
+  {
+   "fault": "packet_loss",
+   "detected_after_s": null,
+   "state": "ACTIVE",
+   "reasons": [],
+   "still_latched_after_clear": false,
+   "actuator_cmd_timed_out": false,
+   "max_tracking_err_deg": 0.6275235235390211,
+   "sim_rejected_commands": 0
+  }
+ ],
+ "elapsed_s": 27.245825052261353
+}

@@ -1,0 +1,8992 @@
+{
+ "dataset": "bnci2a",
+ "origin": "recorded",
+ "subjects": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9
+ ],
+ "pipelines": [
+  "csp_lda",
+  "csp_svm",
+  "fbcsp_lda",
+  "mdm",
+  "tangent_space_lr"
+ ],
+ "elapsed_s": 72.66245007514954,
+ "summary": {
+  "csp_lda": {
+   "cv5_T_2class/classification/accuracy": {
+    "mean": 0.7592592592592592,
+    "std": 0.1697881557490023,
+    "n": 9,
+    "nan_subjects": 0,
+    "min": 0.5,
+    "max": 0.9861111111111112
+   },
+   "cv5_T_2class/classification/balanced_accuracy": {
+    "mean": 0.7592592592592592,
+    "std": 0.1697881557490023,
+    "n": 9,
+    "nan_subjects": 0,
+    "min": 0.5,
+    "max": 0.9861111111111112
+   },
+   "cv5_T_2class/classification/f1_macro": {
+    "mean": 0.759122333698179,
+    "std": 0.16986005588736855,
+    "n": 9,
+    "nan_subjects": 0,
+    "min": 0.4999035307736832,
+    "max": 0.9861084314103801
+   },
+   "TE_2class/classification/accuracy": {
+    "mean": 0.7962962962962963,
+    "std": 0.1377655186700603,
+    "n": 9,
+    "nan_subjects": 0,
+    "min": 0.6041666666666666,
+    "max": 0.9722222222222222
+   },
+   "TE_2class/classification/balanced_accuracy": {
+    "mean": 0.7962962962962963,
+    "std": 0.1377655186700603,
+    "n": 9,
+    "nan_subjects": 0,
+    "min": 0.6041666666666667,
+    "max": 0.9722222222222223
+   },
+   "TE_2class/classification/f1_macro": {
+    "mean": 0.7951011629295671,
+    "std": 0.13911052665394844,
+    "n": 9,
+    "nan_subjects": 0,
+    "min": 0.5971533742331289,
+    "max": 0.9722168628207601
+   },
+   "TE_4class/classification/accuracy": {
+    "mean": 0.6238425925925926,
+    "std": 0.14797624575339866,
+    "n": 9,
+    "nan_subjects": 0,
+    "min": 0.3888888888888889,
+    "max": 0.7777777777777778
+   },
+   "TE_4class/classification/balanced_accuracy": {
+    "mean": 0.6238425925925926,
+    "std": 0.14797624575339868,
+    "n": 9,
+    "nan_subjects": 0,
+    "min": 0.3888888888888889,
+    "max": 0.7777777777777778
+   },
+   "TE_4class/classification/f1_macro": {
+    "mean": 0.6054320360300984,
+    "std": 0.1613245268124629,
+    "n": 9,
+    "nan_subjects": 0,
+    "min": 0.34869467185461744,
+    "max": 0.7789792772535465
+   },
+   "TE_3class_rest/classification/accuracy": {
+    "mean": 0.7381687242798354,
+    "std": 0.12741272163420722,
+    "n": 9,
+    "nan_subjects": 0,
+    "min": 0.45601851851851855,
+    "max": 0.8912037037037037
+   },
+   "TE_3class_rest/classification/balanced_accuracy": {
+    "mean": 0.634130658436214,
+    "std": 0.15563813329930773,
+    "n": 9,
+    "nan_subjects": 0,
+    "min": 0.41435185185185186,
+    "max": 0.8692129629629629
+   },
+   "TE_3class_rest/classification/f1_macro": {
+    "mean": 0.6152298351412251,
+    "std": 0.1542446699624709,
+    "n": 9,
+    "nan_subjects": 0,
+    "min": 0.39746936786410475,
+    "max": 0.8533962392948341
+   },
+   "TE_3class_rest/with_rejection/rejection_rate": {
+    "mean": 0.3870884773662551,
+    "std": 0.22742007491054875,
+    "n": 9,
+    "nan_subjects": 0,
+    "min": 0.10879629629629628,
+    "max": 0.8611111111111112
+   },
+   "TE_3class_rest/with_rejection/accuracy_accepted": {
+    "mean": 0.8368003269592056,
+    "std": 0.09114083159038669,
+    "n": 9,
+    "nan_subjects": 0,
+    "min": 0.6666666666666666,
+    "max": 0.924812030075188
+   },
+   "TE_3class_rest/with_rejection/false_action_rate": {
+    "mean": 0.040380658436213995,
+    "std": 0.02710763811986707,
+    "n": 9,
+    "nan_subjects": 0,
+    "min": 0.004629629629629629,
+    "max": 0.09259259259259259
+   },
+   "TE_3class_rest/with_rejection/rest_false_positive_rate": {
+    "mean": 0.04552469135802469,
+    "std": 0.03909380413855988,
+    "n": 9,
+    "nan_subjects": 0,
+    "min": 0.0,
+    "max": 0.1111111111111111
+   },
+   "TE_4class/inference_ms_per_window": {
+    "mean": 0.8493642618069079,
+    "std": 0.39329843077622967,
+    "n": 9,
+    "nan_subjects": 0,
+    "min": 0.19261212502088812,
+    "max": 1.6316472788781136
+   }
+  },
+  "csp_svm": {
+   "cv5_T_2class/classification/accuracy": {
+    "mean": 0.7685185185185185,
+    "std": 0.14698618394803284,
+    "n": 9,
+    "nan_subjects": 0,
+    "min": 0.5347222222222222,
+    "max": 0.9583333333333334
+   },
+   "cv5_T_2class/classification/balanced_accuracy": {
+    "mean": 0.7685185185185185,
+    "std": 0.1469861839480328,
+    "n": 9,
+    "nan_subjects": 0,
+    "min": 0.5347222222222222,
+    "max": 0.9583333333333333
+   },
+   "cv5_T_2class/classification/f1_macro": {
+    "mean": 0.7683328265807381,
+    "std": 0.14714059358810275,
+    "n": 9,
+    "nan_subjects": 0,
+    "min": 0.5345201910551455,
+    "max": 0.9583252942311402
+   },
+   "TE_2class/classification/accuracy": {
+    "mean": 0.7824074074074074,
+    "std": 0.13417941431656888,
+    "n": 9,
+    "nan_subjects": 0,
+    "min": 0.6041666666666666,
+    "max": 0.9652777777777778
+   },
+   "TE_2class/classification/balanced_accuracy": {
+    "mean": 0.7824074074074073,
+    "std": 0.13417941431656885,
+    "n": 9,
+    "nan_subjects": 0,
+    "min": 0.6041666666666667,
+    "max": 0.9652777777777778
+   },
+   "TE_2class/classification/f1_macro": {
+    "mean": 0.7815999392627392,
+    "std": 0.13460905094669945,
+    "n": 9,
+    "nan_subjects": 0,
+    "min": 0.6032290810654033,
+    "max": 0.9652761032071377
+   },
+   "TE_4class/classification/accuracy": {
+    "mean": 0.5999228395061729,
+    "std": 0.15274952195373626,
+    "n": 9,
+    "nan_subjects": 0,
+    "min": 0.3576388888888889,
+    "max": 0.7881944444444444
+   },
+   "TE_4class/classification/balanced_accuracy": {
+    "mean": 0.5999228395061729,
+    "std": 0.15274952195373626,
+    "n": 9,
+    "nan_subjects": 0,
+    "min": 0.3576388888888889,
+    "max": 0.7881944444444444
+   },
+   "TE_4class/classification/f1_macro": {
+    "mean": 0.5869905004942804,
+    "std": 0.16144983382957773,
+    "n": 9,
+    "nan_subjects": 0,
+    "min": 0.31458794505576926,
+    "max": 0.7924330114375868
+   },
+   "TE_3class_rest/classification/accuracy": {
+    "mean": 0.7554012345679012,
+    "std": 0.07181316838705513,
+    "n": 9,
+    "nan_subjects": 0,
+    "min": 0.6527777777777778,
+    "max": 0.8564814814814815
+   },
+   "TE_3class_rest/classification/balanced_accuracy": {
+    "mean": 0.5752314814814815,
+    "std": 0.14843822071436388,
+    "n": 9,
+    "nan_subjects": 0,
+    "min": 0.3460648148148148,
+    "max": 0.7685185185185185
+   },
+   "TE_3class_rest/classification/f1_macro": {
+    "mean": 0.5753722353716912,
+    "std": 0.1630261166890274,
+    "n": 9,
+    "nan_subjects": 0,
+    "min": 0.29413552375364577,
+    "max": 0.8060506580268042
+   },
+   "TE_3class_rest/with_rejection/rejection_rate": {
+    "mean": 0.220679012345679,
+    "std": 0.29049670631807367,
+    "n": 9,
+    "nan_subjects": 0,
+    "min": 0.00462962962962965,
+    "max": 1.0
+   },
+   "TE_3class_rest/with_rejection/accuracy_accepted": {
+    "mean": 0.7844233806159768,
+    "std": 0.057611643428954216,
+    "n": 9,
+    "nan_subjects": 1,
+    "min": 0.6666666666666666,
+    "max": 0.8650602409638555
+   },
+   "TE_3class_rest/with_rejection/false_action_rate": {
+    "mean": 0.0367798353909465,
+    "std": 0.03689924929755475,
+    "n": 9,
+    "nan_subjects": 0,
+    "min": 0.0,
+    "max": 0.12037037037037036
+   },
+   "TE_3class_rest/with_rejection/rest_false_positive_rate": {
+    "mean": 0.02932098765432099,
+    "std": 0.03322832253107172,
+    "n": 9,
+    "nan_subjects": 0,
+    "min": 0.0,
+    "max": 0.09027777777777778
+   },
+   "TE_4class/inference_ms_per_window": {
+    "mean": 0.4368180782393334,
+    "std": 0.102276040050366,
+    "n": 9,
+    "nan_subjects": 0,
+    "min": 0.1981087940900276,
+    "max": 0.5711963264426837
+   }
+  },
+  "fbcsp_lda": {
+   "cv5_T_2class/classification/accuracy": {
+    "mean": 0.8410493827160495,
+    "std": 0.12856892608543866,
+    "n": 9,
+    "nan_subjects": 0,
+    "min": 0.5833333333333334,
+    "max": 0.9513888888888888
+   },
+   "cv5_T_2class/classification/balanced_accuracy": {
+    "mean": 0.8410493827160495,
+    "std": 0.12856892608543868,
+    "n": 9,
+    "nan_subjects": 0,
+    "min": 0.5833333333333333,
+    "max": 0.9513888888888888
+   },
+   "cv5_T_2class/classification/f1_macro": {
+    "mean": 0.840450877299038,
+    "std": 0.12973697432191805,
+    "n": 9,
+    "nan_subjects": 0,
+    "min": 0.578125,
+    "max": 0.9513865444899927
+   },
+   "TE_2class/classification/accuracy": {
+    "mean": 0.7955246913580247,
+    "std": 0.14247346180607195,
+    "n": 9,
+    "nan_subjects": 0,
+    "min": 0.5625,
+    "max": 0.9583333333333334
+   },
+   "TE_2class/classification/balanced_accuracy": {
+    "mean": 0.7955246913580247,
+    "std": 0.14247346180607195,
+    "n": 9,
+    "nan_subjects": 0,
+    "min": 0.5625,
+    "max": 0.9583333333333334
+   },
+   "TE_2class/classification/f1_macro": {
+    "mean": 0.7846806649602626,
+    "std": 0.15907286240735136,
+    "n": 9,
+    "nan_subjects": 0,
+    "min": 0.49394767668879347,
+    "max": 0.9583011583011583
+   },
+   "TE_4class/classification/accuracy": {
+    "mean": 0.6408179012345678,
+    "std": 0.12978569382719723,
+    "n": 9,
+    "nan_subjects": 0,
+    "min": 0.4270833333333333,
+    "max": 0.8194444444444444
+   },
+   "TE_4class/classification/balanced_accuracy": {
+    "mean": 0.6408179012345678,
+    "std": 0.1297856938271972,
+    "n": 9,
+    "nan_subjects": 0,
+    "min": 0.4270833333333333,
+    "max": 0.8194444444444444
+   },
+   "TE_4class/classification/f1_macro": {
+    "mean": 0.6319000914341616,
+    "std": 0.1414925298907359,
+    "n": 9,
+    "nan_subjects": 0,
+    "min": 0.3766034244154835,
+    "max": 0.8149096728863846
+   },
+   "TE_3class_rest/classification/accuracy": {
+    "mean": 0.7872942386831276,
+    "std": 0.08598770725071908,
+    "n": 9,
+    "nan_subjects": 0,
+    "min": 0.6504629629629629,
+    "max": 0.9305555555555556
+   },
+   "TE_3class_rest/classification/balanced_accuracy": {
+    "mean": 0.6625514403292181,
+    "std": 0.14990311235551848,
+    "n": 9,
+    "nan_subjects": 0,
+    "min": 0.4270833333333333,
+    "max": 0.8819444444444445
+   },
+   "TE_3class_rest/classification/f1_macro": {
+    "mean": 0.66205494011904,
+    "std": 0.14806849638106262,
+    "n": 9,
+    "nan_subjects": 0,
+    "min": 0.43059378126085224,
+    "max": 0.8923352633030053
+   },
+   "TE_3class_rest/with_rejection/rejection_rate": {
+    "mean": 0.24897119341563784,
+    "std": 0.10899099944490519,
+    "n": 9,
+    "nan_subjects": 0,
+    "min": 0.06481481481481477,
+    "max": 0.4004629629629629
+   },
+   "TE_3class_rest/with_rejection/accuracy_accepted": {
+    "mean": 0.8493962613964684,
+    "std": 0.07419634053144328,
+    "n": 9,
+    "nan_subjects": 0,
+    "min": 0.7296296296296296,
+    "max": 0.9603960396039604
+   },
+   "TE_3class_rest/with_rejection/false_action_rate": {
+    "mean": 0.04758230452674897,
+    "std": 0.02870766746972731,
+    "n": 9,
+    "nan_subjects": 0,
+    "min": 0.016203703703703703,
+    "max": 0.09722222222222222
+   },
+   "TE_3class_rest/with_rejection/rest_false_positive_rate": {
+    "mean": 0.04128086419753087,
+    "std": 0.03037811679788507,
+    "n": 9,
+    "nan_subjects": 0,
+    "min": 0.0,
+    "max": 0.08680555555555555
+   },
+   "TE_4class/inference_ms_per_window": {
+    "mean": 1.6987713322943123,
+    "std": 0.29571629428241475,
+    "n": 9,
+    "nan_subjects": 0,
+    "min": 0.9233433164707903,
+    "max": 1.9288940966362134
+   }
+  },
+  "mdm": {
+   "cv5_T_2class/classification/accuracy": {
+    "mean": 0.7577160493827161,
+    "std": 0.146344798440133,
+    "n": 9,
+    "nan_subjects": 0,
+    "min": 0.5347222222222222,
+    "max": 0.9722222222222222
+   },
+   "cv5_T_2class/classification/balanced_accuracy": {
+    "mean": 0.7577160493827161,
+    "std": 0.146344798440133,
+    "n": 9,
+    "nan_subjects": 0,
+    "min": 0.5347222222222222,
+    "max": 0.9722222222222223
+   },
+   "cv5_T_2class/classification/f1_macro": {
+    "mean": 0.7572872399782256,
+    "std": 0.1464147121411437,
+    "n": 9,
+    "nan_subjects": 0,
+    "min": 0.534160590990295,
+    "max": 0.9722168628207601
+   },
+   "TE_2class/classification/accuracy": {
+    "mean": 0.7631172839506172,
+    "std": 0.1507100693258072,
+    "n": 9,
+    "nan_subjects": 0,
+    "min": 0.5833333333333334,
+    "max": 0.9583333333333334
+   },
+   "TE_2class/classification/balanced_accuracy": {
+    "mean": 0.7631172839506173,
+    "std": 0.1507100693258072,
+    "n": 9,
+    "nan_subjects": 0,
+    "min": 0.5833333333333334,
+    "max": 0.9583333333333334
+   },
+   "TE_2class/classification/f1_macro": {
+    "mean": 0.7554110235679263,
+    "std": 0.1594587978884181,
+    "n": 9,
+    "nan_subjects": 0,
+    "min": 0.5445920303605313,
+    "max": 0.9583011583011583
+   },
+   "TE_4class/classification/accuracy": {
+    "mean": 0.5790895061728395,
+    "std": 0.1082132943513823,
+    "n": 9,
+    "nan_subjects": 0,
+    "min": 0.4444444444444444,
+    "max": 0.7361111111111112
+   },
+   "TE_4class/classification/balanced_accuracy": {
+    "mean": 0.5790895061728395,
+    "std": 0.10821329435138231,
+    "n": 9,
+    "nan_subjects": 0,
+    "min": 0.4444444444444445,
+    "max": 0.7361111111111112
+   },
+   "TE_4class/classification/f1_macro": {
+    "mean": 0.5654460173092107,
+    "std": 0.11431444825076782,
+    "n": 9,
+    "nan_subjects": 0,
+    "min": 0.4202347445131288,
+    "max": 0.7396976444298271
+   },
+   "TE_3class_rest/classification/accuracy": {
+    "mean": 0.6584362139917697,
+    "std": 0.13377106818161455,
+    "n": 9,
+    "nan_subjects": 0,
+    "min": 0.4027777777777778,
+    "max": 0.8449074074074074
+   },
+   "TE_3class_rest/classification/balanced_accuracy": {
+    "mean": 0.6363168724279835,
+    "std": 0.12173492753001514,
+    "n": 9,
+    "nan_subjects": 0,
+    "min": 0.4583333333333333,
+    "max": 0.7974537037037037
+   },
+   "TE_3class_rest/classification/f1_macro": {
+    "mean": 0.5902311588659751,
+    "std": 0.12376831384694534,
+    "n": 9,
+    "nan_subjects": 0,
+    "min": 0.3753574719644144,
+    "max": 0.792624685681822
+   },
+   "TE_3class_rest/with_rejection/rejection_rate": {
+    "mean": 0.5920781893004115,
+    "std": 0.333572191258218,
+    "n": 9,
+    "nan_subjects": 0,
+    "min": 0.09259259259259256,
+    "max": 1.0
+   },
+   "TE_3class_rest/with_rejection/accuracy_accepted": {
+    "mean": 0.8668878950258905,
+    "std": 0.09864380790833337,
+    "n": 9,
+    "nan_subjects": 1,
+    "min": 0.6869565217391305,
+    "max": 1.0
+   },
+   "TE_3class_rest/with_rejection/false_action_rate": {
+    "mean": 0.03780864197530864,
+    "std": 0.04570090399679274,
+    "n": 9,
+    "nan_subjects": 0,
+    "min": 0.0,
+    "max": 0.13425925925925927
+   },
+   "TE_3class_rest/with_rejection/rest_false_positive_rate": {
+    "mean": 0.05015432098765432,
+    "std": 0.06413146529376589,
+    "n": 9,
+    "nan_subjects": 0,
+    "min": 0.0,
+    "max": 0.19791666666666666
+   },
+   "TE_4class/inference_ms_per_window": {
+    "mean": 0.7650799092471622,
+    "std": 0.12673729506933695,
+    "n": 9,
+    "nan_subjects": 0,
+    "min": 0.44499667031535256,
+    "max": 0.9417796601256769
+   }
+  },
+  "tangent_space_lr": {
+   "cv5_T_2class/classification/accuracy": {
+    "mean": 0.7847222222222222,
+    "std": 0.1551098663680644,
+    "n": 9,
+    "nan_subjects": 0,
+    "min": 0.5694444444444444,
+    "max": 0.9722222222222222
+   },
+   "cv5_T_2class/classification/balanced_accuracy": {
+    "mean": 0.7847222222222222,
+    "std": 0.1551098663680644,
+    "n": 9,
+    "nan_subjects": 0,
+    "min": 0.5694444444444444,
+    "max": 0.9722222222222222
+   },
+   "cv5_T_2class/classification/f1_macro": {
+    "mean": 0.7845143290217192,
+    "std": 0.1552990319275152,
+    "n": 9,
+    "nan_subjects": 0,
+    "min": 0.568695652173913,
+    "max": 0.9722222222222222
+   },
+   "TE_2class/classification/accuracy": {
+    "mean": 0.8109567901234568,
+    "std": 0.1261851302269113,
+    "n": 9,
+    "nan_subjects": 0,
+    "min": 0.5972222222222222,
+    "max": 0.9722222222222222
+   },
+   "TE_2class/classification/balanced_accuracy": {
+    "mean": 0.8109567901234568,
+    "std": 0.12618513022691127,
+    "n": 9,
+    "nan_subjects": 0,
+    "min": 0.5972222222222223,
+    "max": 0.9722222222222223
+   },
+   "TE_2class/classification/f1_macro": {
+    "mean": 0.8101562786086347,
+    "std": 0.12662531219699144,
+    "n": 9,
+    "nan_subjects": 0,
+    "min": 0.5971445109010225,
+    "max": 0.9722168628207601
+   },
+   "TE_4class/classification/accuracy": {
+    "mean": 0.6778549382716048,
+    "std": 0.14958592124827716,
+    "n": 9,
+    "nan_subjects": 0,
+    "min": 0.4513888888888889,
+    "max": 0.8506944444444444
+   },
+   "TE_4class/classification/balanced_accuracy": {
+    "mean": 0.6778549382716048,
+    "std": 0.14958592124827716,
+    "n": 9,
+    "nan_subjects": 0,
+    "min": 0.4513888888888889,
+    "max": 0.8506944444444444
+   },
+   "TE_4class/classification/f1_macro": {
+    "mean": 0.677582207377347,
+    "std": 0.1516554798176146,
+    "n": 9,
+    "nan_subjects": 0,
+    "min": 0.44938434748561334,
+    "max": 0.8457623561592152
+   },
+   "TE_3class_rest/classification/accuracy": {
+    "mean": 0.7854938271604938,
+    "std": 0.10459161150579166,
+    "n": 9,
+    "nan_subjects": 0,
+    "min": 0.5879629629629629,
+    "max": 0.9375
+   },
+   "TE_3class_rest/classification/balanced_accuracy": {
+    "mean": 0.6624228395061729,
+    "std": 0.1547909510621076,
+    "n": 9,
+    "nan_subjects": 0,
+    "min": 0.40509259259259256,
+    "max": 0.9270833333333334
+   },
+   "TE_3class_rest/classification/f1_macro": {
+    "mean": 0.6750559655423963,
+    "std": 0.15701040638486985,
+    "n": 9,
+    "nan_subjects": 0,
+    "min": 0.4019305172843566,
+    "max": 0.9177356247429901
+   },
+   "TE_3class_rest/with_rejection/rejection_rate": {
+    "mean": 0.3171296296296296,
+    "std": 0.1367679275681209,
+    "n": 9,
+    "nan_subjects": 0,
+    "min": 0.09953703703703709,
+    "max": 0.5902777777777778
+   },
+   "TE_3class_rest/with_rejection/accuracy_accepted": {
+    "mean": 0.8669016426166335,
+    "std": 0.08453005254869961,
+    "n": 9,
+    "nan_subjects": 0,
+    "min": 0.7231638418079096,
+    "max": 0.974293059125964
+   },
+   "TE_3class_rest/with_rejection/false_action_rate": {
+    "mean": 0.02443415637860082,
+    "std": 0.016004474471300458,
+    "n": 9,
+    "nan_subjects": 0,
+    "min": 0.006944444444444444,
+    "max": 0.06481481481481481
+   },
+   "TE_3class_rest/with_rejection/rest_false_positive_rate": {
+    "mean": 0.02276234567901235,
+    "std": 0.015794359174736667,
+    "n": 9,
+    "nan_subjects": 0,
+    "min": 0.0,
+    "max": 0.04861111111111111
+   },
+   "TE_4class/inference_ms_per_window": {
+    "mean": 0.677574346528998,
+    "std": 0.10821385194682505,
+    "n": 9,
+    "nan_subjects": 0,
+    "min": 0.39362022653222084,
+    "max": 0.774271124909218
+   }
+  },
+  "recentered_ts_lr": {
+   "TE_2class/classification/balanced_accuracy": {
+    "mean": 0.8179012345679012,
+    "std": 0.13077281050852088,
+    "n": 9,
+    "nan_subjects": 0,
+    "min": 0.6041666666666667,
+    "max": 0.9930555555555556
+   },
+   "TE_4class/classification/balanced_accuracy": {
+    "mean": 0.6929012345679013,
+    "std": 0.15992431450601235,
+    "n": 9,
+    "nan_subjects": 0,
+    "min": 0.4479166666666667,
+    "max": 0.8506944444444444
+   }
+  },
+  "session_adaptation_3class": {
+   "not_adapted/classification/balanced_accuracy": {
+    "mean": 0.6450617283950617,
+    "std": 0.1714567549406459,
+    "n": 9,
+    "nan_subjects": 0,
+    "min": 0.3732638888888889,
+    "max": 0.921875
+   },
+   "not_adapted/with_rejection/rejection_rate": {
+    "mean": 0.3283179012345679,
+    "std": 0.1466952694420142,
+    "n": 9,
+    "nan_subjects": 0,
+    "min": 0.09375,
+    "max": 0.6180555555555556
+   },
+   "not_adapted/with_rejection/accuracy_accepted": {
+    "mean": 0.8463680341154896,
+    "std": 0.10817331478392866,
+    "n": 9,
+    "nan_subjects": 0,
+    "min": 0.6454545454545455,
+    "max": 0.9846743295019157
+   },
+   "not_adapted/with_rejection/rest_false_positive_rate": {
+    "mean": 0.02199074074074074,
+    "std": 0.015090746308339465,
+    "n": 9,
+    "nan_subjects": 0,
+    "min": 0.0,
+    "max": 0.052083333333333336
+   },
+   "not_adapted/with_rejection/false_action_rate": {
+    "mean": 0.026234567901234566,
+    "std": 0.017097623307222483,
+    "n": 9,
+    "nan_subjects": 0,
+    "min": 0.006944444444444444,
+    "max": 0.06597222222222222
+   },
+   "adapted/classification/balanced_accuracy": {
+    "mean": 0.6269290123456791,
+    "std": 0.16319946071151084,
+    "n": 9,
+    "nan_subjects": 0,
+    "min": 0.37847222222222215,
+    "max": 0.859375
+   },
+   "adapted/with_rejection/rejection_rate": {
+    "mean": 0.2569444444444444,
+    "std": 0.09971184047888819,
+    "n": 9,
+    "nan_subjects": 0,
+    "min": 0.14930555555555558,
+    "max": 0.42708333333333337
+   },
+   "adapted/with_rejection/accuracy_accepted": {
+    "mean": 0.8525951584259439,
+    "std": 0.08601978581582745,
+    "n": 9,
+    "nan_subjects": 0,
+    "min": 0.703030303030303,
+    "max": 0.9790794979079498
+   },
+   "adapted/with_rejection/rest_false_positive_rate": {
+    "mean": 0.024305555555555556,
+    "std": 0.027559909490256156,
+    "n": 9,
+    "nan_subjects": 0,
+    "min": 0.0,
+    "max": 0.09375
+   },
+   "adapted/with_rejection/false_action_rate": {
+    "mean": 0.025077160493827157,
+    "std": 0.020560050300114548,
+    "n": 9,
+    "nan_subjects": 0,
+    "min": 0.003472222222222222,
+    "max": 0.0798611111111111
+   }
+  },
+  "session_shift_ratio": {
+   "mean": 0.548005800723182
+  }
+ },
+ "per_subject": [
+  {
+   "subject": 1,
+   "origin": "recorded",
+   "n_epochs_T": {
+    "rest": 288,
+    "left_hand": 72,
+    "right_hand": 72,
+    "feet": 72,
+    "tongue": 72
+   },
+   "n_epochs_E": {
+    "rest": 288,
+    "left_hand": 72,
+    "right_hand": 72,
+    "feet": 72,
+    "tongue": 72
+   },
+   "session_shift": {
+    "riemann_distance_between_means": 0.7899521418259321,
+    "mean_within_session_dispersion": 2.4552577159728166,
+    "shift_ratio": 0.32173899166953196,
+    "log_power_change_per_channel": [
+     0.011723179381036175,
+     0.039585579107426216,
+     0.021729769041369362,
+     0.006112488331907695,
+     0.002838886745790692,
+     0.009109474556910246,
+     0.08185680951140517,
+     0.033897569757018076,
+     0.01550390214340247,
+     0.00024375793607323004,
+     -0.006594427645116863,
+     -0.003687769421856668,
+     0.026256449051432096,
+     0.015221011576719512,
+     -0.016693705287750937,
+     -0.03188789607563347,
+     -0.035715556303269835,
+     -0.031010066103188905,
+     -0.03787233608177898,
+     -0.06242131891990166,
+     -0.06941949784949353,
+     -0.08169232105597946
+    ],
+    "mean_abs_log_power_change": 0.02913971690383915
+   },
+   "pipelines": {
+    "csp_lda": {
+     "cv5_T_2class": {
+      "classification": {
+       "n": 144,
+       "accuracy": 0.8611111111111112,
+       "balanced_accuracy": 0.8611111111111112,
+       "f1_macro": 0.8608695652173913,
+       "confusion_matrix": [
+        [
+         59,
+         13
+        ],
+        [
+         7,
+         65
+        ]
+       ],
+       "classes": [
+        "left_hand",
+        "right_hand"
+       ],
+       "chance_level": 0.5
+      },
+      "with_rejection": {
+       "n": 144,
+       "rejection_rate": 0.20138888888888884,
+       "accuracy_accepted": 0.9217391304347826,
+       "false_action_rate": 0.0625
+      },
+      "origin": "recorded",
+      "n_splits": 5
+     },
+     "TE_2class": {
+      "classification": {
+       "n": 144,
+       "accuracy": 0.9027777777777778,
+       "balanced_accuracy": 0.9027777777777778,
+       "f1_macro": 0.9024767801857585,
+       "confusion_matrix": [
+        [
+         69,
+         3
+        ],
+        [
+         11,
+         61
+        ]
+       ],
+       "classes": [
+        "left_hand",
+        "right_hand"
+       ],
+       "chance_level": 0.5
+      },
+      "fit_s": 0.2933477498590946,
+      "inference_ms_per_window": 0.4810882577051719
+     },
+     "TE_4class": {
+      "classification": {
+       "n": 288,
+       "accuracy": 0.7534722222222222,
+       "balanced_accuracy": 0.7534722222222223,
+       "f1_macro": 0.7499703559975206,
+       "confusion_matrix": [
+        [
+         67,
+         1,
+         2,
+         2
+        ],
+        [
+         16,
+         53,
+         3,
+         0
+        ],
+        [
+         0,
+         0,
+         36,
+         36
+        ],
+        [
+         0,
+         0,
+         11,
+         61
+        ]
+       ],
+       "classes": [
+        "left_hand",
+        "right_hand",
+        "feet",
+        "tongue"
+       ],
+       "chance_level": 0.25
+      },
+      "fit_s": 1.0941194165498018,
+      "inference_ms_per_window": 1.6316472788781136
+     },
+     "TE_3class_rest": {
+      "classification": {
+       "n": 432,
+       "accuracy": 0.7916666666666666,
+       "balanced_accuracy": 0.7638888888888888,
+       "f1_macro": 0.7212821234058074,
+       "confusion_matrix": [
+        [
+         236,
+         44,
+         8
+        ],
+        [
+         1,
+         71,
+         0
+        ],
+        [
+         16,
+         21,
+         35
+        ]
+       ],
+       "classes": [
+        "rest",
+        "left_hand",
+        "right_hand"
+       ],
+       "chance_level": 0.3333333333333333
+      },
+      "fit_s": 1.8933735419996083,
+      "inference_ms_per_window": 0.849316744953049,
+      "with_rejection": {
+       "n": 432,
+       "rejection_rate": 0.3842592592592593,
+       "accuracy_accepted": 0.924812030075188,
+       "false_action_rate": 0.027777777777777776,
+       "rest_false_positive_rate": 0.041666666666666664,
+       "rest_windows": 288
+      }
+     }
+    },
+    "csp_svm": {
+     "cv5_T_2class": {
+      "classification": {
+       "n": 144,
+       "accuracy": 0.8472222222222222,
+       "balanced_accuracy": 0.8472222222222222,
+       "f1_macro": 0.8471042471042471,
+       "confusion_matrix": [
+        [
+         59,
+         13
+        ],
+        [
+         9,
+         63
+        ]
+       ],
+       "classes": [
+        "left_hand",
+        "right_hand"
+       ],
+       "chance_level": 0.5
+      },
+      "with_rejection": {
+       "n": 144,
+       "rejection_rate": 0.16666666666666663,
+       "accuracy_accepted": 0.9,
+       "false_action_rate": 0.08333333333333333
+      },
+      "origin": "recorded",
+      "n_splits": 5
+     },
+     "TE_2class": {
+      "classification": {
+       "n": 144,
+       "accuracy": 0.8541666666666666,
+       "balanced_accuracy": 0.8541666666666667,
+       "f1_macro": 0.8525669153137341,
+       "confusion_matrix": [
+        [
+         69,
+         3
+        ],
+        [
+         18,
+         54
+        ]
+       ],
+       "classes": [
+        "left_hand",
+        "right_hand"
+       ],
+       "chance_level": 0.5
+      },
+      "fit_s": 0.31844162521883845,
+      "inference_ms_per_window": 0.4765685751206345
+     },
+     "TE_4class": {
+      "classification": {
+       "n": 288,
+       "accuracy": 0.7326388888888888,
+       "balanced_accuracy": 0.732638888888889,
+       "f1_macro": 0.729908481486865,
+       "confusion_matrix": [
+        [
+         65,
+         5,
+         0,
+         2
+        ],
+        [
+         7,
+         59,
+         6,
+         0
+        ],
+        [
+         4,
+         0,
+         35,
+         33
+        ],
+        [
+         4,
+         0,
+         16,
+         52
+        ]
+       ],
+       "classes": [
+        "left_hand",
+        "right_hand",
+        "feet",
+        "tongue"
+       ],
+       "chance_level": 0.25
+      },
+      "fit_s": 0.7772021670825779,
+      "inference_ms_per_window": 0.38894328786732835
+     },
+     "TE_3class_rest": {
+      "classification": {
+       "n": 432,
+       "accuracy": 0.7800925925925926,
+       "balanced_accuracy": 0.7164351851851852,
+       "f1_macro": 0.6746667078350247,
+       "confusion_matrix": [
+        [
+         243,
+         40,
+         5
+        ],
+        [
+         2,
+         70,
+         0
+        ],
+        [
+         22,
+         26,
+         24
+        ]
+       ],
+       "classes": [
+        "rest",
+        "left_hand",
+        "right_hand"
+       ],
+       "chance_level": 0.3333333333333333
+      },
+      "fit_s": 1.0656059156171978,
+      "inference_ms_per_window": 0.8888363243184156,
+      "with_rejection": {
+       "n": 432,
+       "rejection_rate": 0.1527777777777778,
+       "accuracy_accepted": 0.7950819672131147,
+       "false_action_rate": 0.12037037037037036,
+       "rest_false_positive_rate": 0.09027777777777778,
+       "rest_windows": 288
+      }
+     }
+    },
+    "fbcsp_lda": {
+     "cv5_T_2class": {
+      "classification": {
+       "n": 144,
+       "accuracy": 0.9027777777777778,
+       "balanced_accuracy": 0.9027777777777777,
+       "f1_macro": 0.9027590198726606,
+       "confusion_matrix": [
+        [
+         66,
+         6
+        ],
+        [
+         8,
+         64
+        ]
+       ],
+       "classes": [
+        "left_hand",
+        "right_hand"
+       ],
+       "chance_level": 0.5
+      },
+      "with_rejection": {
+       "n": 144,
+       "rejection_rate": 0.08333333333333337,
+       "accuracy_accepted": 0.9393939393939394,
+       "false_action_rate": 0.05555555555555555
+      },
+      "origin": "recorded",
+      "n_splits": 5
+     },
+     "TE_2class": {
+      "classification": {
+       "n": 144,
+       "accuracy": 0.8888888888888888,
+       "balanced_accuracy": 0.8888888888888888,
+       "f1_macro": 0.8888030888030888,
+       "confusion_matrix": [
+        [
+         66,
+         6
+        ],
+        [
+         10,
+         62
+        ]
+       ],
+       "classes": [
+        "left_hand",
+        "right_hand"
+       ],
+       "chance_level": 0.5
+      },
+      "fit_s": 1.6975689576938748,
+      "inference_ms_per_window": 1.8937792208614863
+     },
+     "TE_4class": {
+      "classification": {
+       "n": 288,
+       "accuracy": 0.7604166666666666,
+       "balanced_accuracy": 0.7604166666666666,
+       "f1_macro": 0.764360817202363,
+       "confusion_matrix": [
+        [
+         57,
+         5,
+         5,
+         5
+        ],
+        [
+         8,
+         57,
+         7,
+         0
+        ],
+        [
+         0,
+         0,
+         48,
+         24
+        ],
+        [
+         0,
+         0,
+         15,
+         57
+        ]
+       ],
+       "classes": [
+        "left_hand",
+        "right_hand",
+        "feet",
+        "tongue"
+       ],
+       "chance_level": 0.25
+      },
+      "fit_s": 4.058980333153158,
+      "inference_ms_per_window": 1.9288940966362134
+     },
+     "TE_3class_rest": {
+      "classification": {
+       "n": 432,
+       "accuracy": 0.7824074074074074,
+       "balanced_accuracy": 0.741898148148148,
+       "f1_macro": 0.720050125313283,
+       "confusion_matrix": [
+        [
+         237,
+         36,
+         15
+        ],
+        [
+         12,
+         54,
+         6
+        ],
+        [
+         16,
+         9,
+         47
+        ]
+       ],
+       "classes": [
+        "rest",
+        "left_hand",
+        "right_hand"
+       ],
+       "chance_level": 0.3333333333333333
+      },
+      "fit_s": 6.600398791022599,
+      "inference_ms_per_window": 1.7386411092485543,
+      "with_rejection": {
+       "n": 432,
+       "rejection_rate": 0.24305555555555558,
+       "accuracy_accepted": 0.8776758409785933,
+       "false_action_rate": 0.06712962962962964,
+       "rest_false_positive_rate": 0.08680555555555555,
+       "rest_windows": 288
+      }
+     }
+    },
+    "mdm": {
+     "cv5_T_2class": {
+      "classification": {
+       "n": 144,
+       "accuracy": 0.8333333333333334,
+       "balanced_accuracy": 0.8333333333333333,
+       "f1_macro": 0.83125,
+       "confusion_matrix": [
+        [
+         52,
+         20
+        ],
+        [
+         4,
+         68
+        ]
+       ],
+       "classes": [
+        "left_hand",
+        "right_hand"
+       ],
+       "chance_level": 0.5
+      },
+      "with_rejection": {
+       "n": 144,
+       "rejection_rate": 0.6319444444444444,
+       "accuracy_accepted": 1.0,
+       "false_action_rate": 0.0
+      },
+      "origin": "recorded",
+      "n_splits": 5
+     },
+     "TE_2class": {
+      "classification": {
+       "n": 144,
+       "accuracy": 0.9097222222222222,
+       "balanced_accuracy": 0.9097222222222223,
+       "f1_macro": 0.9095083869096534,
+       "confusion_matrix": [
+        [
+         62,
+         10
+        ],
+        [
+         3,
+         69
+        ]
+       ],
+       "classes": [
+        "left_hand",
+        "right_hand"
+       ],
+       "chance_level": 0.5
+      },
+      "fit_s": 0.21423191716894507,
+      "inference_ms_per_window": 0.7417922445003771
+     },
+     "TE_4class": {
+      "classification": {
+       "n": 288,
+       "accuracy": 0.7361111111111112,
+       "balanced_accuracy": 0.7361111111111112,
+       "f1_macro": 0.7396976444298271,
+       "confusion_matrix": [
+        [
+         57,
+         9,
+         6,
+         0
+        ],
+        [
+         3,
+         64,
+         5,
+         0
+        ],
+        [
+         2,
+         0,
+         42,
+         28
+        ],
+        [
+         0,
+         0,
+         23,
+         49
+        ]
+       ],
+       "classes": [
+        "left_hand",
+        "right_hand",
+        "feet",
+        "tongue"
+       ],
+       "chance_level": 0.25
+      },
+      "fit_s": 0.3903279169462621,
+      "inference_ms_per_window": 0.8089006069995877
+     },
+     "TE_3class_rest": {
+      "classification": {
+       "n": 432,
+       "accuracy": 0.7060185185185185,
+       "balanced_accuracy": 0.7557870370370371,
+       "f1_macro": 0.6705746899035744,
+       "confusion_matrix": [
+        [
+         189,
+         48,
+         51
+        ],
+        [
+         8,
+         53,
+         11
+        ],
+        [
+         6,
+         3,
+         63
+        ]
+       ],
+       "classes": [
+        "rest",
+        "left_hand",
+        "right_hand"
+       ],
+       "chance_level": 0.3333333333333333
+      },
+      "fit_s": 0.5657040001824498,
+      "inference_ms_per_window": 0.8441767939883802,
+      "with_rejection": {
+       "n": 432,
+       "rejection_rate": 0.6064814814814814,
+       "accuracy_accepted": 0.9411764705882353,
+       "false_action_rate": 0.011574074074074073,
+       "rest_false_positive_rate": 0.017361111111111112,
+       "rest_windows": 288
+      }
+     }
+    },
+    "tangent_space_lr": {
+     "cv5_T_2class": {
+      "classification": {
+       "n": 144,
+       "accuracy": 0.9097222222222222,
+       "balanced_accuracy": 0.9097222222222223,
+       "f1_macro": 0.9095083869096534,
+       "confusion_matrix": [
+        [
+         62,
+         10
+        ],
+        [
+         3,
+         69
+        ]
+       ],
+       "classes": [
+        "left_hand",
+        "right_hand"
+       ],
+       "chance_level": 0.5
+      },
+      "with_rejection": {
+       "n": 144,
+       "rejection_rate": 0.3472222222222222,
+       "accuracy_accepted": 0.9468085106382979,
+       "false_action_rate": 0.034722222222222224
+      },
+      "origin": "recorded",
+      "n_splits": 5
+     },
+     "TE_2class": {
+      "classification": {
+       "n": 144,
+       "accuracy": 0.9444444444444444,
+       "balanced_accuracy": 0.9444444444444444,
+       "f1_macro": 0.9444015444015443,
+       "confusion_matrix": [
+        [
+         70,
+         2
+        ],
+        [
+         6,
+         66
+        ]
+       ],
+       "classes": [
+        "left_hand",
+        "right_hand"
+       ],
+       "chance_level": 0.5
+      },
+      "fit_s": 0.2003378332592547,
+      "inference_ms_per_window": 0.7314296866146227
+     },
+     "TE_4class": {
+      "classification": {
+       "n": 288,
+       "accuracy": 0.8229166666666666,
+       "balanced_accuracy": 0.8229166666666666,
+       "f1_macro": 0.8229870931864419,
+       "confusion_matrix": [
+        [
+         70,
+         1,
+         1,
+         0
+        ],
+        [
+         10,
+         60,
+         2,
+         0
+        ],
+        [
+         2,
+         0,
+         54,
+         16
+        ],
+        [
+         1,
+         0,
+         18,
+         53
+        ]
+       ],
+       "classes": [
+        "left_hand",
+        "right_hand",
+        "feet",
+        "tongue"
+       ],
+       "chance_level": 0.25
+      },
+      "fit_s": 0.40162662463262677,
+      "inference_ms_per_window": 0.6650859367154125
+     },
+     "TE_3class_rest": {
+      "classification": {
+       "n": 432,
+       "accuracy": 0.8587962962962963,
+       "balanced_accuracy": 0.7766203703703703,
+       "f1_macro": 0.7958070949509883,
+       "confusion_matrix": [
+        [
+         271,
+         13,
+         4
+        ],
+        [
+         13,
+         55,
+         4
+        ],
+        [
+         21,
+         6,
+         45
+        ]
+       ],
+       "classes": [
+        "rest",
+        "left_hand",
+        "right_hand"
+       ],
+       "chance_level": 0.3333333333333333
+      },
+      "fit_s": 0.5434603746980429,
+      "inference_ms_per_window": 0.7310302872038273,
+      "with_rejection": {
+       "n": 432,
+       "rejection_rate": 0.28009259259259256,
+       "accuracy_accepted": 0.9453376205787781,
+       "false_action_rate": 0.006944444444444444,
+       "rest_false_positive_rate": 0.010416666666666666,
+       "rest_windows": 288
+      }
+     }
+    }
+   },
+   "recentered_ts_lr": {
+    "TE_2class": {
+     "classification": {
+      "n": 144,
+      "accuracy": 0.9236111111111112,
+      "balanced_accuracy": 0.9236111111111112,
+      "f1_macro": 0.9235189029984067,
+      "confusion_matrix": [
+       [
+        64,
+        8
+       ],
+       [
+        3,
+        69
+       ]
+      ],
+      "classes": [
+       "left_hand",
+       "right_hand"
+      ],
+      "chance_level": 0.5
+     }
+    },
+    "TE_4class": {
+     "classification": {
+      "n": 288,
+      "accuracy": 0.8402777777777778,
+      "balanced_accuracy": 0.8402777777777778,
+      "f1_macro": 0.8396639518078799,
+      "confusion_matrix": [
+       [
+        66,
+        5,
+        1,
+        0
+       ],
+       [
+        4,
+        68,
+        0,
+        0
+       ],
+       [
+        2,
+        0,
+        56,
+        14
+       ],
+       [
+        1,
+        0,
+        19,
+        52
+       ]
+      ],
+      "classes": [
+       "left_hand",
+       "right_hand",
+       "feet",
+       "tongue"
+      ],
+      "chance_level": 0.25
+     }
+    }
+   },
+   "session_adaptation_3class": {
+    "n_adapt_windows": 96,
+    "n_test": 288,
+    "not_adapted": {
+     "classification": {
+      "n": 288,
+      "accuracy": 0.8472222222222222,
+      "balanced_accuracy": 0.7829861111111112,
+      "f1_macro": 0.7885050482814528,
+      "confusion_matrix": [
+       [
+        175,
+        13,
+        4
+       ],
+       [
+        8,
+        37,
+        3
+       ],
+       [
+        12,
+        4,
+        32
+       ]
+      ],
+      "classes": [
+       "rest",
+       "left_hand",
+       "right_hand"
+      ],
+      "chance_level": 0.3333333333333333
+     },
+     "with_rejection": {
+      "n": 288,
+      "rejection_rate": 0.3402777777777778,
+      "accuracy_accepted": 0.9421052631578948,
+      "false_action_rate": 0.010416666666666666,
+      "rest_false_positive_rate": 0.015625,
+      "rest_windows": 192
+     }
+    },
+    "adapted": {
+     "classification": {
+      "n": 288,
+      "accuracy": 0.7361111111111112,
+      "balanced_accuracy": 0.7378472222222222,
+      "f1_macro": 0.6768326209539864,
+      "confusion_matrix": [
+       [
+        141,
+        15,
+        36
+       ],
+       [
+        2,
+        27,
+        19
+       ],
+       [
+        4,
+        0,
+        44
+       ]
+      ],
+      "classes": [
+       "rest",
+       "left_hand",
+       "right_hand"
+      ],
+      "chance_level": 0.3333333333333333
+     },
+     "with_rejection": {
+      "n": 288,
+      "rejection_rate": 0.2777777777777778,
+      "accuracy_accepted": 0.8846153846153846,
+      "false_action_rate": 0.0798611111111111,
+      "rest_false_positive_rate": 0.09375,
+      "rest_windows": 192
+     }
+    }
+   }
+  },
+  {
+   "subject": 2,
+   "origin": "recorded",
+   "n_epochs_T": {
+    "rest": 288,
+    "left_hand": 72,
+    "right_hand": 72,
+    "feet": 72,
+    "tongue": 72
+   },
+   "n_epochs_E": {
+    "rest": 288,
+    "left_hand": 72,
+    "right_hand": 72,
+    "feet": 72,
+    "tongue": 72
+   },
+   "session_shift": {
+    "riemann_distance_between_means": 2.349601248142125,
+    "mean_within_session_dispersion": 2.397417115990858,
+    "shift_ratio": 0.9800552571641373,
+    "log_power_change_per_channel": [
+     0.8315252754703484,
+     0.9922364443555511,
+     0.8662647776597572,
+     0.7959001324770587,
+     0.7679859216433442,
+     0.799533252304506,
+     1.2729888871995496,
+     1.0596354961163161,
+     0.8884235118962067,
+     0.7885719125506778,
+     0.8058107691410594,
+     0.8230574707277589,
+     0.8759439456079336,
+     1.0478825412111803,
+     0.9200280698235708,
+     0.853588179429813,
+     0.8440820079575646,
+     0.8494316033040854,
+     0.9876673723638936,
+     0.8980552422654151,
+     0.8852086534584522,
+     0.9496933175120388
+    ],
+    "mean_abs_log_power_change": 0.900159762930731
+   },
+   "pipelines": {
+    "csp_lda": {
+     "cv5_T_2class": {
+      "classification": {
+       "n": 144,
+       "accuracy": 0.5763888888888888,
+       "balanced_accuracy": 0.5763888888888888,
+       "f1_macro": 0.5762049500651325,
+       "confusion_matrix": [
+        [
+         40,
+         32
+        ],
+        [
+         29,
+         43
+        ]
+       ],
+       "classes": [
+        "left_hand",
+        "right_hand"
+       ],
+       "chance_level": 0.5
+      },
+      "with_rejection": {
+       "n": 144,
+       "rejection_rate": 0.3402777777777778,
+       "accuracy_accepted": 0.5368421052631579,
+       "false_action_rate": 0.3055555555555556
+      },
+      "origin": "recorded",
+      "n_splits": 5
+     },
+     "TE_2class": {
+      "classification": {
+       "n": 144,
+       "accuracy": 0.6041666666666666,
+       "balanced_accuracy": 0.6041666666666667,
+       "f1_macro": 0.5971533742331289,
+       "confusion_matrix": [
+        [
+         53,
+         19
+        ],
+        [
+         38,
+         34
+        ]
+       ],
+       "classes": [
+        "left_hand",
+        "right_hand"
+       ],
+       "chance_level": 0.5
+      },
+      "fit_s": 0.3064589169807732,
+      "inference_ms_per_window": 0.5883090295052776
+     },
+     "TE_4class": {
+      "classification": {
+       "n": 288,
+       "accuracy": 0.4479166666666667,
+       "balanced_accuracy": 0.44791666666666663,
+       "f1_macro": 0.39217001613332075,
+       "confusion_matrix": [
+        [
+         21,
+         1,
+         23,
+         27
+        ],
+        [
+         15,
+         7,
+         32,
+         18
+        ],
+        [
+         1,
+         0,
+         68,
+         3
+        ],
+        [
+         5,
+         0,
+         34,
+         33
+        ]
+       ],
+       "classes": [
+        "left_hand",
+        "right_hand",
+        "feet",
+        "tongue"
+       ],
+       "chance_level": 0.25
+      },
+      "fit_s": 1.167709665838629,
+      "inference_ms_per_window": 0.8175587362428713
+     },
+     "TE_3class_rest": {
+      "classification": {
+       "n": 432,
+       "accuracy": 0.45601851851851855,
+       "balanced_accuracy": 0.4537037037037037,
+       "f1_macro": 0.39746936786410475,
+       "confusion_matrix": [
+        [
+         132,
+         22,
+         134
+        ],
+        [
+         23,
+         16,
+         33
+        ],
+        [
+         19,
+         4,
+         49
+        ]
+       ],
+       "classes": [
+        "rest",
+        "left_hand",
+        "right_hand"
+       ],
+       "chance_level": 0.3333333333333333
+      },
+      "fit_s": 1.556090165860951,
+      "inference_ms_per_window": 0.8655049195685597,
+      "with_rejection": {
+       "n": 432,
+       "rejection_rate": 0.8611111111111112,
+       "accuracy_accepted": 0.6666666666666666,
+       "false_action_rate": 0.03935185185185185,
+       "rest_false_positive_rate": 0.04513888888888889,
+       "rest_windows": 288
+      }
+     }
+    },
+    "csp_svm": {
+     "cv5_T_2class": {
+      "classification": {
+       "n": 144,
+       "accuracy": 0.6180555555555556,
+       "balanced_accuracy": 0.6180555555555556,
+       "f1_macro": 0.6171508676946875,
+       "confusion_matrix": [
+        [
+         41,
+         31
+        ],
+        [
+         24,
+         48
+        ]
+       ],
+       "classes": [
+        "left_hand",
+        "right_hand"
+       ],
+       "chance_level": 0.5
+      },
+      "with_rejection": {
+       "n": 144,
+       "rejection_rate": 0.35416666666666663,
+       "accuracy_accepted": 0.5698924731182796,
+       "false_action_rate": 0.2777777777777778
+      },
+      "origin": "recorded",
+      "n_splits": 5
+     },
+     "TE_2class": {
+      "classification": {
+       "n": 144,
+       "accuracy": 0.6180555555555556,
+       "balanced_accuracy": 0.6180555555555556,
+       "f1_macro": 0.616557734204793,
+       "confusion_matrix": [
+        [
+         40,
+         32
+        ],
+        [
+         23,
+         49
+        ]
+       ],
+       "classes": [
+        "left_hand",
+        "right_hand"
+       ],
+       "chance_level": 0.5
+      },
+      "fit_s": 0.33518604189157486,
+      "inference_ms_per_window": 0.5649299807070444
+     },
+     "TE_4class": {
+      "classification": {
+       "n": 288,
+       "accuracy": 0.3854166666666667,
+       "balanced_accuracy": 0.38541666666666663,
+       "f1_macro": 0.3731325863678805,
+       "confusion_matrix": [
+        [
+         26,
+         8,
+         14,
+         24
+        ],
+        [
+         35,
+         11,
+         13,
+         13
+        ],
+        [
+         15,
+         7,
+         40,
+         10
+        ],
+        [
+         20,
+         4,
+         14,
+         34
+        ]
+       ],
+       "classes": [
+        "left_hand",
+        "right_hand",
+        "feet",
+        "tongue"
+       ],
+       "chance_level": 0.25
+      },
+      "fit_s": 0.7787120421417058,
+      "inference_ms_per_window": 0.44469849672168493
+     },
+     "TE_3class_rest": {
+      "classification": {
+       "n": 432,
+       "accuracy": 0.6527777777777778,
+       "balanced_accuracy": 0.3645833333333333,
+       "f1_macro": 0.34439426418761104,
+       "confusion_matrix": [
+        [
+         271,
+         5,
+         12
+        ],
+        [
+         62,
+         4,
+         6
+        ],
+        [
+         65,
+         0,
+         7
+        ]
+       ],
+       "classes": [
+        "rest",
+        "left_hand",
+        "right_hand"
+       ],
+       "chance_level": 0.3333333333333333
+      },
+      "fit_s": 1.110855792183429,
+      "inference_ms_per_window": 1.1320501518504764,
+      "with_rejection": {
+       "n": 432,
+       "rejection_rate": 1.0,
+       "accuracy_accepted": NaN,
+       "false_action_rate": 0.0,
+       "rest_false_positive_rate": 0.0,
+       "rest_windows": 288
+      }
+     }
+    },
+    "fbcsp_lda": {
+     "cv5_T_2class": {
+      "classification": {
+       "n": 144,
+       "accuracy": 0.5833333333333334,
+       "balanced_accuracy": 0.5833333333333333,
+       "f1_macro": 0.578125,
+       "confusion_matrix": [
+        [
+         34,
+         38
+        ],
+        [
+         22,
+         50
+        ]
+       ],
+       "classes": [
+        "left_hand",
+        "right_hand"
+       ],
+       "chance_level": 0.5
+      },
+      "with_rejection": {
+       "n": 144,
+       "rejection_rate": 0.25,
+       "accuracy_accepted": 0.6296296296296297,
+       "false_action_rate": 0.2777777777777778
+      },
+      "origin": "recorded",
+      "n_splits": 5
+     },
+     "TE_2class": {
+      "classification": {
+       "n": 144,
+       "accuracy": 0.5625,
+       "balanced_accuracy": 0.5625,
+       "f1_macro": 0.49394767668879347,
+       "confusion_matrix": [
+        [
+         67,
+         5
+        ],
+        [
+         58,
+         14
+        ]
+       ],
+       "classes": [
+        "left_hand",
+        "right_hand"
+       ],
+       "chance_level": 0.5
+      },
+      "fit_s": 1.709784041158855,
+      "inference_ms_per_window": 1.986716430918831
+     },
+     "TE_4class": {
+      "classification": {
+       "n": 288,
+       "accuracy": 0.4270833333333333,
+       "balanced_accuracy": 0.4270833333333333,
+       "f1_macro": 0.3766034244154835,
+       "confusion_matrix": [
+        [
+         8,
+         11,
+         27,
+         26
+        ],
+        [
+         7,
+         20,
+         30,
+         15
+        ],
+        [
+         0,
+         4,
+         67,
+         1
+        ],
+        [
+         5,
+         8,
+         31,
+         28
+        ]
+       ],
+       "classes": [
+        "left_hand",
+        "right_hand",
+        "feet",
+        "tongue"
+       ],
+       "chance_level": 0.25
+      },
+      "fit_s": 4.4198545827530324,
+      "inference_ms_per_window": 1.781494214406444
+     },
+     "TE_3class_rest": {
+      "classification": {
+       "n": 432,
+       "accuracy": 0.6944444444444444,
+       "balanced_accuracy": 0.4270833333333333,
+       "f1_macro": 0.43059378126085224,
+       "confusion_matrix": [
+        [
+         277,
+         8,
+         3
+        ],
+        [
+         46,
+         10,
+         16
+        ],
+        [
+         52,
+         7,
+         13
+        ]
+       ],
+       "classes": [
+        "rest",
+        "left_hand",
+        "right_hand"
+       ],
+       "chance_level": 0.3333333333333333
+      },
+      "fit_s": 6.421153458766639,
+      "inference_ms_per_window": 1.752118345056833,
+      "with_rejection": {
+       "n": 432,
+       "rejection_rate": 0.4004629629629629,
+       "accuracy_accepted": 0.7451737451737451,
+       "false_action_rate": 0.03009259259259259,
+       "rest_false_positive_rate": 0.010416666666666666,
+       "rest_windows": 288
+      }
+     }
+    },
+    "mdm": {
+     "cv5_T_2class": {
+      "classification": {
+       "n": 144,
+       "accuracy": 0.5347222222222222,
+       "balanced_accuracy": 0.5347222222222222,
+       "f1_macro": 0.534160590990295,
+       "confusion_matrix": [
+        [
+         41,
+         31
+        ],
+        [
+         36,
+         36
+        ]
+       ],
+       "classes": [
+        "left_hand",
+        "right_hand"
+       ],
+       "chance_level": 0.5
+      },
+      "with_rejection": {
+       "n": 144,
+       "rejection_rate": 0.9027777777777778,
+       "accuracy_accepted": 0.6428571428571429,
+       "false_action_rate": 0.034722222222222224
+      },
+      "origin": "recorded",
+      "n_splits": 5
+     },
+     "TE_2class": {
+      "classification": {
+       "n": 144,
+       "accuracy": 0.5972222222222222,
+       "balanced_accuracy": 0.5972222222222222,
+       "f1_macro": 0.5908289241622575,
+       "confusion_matrix": [
+        [
+         34,
+         38
+        ],
+        [
+         20,
+         52
+        ]
+       ],
+       "classes": [
+        "left_hand",
+        "right_hand"
+       ],
+       "chance_level": 0.5
+      },
+      "fit_s": 0.19782141596078873,
+      "inference_ms_per_window": 0.7896192158417156
+     },
+     "TE_4class": {
+      "classification": {
+       "n": 288,
+       "accuracy": 0.4479166666666667,
+       "balanced_accuracy": 0.44791666666666663,
+       "f1_macro": 0.4202347445131288,
+       "confusion_matrix": [
+        [
+         18,
+         10,
+         29,
+         15
+        ],
+        [
+         9,
+         23,
+         29,
+         11
+        ],
+        [
+         4,
+         1,
+         64,
+         3
+        ],
+        [
+         7,
+         6,
+         35,
+         24
+        ]
+       ],
+       "classes": [
+        "left_hand",
+        "right_hand",
+        "feet",
+        "tongue"
+       ],
+       "chance_level": 0.25
+      },
+      "fit_s": 0.37113358406350017,
+      "inference_ms_per_window": 0.7990826108855091
+     },
+     "TE_3class_rest": {
+      "classification": {
+       "n": 432,
+       "accuracy": 0.4027777777777778,
+       "balanced_accuracy": 0.4583333333333333,
+       "f1_macro": 0.3753574719644144,
+       "confusion_matrix": [
+        [
+         100,
+         53,
+         135
+        ],
+        [
+         10,
+         24,
+         38
+        ],
+        [
+         8,
+         14,
+         50
+        ]
+       ],
+       "classes": [
+        "rest",
+        "left_hand",
+        "right_hand"
+       ],
+       "chance_level": 0.3333333333333333
+      },
+      "fit_s": 0.5678923749364913,
+      "inference_ms_per_window": 0.7306603009864274,
+      "with_rejection": {
+       "n": 432,
+       "rejection_rate": 1.0,
+       "accuracy_accepted": NaN,
+       "false_action_rate": 0.0,
+       "rest_false_positive_rate": 0.0,
+       "rest_windows": 288
+      }
+     }
+    },
+    "tangent_space_lr": {
+     "cv5_T_2class": {
+      "classification": {
+       "n": 144,
+       "accuracy": 0.5694444444444444,
+       "balanced_accuracy": 0.5694444444444444,
+       "f1_macro": 0.568695652173913,
+       "confusion_matrix": [
+        [
+         38,
+         34
+        ],
+        [
+         28,
+         44
+        ]
+       ],
+       "classes": [
+        "left_hand",
+        "right_hand"
+       ],
+       "chance_level": 0.5
+      },
+      "with_rejection": {
+       "n": 144,
+       "rejection_rate": 0.5555555555555556,
+       "accuracy_accepted": 0.65625,
+       "false_action_rate": 0.1527777777777778
+      },
+      "origin": "recorded",
+      "n_splits": 5
+     },
+     "TE_2class": {
+      "classification": {
+       "n": 144,
+       "accuracy": 0.5972222222222222,
+       "balanced_accuracy": 0.5972222222222223,
+       "f1_macro": 0.5971445109010225,
+       "confusion_matrix": [
+        [
+         42,
+         30
+        ],
+        [
+         28,
+         44
+        ]
+       ],
+       "classes": [
+        "left_hand",
+        "right_hand"
+       ],
+       "chance_level": 0.5
+      },
+      "fit_s": 0.20707795768976212,
+      "inference_ms_per_window": 0.6927109368714608
+     },
+     "TE_4class": {
+      "classification": {
+       "n": 288,
+       "accuracy": 0.4965277777777778,
+       "balanced_accuracy": 0.4965277777777778,
+       "f1_macro": 0.4913959207156117,
+       "confusion_matrix": [
+        [
+         32,
+         15,
+         11,
+         14
+        ],
+        [
+         22,
+         33,
+         6,
+         11
+        ],
+        [
+         9,
+         6,
+         51,
+         6
+        ],
+        [
+         13,
+         15,
+         17,
+         27
+        ]
+       ],
+       "classes": [
+        "left_hand",
+        "right_hand",
+        "feet",
+        "tongue"
+       ],
+       "chance_level": 0.25
+      },
+      "fit_s": 0.367812457960099,
+      "inference_ms_per_window": 0.6610814517544996
+     },
+     "TE_3class_rest": {
+      "classification": {
+       "n": 432,
+       "accuracy": 0.5879629629629629,
+       "balanced_accuracy": 0.40509259259259256,
+       "f1_macro": 0.4019305172843566,
+       "confusion_matrix": [
+        [
+         222,
+         45,
+         21
+        ],
+        [
+         43,
+         22,
+         7
+        ],
+        [
+         44,
+         18,
+         10
+        ]
+       ],
+       "classes": [
+        "rest",
+        "left_hand",
+        "right_hand"
+       ],
+       "chance_level": 0.3333333333333333
+      },
+      "fit_s": 0.577309999614954,
+      "inference_ms_per_window": 0.6948731671501365,
+      "with_rejection": {
+       "n": 432,
+       "rejection_rate": 0.5902777777777778,
+       "accuracy_accepted": 0.7231638418079096,
+       "false_action_rate": 0.027777777777777776,
+       "rest_false_positive_rate": 0.03819444444444445,
+       "rest_windows": 288
+      }
+     }
+    }
+   },
+   "recentered_ts_lr": {
+    "TE_2class": {
+     "classification": {
+      "n": 144,
+      "accuracy": 0.6041666666666666,
+      "balanced_accuracy": 0.6041666666666667,
+      "f1_macro": 0.6041475765613696,
+      "confusion_matrix": [
+       [
+        43,
+        29
+       ],
+       [
+        28,
+        44
+       ]
+      ],
+      "classes": [
+       "left_hand",
+       "right_hand"
+      ],
+      "chance_level": 0.5
+     }
+    },
+    "TE_4class": {
+     "classification": {
+      "n": 288,
+      "accuracy": 0.4965277777777778,
+      "balanced_accuracy": 0.49652777777777773,
+      "f1_macro": 0.4952618904172932,
+      "confusion_matrix": [
+       [
+        29,
+        14,
+        11,
+        18
+       ],
+       [
+        19,
+        36,
+        4,
+        13
+       ],
+       [
+        9,
+        7,
+        46,
+        10
+       ],
+       [
+        10,
+        16,
+        14,
+        32
+       ]
+      ],
+      "classes": [
+       "left_hand",
+       "right_hand",
+       "feet",
+       "tongue"
+      ],
+      "chance_level": 0.25
+     }
+    }
+   },
+   "session_adaptation_3class": {
+    "n_adapt_windows": 96,
+    "n_test": 288,
+    "not_adapted": {
+     "classification": {
+      "n": 288,
+      "accuracy": 0.5486111111111112,
+      "balanced_accuracy": 0.3732638888888889,
+      "f1_macro": 0.36630363025845614,
+      "confusion_matrix": [
+       [
+        139,
+        35,
+        18
+       ],
+       [
+        32,
+        14,
+        2
+       ],
+       [
+        30,
+        13,
+        5
+       ]
+      ],
+      "classes": [
+       "rest",
+       "left_hand",
+       "right_hand"
+      ],
+      "chance_level": 0.3333333333333333
+     },
+     "with_rejection": {
+      "n": 288,
+      "rejection_rate": 0.6180555555555556,
+      "accuracy_accepted": 0.6454545454545455,
+      "false_action_rate": 0.03819444444444445,
+      "rest_false_positive_rate": 0.052083333333333336,
+      "rest_windows": 192
+     }
+    },
+    "adapted": {
+     "classification": {
+      "n": 288,
+      "accuracy": 0.6006944444444444,
+      "balanced_accuracy": 0.37847222222222215,
+      "f1_macro": 0.37334267040149394,
+      "confusion_matrix": [
+       [
+        158,
+        19,
+        15
+       ],
+       [
+        36,
+        11,
+        1
+       ],
+       [
+        34,
+        10,
+        4
+       ]
+      ],
+      "classes": [
+       "rest",
+       "left_hand",
+       "right_hand"
+      ],
+      "chance_level": 0.3333333333333333
+     },
+     "with_rejection": {
+      "n": 288,
+      "rejection_rate": 0.42708333333333337,
+      "accuracy_accepted": 0.703030303030303,
+      "false_action_rate": 0.024305555555555556,
+      "rest_false_positive_rate": 0.036458333333333336,
+      "rest_windows": 192
+     }
+    }
+   }
+  },
+  {
+   "subject": 3,
+   "origin": "recorded",
+   "n_epochs_T": {
+    "rest": 288,
+    "left_hand": 72,
+    "right_hand": 72,
+    "feet": 72,
+    "tongue": 72
+   },
+   "n_epochs_E": {
+    "rest": 288,
+    "left_hand": 72,
+    "right_hand": 72,
+    "feet": 72,
+    "tongue": 72
+   },
+   "session_shift": {
+    "riemann_distance_between_means": 0.9940365985003755,
+    "mean_within_session_dispersion": 2.7878274954229827,
+    "shift_ratio": 0.35656316616877165,
+    "log_power_change_per_channel": [
+     -0.1251231853528676,
+     -0.07478256889226964,
+     -0.0980142173337204,
+     -0.10027527105821443,
+     -0.08863661995718619,
+     -0.09584659352414748,
+     -0.17460748090723666,
+     -0.11076459655450765,
+     -0.07702591928666092,
+     -0.07260155689624614,
+     -0.04708760325575101,
+     -0.03783884238716162,
+     -0.05756503326290208,
+     -0.0754263860961717,
+     -0.05317906399746253,
+     -0.003265472012490722,
+     0.017032183965620007,
+     0.007184654132686319,
+     -0.046490550678027986,
+     -0.009438953128649175,
+     0.01910272928034029,
+     -0.05132534406930045
+    ],
+    "mean_abs_log_power_change": 0.06557340118316458
+   },
+   "pipelines": {
+    "csp_lda": {
+     "cv5_T_2class": {
+      "classification": {
+       "n": 144,
+       "accuracy": 0.9861111111111112,
+       "balanced_accuracy": 0.9861111111111112,
+       "f1_macro": 0.9861084314103801,
+       "confusion_matrix": [
+        [
+         72,
+         0
+        ],
+        [
+         2,
+         70
+        ]
+       ],
+       "classes": [
+        "left_hand",
+        "right_hand"
+       ],
+       "chance_level": 0.5
+      },
+      "with_rejection": {
+       "n": 144,
+       "rejection_rate": 0.02083333333333337,
+       "accuracy_accepted": 0.9858156028368794,
+       "false_action_rate": 0.013888888888888888
+      },
+      "origin": "recorded",
+      "n_splits": 5
+     },
+     "TE_2class": {
+      "classification": {
+       "n": 144,
+       "accuracy": 0.9722222222222222,
+       "balanced_accuracy": 0.9722222222222223,
+       "f1_macro": 0.9722168628207601,
+       "confusion_matrix": [
+        [
+         69,
+         3
+        ],
+        [
+         1,
+         71
+        ]
+       ],
+       "classes": [
+        "left_hand",
+        "right_hand"
+       ],
+       "chance_level": 0.5
+      },
+      "fit_s": 0.35395387513563037,
+      "inference_ms_per_window": 0.5606365739367902
+     },
+     "TE_4class": {
+      "classification": {
+       "n": 288,
+       "accuracy": 0.75,
+       "balanced_accuracy": 0.75,
+       "f1_macro": 0.7322088692107668,
+       "confusion_matrix": [
+        [
+         58,
+         6,
+         1,
+         7
+        ],
+        [
+         0,
+         72,
+         0,
+         0
+        ],
+        [
+         3,
+         2,
+         23,
+         44
+        ],
+        [
+         2,
+         1,
+         6,
+         63
+        ]
+       ],
+       "classes": [
+        "left_hand",
+        "right_hand",
+        "feet",
+        "tongue"
+       ],
+       "chance_level": 0.25
+      },
+      "fit_s": 1.2174497502855957,
+      "inference_ms_per_window": 0.9015639483954551
+     },
+     "TE_3class_rest": {
+      "classification": {
+       "n": 432,
+       "accuracy": 0.8912037037037037,
+       "balanced_accuracy": 0.8692129629629629,
+       "f1_macro": 0.8533962392948341,
+       "confusion_matrix": [
+        [
+         263,
+         4,
+         21
+        ],
+        [
+         15,
+         50,
+         7
+        ],
+        [
+         0,
+         0,
+         72
+        ]
+       ],
+       "classes": [
+        "rest",
+        "left_hand",
+        "right_hand"
+       ],
+       "chance_level": 0.3333333333333333
+      },
+      "fit_s": 1.6455369158647954,
+      "inference_ms_per_window": 0.6834413593255535,
+      "with_rejection": {
+       "n": 432,
+       "rejection_rate": 0.10879629629629628,
+       "accuracy_accepted": 0.922077922077922,
+       "false_action_rate": 0.05787037037037037,
+       "rest_false_positive_rate": 0.06597222222222222,
+       "rest_windows": 288
+      }
+     }
+    },
+    "csp_svm": {
+     "cv5_T_2class": {
+      "classification": {
+       "n": 144,
+       "accuracy": 0.9583333333333334,
+       "balanced_accuracy": 0.9583333333333333,
+       "f1_macro": 0.9583252942311402,
+       "confusion_matrix": [
+        [
+         68,
+         4
+        ],
+        [
+         2,
+         70
+        ]
+       ],
+       "classes": [
+        "left_hand",
+        "right_hand"
+       ],
+       "chance_level": 0.5
+      },
+      "with_rejection": {
+       "n": 144,
+       "rejection_rate": 0.06944444444444442,
+       "accuracy_accepted": 0.9776119402985075,
+       "false_action_rate": 0.020833333333333332
+      },
+      "origin": "recorded",
+      "n_splits": 5
+     },
+     "TE_2class": {
+      "classification": {
+       "n": 144,
+       "accuracy": 0.9583333333333334,
+       "balanced_accuracy": 0.9583333333333333,
+       "f1_macro": 0.9582608695652174,
+       "confusion_matrix": [
+        [
+         66,
+         6
+        ],
+        [
+         0,
+         72
+        ]
+       ],
+       "classes": [
+        "left_hand",
+        "right_hand"
+       ],
+       "chance_level": 0.5
+      },
+      "fit_s": 0.34032300021499395,
+      "inference_ms_per_window": 0.5293593761355927
+     },
+     "TE_4class": {
+      "classification": {
+       "n": 288,
+       "accuracy": 0.6979166666666666,
+       "balanced_accuracy": 0.6979166666666667,
+       "f1_macro": 0.679297857599526,
+       "confusion_matrix": [
+        [
+         48,
+         10,
+         4,
+         10
+        ],
+        [
+         0,
+         69,
+         0,
+         3
+        ],
+        [
+         2,
+         5,
+         21,
+         44
+        ],
+        [
+         2,
+         1,
+         6,
+         63
+        ]
+       ],
+       "classes": [
+        "left_hand",
+        "right_hand",
+        "feet",
+        "tongue"
+       ],
+       "chance_level": 0.25
+      },
+      "fit_s": 0.6897149588912725,
+      "inference_ms_per_window": 0.5122155659288788
+     },
+     "TE_3class_rest": {
+      "classification": {
+       "n": 432,
+       "accuracy": 0.8495370370370371,
+       "balanced_accuracy": 0.7650462962962963,
+       "f1_macro": 0.7708171448190563,
+       "confusion_matrix": [
+        [
+         269,
+         2,
+         17
+        ],
+        [
+         36,
+         30,
+         6
+        ],
+        [
+         4,
+         0,
+         68
+        ]
+       ],
+       "classes": [
+        "rest",
+        "left_hand",
+        "right_hand"
+       ],
+       "chance_level": 0.3333333333333333
+      },
+      "fit_s": 1.0988465826958418,
+      "inference_ms_per_window": 1.0205240159174773,
+      "with_rejection": {
+       "n": 432,
+       "rejection_rate": 0.00462962962962965,
+       "accuracy_accepted": 0.8511627906976744,
+       "false_action_rate": 0.05787037037037037,
+       "rest_false_positive_rate": 0.06597222222222222,
+       "rest_windows": 288
+      }
+     }
+    },
+    "fbcsp_lda": {
+     "cv5_T_2class": {
+      "classification": {
+       "n": 144,
+       "accuracy": 0.9375,
+       "balanced_accuracy": 0.9375,
+       "f1_macro": 0.9374728614850196,
+       "confusion_matrix": [
+        [
+         69,
+         3
+        ],
+        [
+         6,
+         66
+        ]
+       ],
+       "classes": [
+        "left_hand",
+        "right_hand"
+       ],
+       "chance_level": 0.5
+      },
+      "with_rejection": {
+       "n": 144,
+       "rejection_rate": 0.04166666666666663,
+       "accuracy_accepted": 0.9492753623188406,
+       "false_action_rate": 0.04861111111111111
+      },
+      "origin": "recorded",
+      "n_splits": 5
+     },
+     "TE_2class": {
+      "classification": {
+       "n": 144,
+       "accuracy": 0.9583333333333334,
+       "balanced_accuracy": 0.9583333333333334,
+       "f1_macro": 0.9583011583011583,
+       "confusion_matrix": [
+        [
+         67,
+         5
+        ],
+        [
+         1,
+         71
+        ]
+       ],
+       "classes": [
+        "left_hand",
+        "right_hand"
+       ],
+       "chance_level": 0.5
+      },
+      "fit_s": 1.6664258749224246,
+      "inference_ms_per_window": 1.8665532439222767
+     },
+     "TE_4class": {
+      "classification": {
+       "n": 288,
+       "accuracy": 0.8194444444444444,
+       "balanced_accuracy": 0.8194444444444444,
+       "f1_macro": 0.8149096728863846,
+       "confusion_matrix": [
+        [
+         57,
+         6,
+         4,
+         5
+        ],
+        [
+         0,
+         72,
+         0,
+         0
+        ],
+        [
+         4,
+         6,
+         45,
+         17
+        ],
+        [
+         2,
+         1,
+         7,
+         62
+        ]
+       ],
+       "classes": [
+        "left_hand",
+        "right_hand",
+        "feet",
+        "tongue"
+       ],
+       "chance_level": 0.25
+      },
+      "fit_s": 4.457636042032391,
+      "inference_ms_per_window": 1.8855089696848557
+     },
+     "TE_3class_rest": {
+      "classification": {
+       "n": 432,
+       "accuracy": 0.9305555555555556,
+       "balanced_accuracy": 0.8819444444444445,
+       "f1_macro": 0.8923352633030053,
+       "confusion_matrix": [
+        [
+         282,
+         1,
+         5
+        ],
+        [
+         12,
+         51,
+         9
+        ],
+        [
+         3,
+         0,
+         69
+        ]
+       ],
+       "classes": [
+        "rest",
+        "left_hand",
+        "right_hand"
+       ],
+       "chance_level": 0.3333333333333333
+      },
+      "fit_s": 6.130283165723085,
+      "inference_ms_per_window": 1.60351022431213,
+      "with_rejection": {
+       "n": 432,
+       "rejection_rate": 0.06481481481481477,
+       "accuracy_accepted": 0.9603960396039604,
+       "false_action_rate": 0.020833333333333332,
+       "rest_false_positive_rate": 0.020833333333333332,
+       "rest_windows": 288
+      }
+     }
+    },
+    "mdm": {
+     "cv5_T_2class": {
+      "classification": {
+       "n": 144,
+       "accuracy": 0.9444444444444444,
+       "balanced_accuracy": 0.9444444444444444,
+       "f1_macro": 0.9444444444444444,
+       "confusion_matrix": [
+        [
+         68,
+         4
+        ],
+        [
+         4,
+         68
+        ]
+       ],
+       "classes": [
+        "left_hand",
+        "right_hand"
+       ],
+       "chance_level": 0.5
+      },
+      "with_rejection": {
+       "n": 144,
+       "rejection_rate": 0.11805555555555558,
+       "accuracy_accepted": 0.984251968503937,
+       "false_action_rate": 0.013888888888888888
+      },
+      "origin": "recorded",
+      "n_splits": 5
+     },
+     "TE_2class": {
+      "classification": {
+       "n": 144,
+       "accuracy": 0.9375,
+       "balanced_accuracy": 0.9375,
+       "f1_macro": 0.9372549019607843,
+       "confusion_matrix": [
+        [
+         63,
+         9
+        ],
+        [
+         0,
+         72
+        ]
+       ],
+       "classes": [
+        "left_hand",
+        "right_hand"
+       ],
+       "chance_level": 0.5
+      },
+      "fit_s": 0.18466558307409286,
+      "inference_ms_per_window": 0.9702798043791618
+     },
+     "TE_4class": {
+      "classification": {
+       "n": 288,
+       "accuracy": 0.6666666666666666,
+       "balanced_accuracy": 0.6666666666666667,
+       "f1_macro": 0.6594233555518094,
+       "confusion_matrix": [
+        [
+         44,
+         6,
+         7,
+         15
+        ],
+        [
+         0,
+         61,
+         0,
+         11
+        ],
+        [
+         3,
+         2,
+         23,
+         44
+        ],
+        [
+         2,
+         1,
+         5,
+         64
+        ]
+       ],
+       "classes": [
+        "left_hand",
+        "right_hand",
+        "feet",
+        "tongue"
+       ],
+       "chance_level": 0.25
+      },
+      "fit_s": 0.38794029224663973,
+      "inference_ms_per_window": 0.8376997995785334
+     },
+     "TE_3class_rest": {
+      "classification": {
+       "n": 432,
+       "accuracy": 0.8449074074074074,
+       "balanced_accuracy": 0.7974537037037037,
+       "f1_macro": 0.792624685681822,
+       "confusion_matrix": [
+        [
+         257,
+         11,
+         20
+        ],
+        [
+         17,
+         47,
+         8
+        ],
+        [
+         11,
+         0,
+         61
+        ]
+       ],
+       "classes": [
+        "rest",
+        "left_hand",
+        "right_hand"
+       ],
+       "chance_level": 0.3333333333333333
+      },
+      "fit_s": 0.5889938748441637,
+      "inference_ms_per_window": 0.7130588335847413,
+      "with_rejection": {
+       "n": 432,
+       "rejection_rate": 0.14583333333333337,
+       "accuracy_accepted": 0.9051490514905149,
+       "false_action_rate": 0.046296296296296294,
+       "rest_false_positive_rate": 0.06597222222222222,
+       "rest_windows": 288
+      }
+     }
+    },
+    "tangent_space_lr": {
+     "cv5_T_2class": {
+      "classification": {
+       "n": 144,
+       "accuracy": 0.9722222222222222,
+       "balanced_accuracy": 0.9722222222222222,
+       "f1_macro": 0.9722222222222222,
+       "confusion_matrix": [
+        [
+         70,
+         2
+        ],
+        [
+         2,
+         70
+        ]
+       ],
+       "classes": [
+        "left_hand",
+        "right_hand"
+       ],
+       "chance_level": 0.5
+      },
+      "with_rejection": {
+       "n": 144,
+       "rejection_rate": 0.10416666666666663,
+       "accuracy_accepted": 0.9922480620155039,
+       "false_action_rate": 0.006944444444444444
+      },
+      "origin": "recorded",
+      "n_splits": 5
+     },
+     "TE_2class": {
+      "classification": {
+       "n": 144,
+       "accuracy": 0.9513888888888888,
+       "balanced_accuracy": 0.9513888888888888,
+       "f1_macro": 0.9512737467975056,
+       "confusion_matrix": [
+        [
+         65,
+         7
+        ],
+        [
+         0,
+         72
+        ]
+       ],
+       "classes": [
+        "left_hand",
+        "right_hand"
+       ],
+       "chance_level": 0.5
+      },
+      "fit_s": 0.19310024986043572,
+      "inference_ms_per_window": 0.7275636598933488
+     },
+     "TE_4class": {
+      "classification": {
+       "n": 288,
+       "accuracy": 0.8506944444444444,
+       "balanced_accuracy": 0.8506944444444444,
+       "f1_macro": 0.8457623561592152,
+       "confusion_matrix": [
+        [
+         65,
+         3,
+         3,
+         1
+        ],
+        [
+         0,
+         72,
+         0,
+         0
+        ],
+        [
+         4,
+         4,
+         45,
+         19
+        ],
+        [
+         3,
+         1,
+         5,
+         63
+        ]
+       ],
+       "classes": [
+        "left_hand",
+        "right_hand",
+        "feet",
+        "tongue"
+       ],
+       "chance_level": 0.25
+      },
+      "fit_s": 0.36598429176956415,
+      "inference_ms_per_window": 0.7500143223700838
+     },
+     "TE_3class_rest": {
+      "classification": {
+       "n": 432,
+       "accuracy": 0.9375,
+       "balanced_accuracy": 0.9270833333333334,
+       "f1_macro": 0.9177356247429901,
+       "confusion_matrix": [
+        [
+         273,
+         5,
+         10
+        ],
+        [
+         7,
+         62,
+         3
+        ],
+        [
+         2,
+         0,
+         70
+        ]
+       ],
+       "classes": [
+        "rest",
+        "left_hand",
+        "right_hand"
+       ],
+       "chance_level": 0.3333333333333333
+      },
+      "fit_s": 0.5347734168171883,
+      "inference_ms_per_window": 0.6660412807293512,
+      "with_rejection": {
+       "n": 432,
+       "rejection_rate": 0.09953703703703709,
+       "accuracy_accepted": 0.974293059125964,
+       "false_action_rate": 0.016203703703703703,
+       "rest_false_positive_rate": 0.024305555555555556,
+       "rest_windows": 288
+      }
+     }
+    }
+   },
+   "recentered_ts_lr": {
+    "TE_2class": {
+     "classification": {
+      "n": 144,
+      "accuracy": 0.9930555555555556,
+      "balanced_accuracy": 0.9930555555555556,
+      "f1_macro": 0.9930552206414276,
+      "confusion_matrix": [
+       [
+        71,
+        1
+       ],
+       [
+        0,
+        72
+       ]
+      ],
+      "classes": [
+       "left_hand",
+       "right_hand"
+      ],
+      "chance_level": 0.5
+     }
+    },
+    "TE_4class": {
+     "classification": {
+      "n": 288,
+      "accuracy": 0.8506944444444444,
+      "balanced_accuracy": 0.8506944444444444,
+      "f1_macro": 0.8509386803965957,
+      "confusion_matrix": [
+       [
+        65,
+        1,
+        5,
+        1
+       ],
+       [
+        2,
+        68,
+        1,
+        1
+       ],
+       [
+        4,
+        1,
+        58,
+        9
+       ],
+       [
+        4,
+        0,
+        14,
+        54
+       ]
+      ],
+      "classes": [
+       "left_hand",
+       "right_hand",
+       "feet",
+       "tongue"
+      ],
+      "chance_level": 0.25
+     }
+    }
+   },
+   "session_adaptation_3class": {
+    "n_adapt_windows": 96,
+    "n_test": 288,
+    "not_adapted": {
+     "classification": {
+      "n": 288,
+      "accuracy": 0.9479166666666666,
+      "balanced_accuracy": 0.921875,
+      "f1_macro": 0.9281762067742538,
+      "confusion_matrix": [
+       [
+        187,
+        0,
+        5
+       ],
+       [
+        7,
+        39,
+        2
+       ],
+       [
+        1,
+        0,
+        47
+       ]
+      ],
+      "classes": [
+       "rest",
+       "left_hand",
+       "right_hand"
+      ],
+      "chance_level": 0.3333333333333333
+     },
+     "with_rejection": {
+      "n": 288,
+      "rejection_rate": 0.09375,
+      "accuracy_accepted": 0.9846743295019157,
+      "false_action_rate": 0.006944444444444444,
+      "rest_false_positive_rate": 0.010416666666666666,
+      "rest_windows": 192
+     }
+    },
+    "adapted": {
+     "classification": {
+      "n": 288,
+      "accuracy": 0.8854166666666666,
+      "balanced_accuracy": 0.78125,
+      "f1_macro": 0.8244664878891231,
+      "confusion_matrix": [
+       [
+        190,
+        0,
+        2
+       ],
+       [
+        26,
+        22,
+        0
+       ],
+       [
+        5,
+        0,
+        43
+       ]
+      ],
+      "classes": [
+       "rest",
+       "left_hand",
+       "right_hand"
+      ],
+      "chance_level": 0.3333333333333333
+     },
+     "with_rejection": {
+      "n": 288,
+      "rejection_rate": 0.14930555555555558,
+      "accuracy_accepted": 0.9469387755102041,
+      "false_action_rate": 0.003472222222222222,
+      "rest_false_positive_rate": 0.005208333333333333,
+      "rest_windows": 192
+     }
+    }
+   }
+  },
+  {
+   "subject": 4,
+   "origin": "recorded",
+   "n_epochs_T": {
+    "rest": 288,
+    "left_hand": 72,
+    "right_hand": 72,
+    "feet": 72,
+    "tongue": 72
+   },
+   "n_epochs_E": {
+    "rest": 288,
+    "left_hand": 72,
+    "right_hand": 72,
+    "feet": 72,
+    "tongue": 72
+   },
+   "session_shift": {
+    "riemann_distance_between_means": 1.1405044791858054,
+    "mean_within_session_dispersion": 2.2779182537196894,
+    "shift_ratio": 0.500678405523744,
+    "log_power_change_per_channel": [
+     0.0942509921072543,
+     0.03975360438449327,
+     0.06682736087481,
+     0.06663112643767954,
+     0.0537792204029115,
+     0.05318426588345426,
+     -0.029268373842120887,
+     -0.000759139992908775,
+     0.05729375888505572,
+     0.06898319781007922,
+     0.05739771163722063,
+     0.03418551577916995,
+     0.029065348274920133,
+     0.04010469016660734,
+     0.06790602256151246,
+     0.07431519538870734,
+     0.08335943475941399,
+     0.07312791759187665,
+     0.08822029621619798,
+     0.0929964237222678,
+     0.11903588401483267,
+     0.1327158414253602
+    ],
+    "mean_abs_log_power_change": 0.06468915100722067
+   },
+   "pipelines": {
+    "csp_lda": {
+     "cv5_T_2class": {
+      "classification": {
+       "n": 144,
+       "accuracy": 0.6319444444444444,
+       "balanced_accuracy": 0.6319444444444444,
+       "f1_macro": 0.631500168992323,
+       "confusion_matrix": [
+        [
+         48,
+         24
+        ],
+        [
+         29,
+         43
+        ]
+       ],
+       "classes": [
+        "left_hand",
+        "right_hand"
+       ],
+       "chance_level": 0.5
+      },
+      "with_rejection": {
+       "n": 144,
+       "rejection_rate": 0.2847222222222222,
+       "accuracy_accepted": 0.7184466019417476,
+       "false_action_rate": 0.2013888888888889
+      },
+      "origin": "recorded",
+      "n_splits": 5
+     },
+     "TE_2class": {
+      "classification": {
+       "n": 144,
+       "accuracy": 0.6805555555555556,
+       "balanced_accuracy": 0.6805555555555556,
+       "f1_macro": 0.6775073028237586,
+       "confusion_matrix": [
+        [
+         42,
+         30
+        ],
+        [
+         16,
+         56
+        ]
+       ],
+       "classes": [
+        "left_hand",
+        "right_hand"
+       ],
+       "chance_level": 0.5
+      },
+      "fit_s": 0.30958174960687757,
+      "inference_ms_per_window": 0.5702210635515965
+     },
+     "TE_4class": {
+      "classification": {
+       "n": 288,
+       "accuracy": 0.5902777777777778,
+       "balanced_accuracy": 0.5902777777777778,
+       "f1_macro": 0.5715300797268141,
+       "confusion_matrix": [
+        [
+         34,
+         26,
+         10,
+         2
+        ],
+        [
+         3,
+         59,
+         3,
+         7
+        ],
+        [
+         3,
+         6,
+         21,
+         42
+        ],
+        [
+         3,
+         7,
+         6,
+         56
+        ]
+       ],
+       "classes": [
+        "left_hand",
+        "right_hand",
+        "feet",
+        "tongue"
+       ],
+       "chance_level": 0.25
+      },
+      "fit_s": 1.0688653332181275,
+      "inference_ms_per_window": 0.5288158297642238
+     },
+     "TE_3class_rest": {
+      "classification": {
+       "n": 432,
+       "accuracy": 0.7870370370370371,
+       "balanced_accuracy": 0.6087962962962963,
+       "f1_macro": 0.61339948737209,
+       "confusion_matrix": [
+        [
+         278,
+         1,
+         9
+        ],
+        [
+         45,
+         12,
+         15
+        ],
+        [
+         19,
+         3,
+         50
+        ]
+       ],
+       "classes": [
+        "rest",
+        "left_hand",
+        "right_hand"
+       ],
+       "chance_level": 0.3333333333333333
+      },
+      "fit_s": 1.3763369587250054,
+      "inference_ms_per_window": 0.6581667608029589,
+      "with_rejection": {
+       "n": 432,
+       "rejection_rate": 0.34490740740740744,
+       "accuracy_accepted": 0.901060070671378,
+       "false_action_rate": 0.011574074074074073,
+       "rest_false_positive_rate": 0.010416666666666666,
+       "rest_windows": 288
+      }
+     }
+    },
+    "csp_svm": {
+     "cv5_T_2class": {
+      "classification": {
+       "n": 144,
+       "accuracy": 0.6666666666666666,
+       "balanced_accuracy": 0.6666666666666667,
+       "f1_macro": 0.6666023538491221,
+       "confusion_matrix": [
+        [
+         47,
+         25
+        ],
+        [
+         23,
+         49
+        ]
+       ],
+       "classes": [
+        "left_hand",
+        "right_hand"
+       ],
+       "chance_level": 0.5
+      },
+      "with_rejection": {
+       "n": 144,
+       "rejection_rate": 0.3055555555555556,
+       "accuracy_accepted": 0.69,
+       "false_action_rate": 0.2152777777777778
+      },
+      "origin": "recorded",
+      "n_splits": 5
+     },
+     "TE_2class": {
+      "classification": {
+       "n": 144,
+       "accuracy": 0.6875,
+       "balanced_accuracy": 0.6875,
+       "f1_macro": 0.686759800841108,
+       "confusion_matrix": [
+        [
+         46,
+         26
+        ],
+        [
+         19,
+         53
+        ]
+       ],
+       "classes": [
+        "left_hand",
+        "right_hand"
+       ],
+       "chance_level": 0.5
+      },
+      "fit_s": 0.21816425025463104,
+      "inference_ms_per_window": 0.4598839700015055
+     },
+     "TE_4class": {
+      "classification": {
+       "n": 288,
+       "accuracy": 0.5763888888888888,
+       "balanced_accuracy": 0.5763888888888888,
+       "f1_macro": 0.554655073319834,
+       "confusion_matrix": [
+        [
+         36,
+         28,
+         8,
+         0
+        ],
+        [
+         5,
+         55,
+         5,
+         7
+        ],
+        [
+         4,
+         5,
+         18,
+         45
+        ],
+        [
+         4,
+         9,
+         2,
+         57
+        ]
+       ],
+       "classes": [
+        "left_hand",
+        "right_hand",
+        "feet",
+        "tongue"
+       ],
+       "chance_level": 0.25
+      },
+      "fit_s": 0.6985750831663609,
+      "inference_ms_per_window": 0.5336869249327315
+     },
+     "TE_3class_rest": {
+      "classification": {
+       "n": 432,
+       "accuracy": 0.7476851851851852,
+       "balanced_accuracy": 0.5162037037037037,
+       "f1_macro": 0.5449670012850217,
+       "confusion_matrix": [
+        [
+         282,
+         0,
+         6
+        ],
+        [
+         54,
+         12,
+         6
+        ],
+        [
+         38,
+         5,
+         29
+        ]
+       ],
+       "classes": [
+        "rest",
+        "left_hand",
+        "right_hand"
+       ],
+       "chance_level": 0.3333333333333333
+      },
+      "fit_s": 1.0604179999791086,
+      "inference_ms_per_window": 0.4360628868366971,
+      "with_rejection": {
+       "n": 432,
+       "rejection_rate": 0.09953703703703709,
+       "accuracy_accepted": 0.7712082262210797,
+       "false_action_rate": 0.016203703703703703,
+       "rest_false_positive_rate": 0.006944444444444444,
+       "rest_windows": 288
+      }
+     }
+    },
+    "fbcsp_lda": {
+     "cv5_T_2class": {
+      "classification": {
+       "n": 144,
+       "accuracy": 0.6805555555555556,
+       "balanced_accuracy": 0.6805555555555556,
+       "f1_macro": 0.6804939224387421,
+       "confusion_matrix": [
+        [
+         48,
+         24
+        ],
+        [
+         22,
+         50
+        ]
+       ],
+       "classes": [
+        "left_hand",
+        "right_hand"
+       ],
+       "chance_level": 0.5
+      },
+      "with_rejection": {
+       "n": 144,
+       "rejection_rate": 0.16666666666666663,
+       "accuracy_accepted": 0.6833333333333333,
+       "false_action_rate": 0.2638888888888889
+      },
+      "origin": "recorded",
+      "n_splits": 5
+     },
+     "TE_2class": {
+      "classification": {
+       "n": 144,
+       "accuracy": 0.6527777777777778,
+       "balanced_accuracy": 0.6527777777777778,
+       "f1_macro": 0.6503496503496504,
+       "confusion_matrix": [
+        [
+         41,
+         31
+        ],
+        [
+         19,
+         53
+        ]
+       ],
+       "classes": [
+        "left_hand",
+        "right_hand"
+       ],
+       "chance_level": 0.5
+      },
+      "fit_s": 1.5411597918719053,
+      "inference_ms_per_window": 1.7996993653165798
+     },
+     "TE_4class": {
+      "classification": {
+       "n": 288,
+       "accuracy": 0.5659722222222222,
+       "balanced_accuracy": 0.5659722222222222,
+       "f1_macro": 0.5415429887756863,
+       "confusion_matrix": [
+        [
+         16,
+         43,
+         10,
+         3
+        ],
+        [
+         3,
+         51,
+         11,
+         7
+        ],
+        [
+         1,
+         3,
+         40,
+         28
+        ],
+        [
+         0,
+         8,
+         8,
+         56
+        ]
+       ],
+       "classes": [
+        "left_hand",
+        "right_hand",
+        "feet",
+        "tongue"
+       ],
+       "chance_level": 0.25
+      },
+      "fit_s": 4.199703250080347,
+      "inference_ms_per_window": 1.8731601562144027
+     },
+     "TE_3class_rest": {
+      "classification": {
+       "n": 432,
+       "accuracy": 0.7754629629629629,
+       "balanced_accuracy": 0.6238425925925926,
+       "f1_macro": 0.5866323250499496,
+       "confusion_matrix": [
+        [
+         267,
+         1,
+         20
+        ],
+        [
+         22,
+         11,
+         39
+        ],
+        [
+         7,
+         8,
+         57
+        ]
+       ],
+       "classes": [
+        "rest",
+        "left_hand",
+        "right_hand"
+       ],
+       "chance_level": 0.3333333333333333
+      },
+      "fit_s": 6.436143083963543,
+      "inference_ms_per_window": 2.168380978724195,
+      "with_rejection": {
+       "n": 432,
+       "rejection_rate": 0.1689814814814815,
+       "accuracy_accepted": 0.841225626740947,
+       "false_action_rate": 0.09722222222222222,
+       "rest_false_positive_rate": 0.03819444444444445,
+       "rest_windows": 288
+      }
+     }
+    },
+    "mdm": {
+     "cv5_T_2class": {
+      "classification": {
+       "n": 144,
+       "accuracy": 0.6597222222222222,
+       "balanced_accuracy": 0.6597222222222222,
+       "f1_macro": 0.6597058114299493,
+       "confusion_matrix": [
+        [
+         48,
+         24
+        ],
+        [
+         25,
+         47
+        ]
+       ],
+       "classes": [
+        "left_hand",
+        "right_hand"
+       ],
+       "chance_level": 0.5
+      },
+      "with_rejection": {
+       "n": 144,
+       "rejection_rate": 0.9444444444444444,
+       "accuracy_accepted": 0.875,
+       "false_action_rate": 0.006944444444444444
+      },
+      "origin": "recorded",
+      "n_splits": 5
+     },
+     "TE_2class": {
+      "classification": {
+       "n": 144,
+       "accuracy": 0.6944444444444444,
+       "balanced_accuracy": 0.6944444444444444,
+       "f1_macro": 0.694385491028362,
+       "confusion_matrix": [
+        [
+         51,
+         21
+        ],
+        [
+         23,
+         49
+        ]
+       ],
+       "classes": [
+        "left_hand",
+        "right_hand"
+       ],
+       "chance_level": 0.5
+      },
+      "fit_s": 0.17904883297160268,
+      "inference_ms_per_window": 0.6409722231587188
+     },
+     "TE_4class": {
+      "classification": {
+       "n": 288,
+       "accuracy": 0.5590277777777778,
+       "balanced_accuracy": 0.5590277777777777,
+       "f1_macro": 0.5320348226424423,
+       "confusion_matrix": [
+        [
+         49,
+         13,
+         8,
+         2
+        ],
+        [
+         23,
+         43,
+         1,
+         5
+        ],
+        [
+         6,
+         6,
+         14,
+         46
+        ],
+        [
+         5,
+         11,
+         1,
+         55
+        ]
+       ],
+       "classes": [
+        "left_hand",
+        "right_hand",
+        "feet",
+        "tongue"
+       ],
+       "chance_level": 0.25
+      },
+      "fit_s": 0.3382060001604259,
+      "inference_ms_per_window": 0.7251439512603812
+     },
+     "TE_3class_rest": {
+      "classification": {
+       "n": 432,
+       "accuracy": 0.7106481481481481,
+       "balanced_accuracy": 0.6782407407407408,
+       "f1_macro": 0.6410684565458242,
+       "confusion_matrix": [
+        [
+         214,
+         53,
+         21
+        ],
+        [
+         13,
+         49,
+         10
+        ],
+        [
+         9,
+         19,
+         44
+        ]
+       ],
+       "classes": [
+        "rest",
+        "left_hand",
+        "right_hand"
+       ],
+       "chance_level": 0.3333333333333333
+      },
+      "fit_s": 0.5225122501142323,
+      "inference_ms_per_window": 0.8464339329360949,
+      "with_rejection": {
+       "n": 432,
+       "rejection_rate": 0.9837962962962963,
+       "accuracy_accepted": 1.0,
+       "false_action_rate": 0.0,
+       "rest_false_positive_rate": 0.0,
+       "rest_windows": 288
+      }
+     }
+    },
+    "tangent_space_lr": {
+     "cv5_T_2class": {
+      "classification": {
+       "n": 144,
+       "accuracy": 0.6944444444444444,
+       "balanced_accuracy": 0.6944444444444444,
+       "f1_macro": 0.694385491028362,
+       "confusion_matrix": [
+        [
+         51,
+         21
+        ],
+        [
+         23,
+         49
+        ]
+       ],
+       "classes": [
+        "left_hand",
+        "right_hand"
+       ],
+       "chance_level": 0.5
+      },
+      "with_rejection": {
+       "n": 144,
+       "rejection_rate": 0.4722222222222222,
+       "accuracy_accepted": 0.8026315789473685,
+       "false_action_rate": 0.10416666666666667
+      },
+      "origin": "recorded",
+      "n_splits": 5
+     },
+     "TE_2class": {
+      "classification": {
+       "n": 144,
+       "accuracy": 0.7291666666666666,
+       "balanced_accuracy": 0.7291666666666667,
+       "f1_macro": 0.7253386804910256,
+       "confusion_matrix": [
+        [
+         44,
+         28
+        ],
+        [
+         11,
+         61
+        ]
+       ],
+       "classes": [
+        "left_hand",
+        "right_hand"
+       ],
+       "chance_level": 0.5
+      },
+      "fit_s": 0.19406187487766147,
+      "inference_ms_per_window": 0.6361675364637954
+     },
+     "TE_4class": {
+      "classification": {
+       "n": 288,
+       "accuracy": 0.5972222222222222,
+       "balanced_accuracy": 0.5972222222222222,
+       "f1_macro": 0.591714114597655,
+       "confusion_matrix": [
+        [
+         45,
+         22,
+         3,
+         2
+        ],
+        [
+         15,
+         54,
+         2,
+         1
+        ],
+        [
+         3,
+         11,
+         29,
+         29
+        ],
+        [
+         6,
+         15,
+         7,
+         44
+        ]
+       ],
+       "classes": [
+        "left_hand",
+        "right_hand",
+        "feet",
+        "tongue"
+       ],
+       "chance_level": 0.25
+      },
+      "fit_s": 0.3775683753192425,
+      "inference_ms_per_window": 0.7004275167774823
+     },
+     "TE_3class_rest": {
+      "classification": {
+       "n": 432,
+       "accuracy": 0.8101851851851852,
+       "balanced_accuracy": 0.6863425925925926,
+       "f1_macro": 0.6896861081665472,
+       "confusion_matrix": [
+        [
+         269,
+         4,
+         15
+        ],
+        [
+         27,
+         25,
+         20
+        ],
+        [
+         13,
+         3,
+         56
+        ]
+       ],
+       "classes": [
+        "rest",
+        "left_hand",
+        "right_hand"
+       ],
+       "chance_level": 0.3333333333333333
+      },
+      "fit_s": 0.5356257078237832,
+      "inference_ms_per_window": 0.7192922456414197,
+      "with_rejection": {
+       "n": 432,
+       "rejection_rate": 0.3564814814814815,
+       "accuracy_accepted": 0.9136690647482014,
+       "false_action_rate": 0.02546296296296296,
+       "rest_false_positive_rate": 0.010416666666666666,
+       "rest_windows": 288
+      }
+     }
+    }
+   },
+   "recentered_ts_lr": {
+    "TE_2class": {
+     "classification": {
+      "n": 144,
+      "accuracy": 0.7291666666666666,
+      "balanced_accuracy": 0.7291666666666667,
+      "f1_macro": 0.729153605015674,
+      "confusion_matrix": [
+       [
+        52,
+        20
+       ],
+       [
+        19,
+        53
+       ]
+      ],
+      "classes": [
+       "left_hand",
+       "right_hand"
+      ],
+      "chance_level": 0.5
+     }
+    },
+    "TE_4class": {
+     "classification": {
+      "n": 288,
+      "accuracy": 0.6215277777777778,
+      "balanced_accuracy": 0.6215277777777778,
+      "f1_macro": 0.6184732754995488,
+      "confusion_matrix": [
+       [
+        51,
+        14,
+        4,
+        3
+       ],
+       [
+        22,
+        43,
+        5,
+        2
+       ],
+       [
+        3,
+        3,
+        35,
+        31
+       ],
+       [
+        4,
+        9,
+        9,
+        50
+       ]
+      ],
+      "classes": [
+       "left_hand",
+       "right_hand",
+       "feet",
+       "tongue"
+      ],
+      "chance_level": 0.25
+     }
+    }
+   },
+   "session_adaptation_3class": {
+    "n_adapt_windows": 96,
+    "n_test": 288,
+    "not_adapted": {
+     "classification": {
+      "n": 288,
+      "accuracy": 0.8159722222222222,
+      "balanced_accuracy": 0.7048611111111112,
+      "f1_macro": 0.7104829576725171,
+      "confusion_matrix": [
+       [
+        178,
+        2,
+        12
+       ],
+       [
+        18,
+        19,
+        11
+       ],
+       [
+        8,
+        2,
+        38
+       ]
+      ],
+      "classes": [
+       "rest",
+       "left_hand",
+       "right_hand"
+      ],
+      "chance_level": 0.3333333333333333
+     },
+     "with_rejection": {
+      "n": 288,
+      "rejection_rate": 0.35416666666666663,
+      "accuracy_accepted": 0.8978494623655914,
+      "false_action_rate": 0.027777777777777776,
+      "rest_false_positive_rate": 0.015625,
+      "rest_windows": 192
+     }
+    },
+    "adapted": {
+     "classification": {
+      "n": 288,
+      "accuracy": 0.8090277777777778,
+      "balanced_accuracy": 0.6440972222222222,
+      "f1_macro": 0.6844244758237057,
+      "confusion_matrix": [
+       [
+        187,
+        3,
+        2
+       ],
+       [
+        24,
+        19,
+        5
+       ],
+       [
+        15,
+        6,
+        27
+       ]
+      ],
+      "classes": [
+       "rest",
+       "left_hand",
+       "right_hand"
+      ],
+      "chance_level": 0.3333333333333333
+     },
+     "with_rejection": {
+      "n": 288,
+      "rejection_rate": 0.28125,
+      "accuracy_accepted": 0.8985507246376812,
+      "false_action_rate": 0.013888888888888888,
+      "rest_false_positive_rate": 0.010416666666666666,
+      "rest_windows": 192
+     }
+    }
+   }
+  },
+  {
+   "subject": 5,
+   "origin": "recorded",
+   "n_epochs_T": {
+    "rest": 288,
+    "left_hand": 72,
+    "right_hand": 72,
+    "feet": 72,
+    "tongue": 72
+   },
+   "n_epochs_E": {
+    "rest": 288,
+    "left_hand": 72,
+    "right_hand": 72,
+    "feet": 72,
+    "tongue": 72
+   },
+   "session_shift": {
+    "riemann_distance_between_means": 1.8513574867182605,
+    "mean_within_session_dispersion": 2.170355717263457,
+    "shift_ratio": 0.853020300770137,
+    "log_power_change_per_channel": [
+     0.2077559048502251,
+     0.23988500401618484,
+     0.2368400133066375,
+     0.234262485433002,
+     0.22476772535224265,
+     0.2167443938126845,
+     0.3559611832710732,
+     0.2766852990688933,
+     0.25865406816002734,
+     0.23717013387866226,
+     0.24446698093681718,
+     0.2535812153587029,
+     0.28456787061616806,
+     0.2968028766948665,
+     0.27320060421642633,
+     0.257589629927665,
+     0.26444575208316,
+     0.27074242506049107,
+     0.28497548957374086,
+     0.26781577570680515,
+     0.24068983899555096,
+     0.24923292832472432
+    ],
+    "mean_abs_log_power_change": 0.25803807266567047
+   },
+   "pipelines": {
+    "csp_lda": {
+     "cv5_T_2class": {
+      "classification": {
+       "n": 144,
+       "accuracy": 0.5,
+       "balanced_accuracy": 0.5,
+       "f1_macro": 0.4999035307736832,
+       "confusion_matrix": [
+        [
+         37,
+         35
+        ],
+        [
+         37,
+         35
+        ]
+       ],
+       "classes": [
+        "left_hand",
+        "right_hand"
+       ],
+       "chance_level": 0.5
+      },
+      "with_rejection": {
+       "n": 144,
+       "rejection_rate": 0.35416666666666663,
+       "accuracy_accepted": 0.5268817204301075,
+       "false_action_rate": 0.3055555555555556
+      },
+      "origin": "recorded",
+      "n_splits": 5
+     },
+     "TE_2class": {
+      "classification": {
+       "n": 144,
+       "accuracy": 0.6388888888888888,
+       "balanced_accuracy": 0.6388888888888888,
+       "f1_macro": 0.6388192166698823,
+       "confusion_matrix": [
+        [
+         47,
+         25
+        ],
+        [
+         27,
+         45
+        ]
+       ],
+       "classes": [
+        "left_hand",
+        "right_hand"
+       ],
+       "chance_level": 0.5
+      },
+      "fit_s": 0.3337473748251796,
+      "inference_ms_per_window": 0.5914418401920961
+     },
+     "TE_4class": {
+      "classification": {
+       "n": 288,
+       "accuracy": 0.3888888888888889,
+       "balanced_accuracy": 0.3888888888888889,
+       "f1_macro": 0.34869467185461744,
+       "confusion_matrix": [
+        [
+         7,
+         43,
+         12,
+         10
+        ],
+        [
+         0,
+         57,
+         9,
+         6
+        ],
+        [
+         1,
+         33,
+         21,
+         17
+        ],
+        [
+         0,
+         30,
+         15,
+         27
+        ]
+       ],
+       "classes": [
+        "left_hand",
+        "right_hand",
+        "feet",
+        "tongue"
+       ],
+       "chance_level": 0.25
+      },
+      "fit_s": 1.009048624895513,
+      "inference_ms_per_window": 0.8589418398009406
+     },
+     "TE_3class_rest": {
+      "classification": {
+       "n": 432,
+       "accuracy": 0.6828703703703703,
+       "balanced_accuracy": 0.41435185185185186,
+       "f1_macro": 0.4045475827777448,
+       "confusion_matrix": [
+        [
+         274,
+         6,
+         8
+        ],
+        [
+         49,
+         4,
+         19
+        ],
+        [
+         53,
+         2,
+         17
+        ]
+       ],
+       "classes": [
+        "rest",
+        "left_hand",
+        "right_hand"
+       ],
+       "chance_level": 0.3333333333333333
+      },
+      "fit_s": 1.7895929999649525,
+      "inference_ms_per_window": 0.8793669953269677,
+      "with_rejection": {
+       "n": 432,
+       "rejection_rate": 0.6134259259259259,
+       "accuracy_accepted": 0.8263473053892215,
+       "false_action_rate": 0.004629629629629629,
+       "rest_false_positive_rate": 0.0,
+       "rest_windows": 288
+      }
+     }
+    },
+    "csp_svm": {
+     "cv5_T_2class": {
+      "classification": {
+       "n": 144,
+       "accuracy": 0.5347222222222222,
+       "balanced_accuracy": 0.5347222222222222,
+       "f1_macro": 0.5345201910551455,
+       "confusion_matrix": [
+        [
+         37,
+         35
+        ],
+        [
+         32,
+         40
+        ]
+       ],
+       "classes": [
+        "left_hand",
+        "right_hand"
+       ],
+       "chance_level": 0.5
+      },
+      "with_rejection": {
+       "n": 144,
+       "rejection_rate": 0.48611111111111116,
+       "accuracy_accepted": 0.5540540540540541,
+       "false_action_rate": 0.22916666666666666
+      },
+      "origin": "recorded",
+      "n_splits": 5
+     },
+     "TE_2class": {
+      "classification": {
+       "n": 144,
+       "accuracy": 0.6041666666666666,
+       "balanced_accuracy": 0.6041666666666667,
+       "f1_macro": 0.6032290810654033,
+       "confusion_matrix": [
+        [
+         40,
+         32
+        ],
+        [
+         25,
+         47
+        ]
+       ],
+       "classes": [
+        "left_hand",
+        "right_hand"
+       ],
+       "chance_level": 0.5
+      },
+      "fit_s": 0.317953625228256,
+      "inference_ms_per_window": 0.6651678251930409
+     },
+     "TE_4class": {
+      "classification": {
+       "n": 288,
+       "accuracy": 0.3576388888888889,
+       "balanced_accuracy": 0.3576388888888889,
+       "f1_macro": 0.31458794505576926,
+       "confusion_matrix": [
+        [
+         3,
+         40,
+         16,
+         13
+        ],
+        [
+         0,
+         44,
+         16,
+         12
+        ],
+        [
+         0,
+         25,
+         33,
+         14
+        ],
+        [
+         0,
+         18,
+         31,
+         23
+        ]
+       ],
+       "classes": [
+        "left_hand",
+        "right_hand",
+        "feet",
+        "tongue"
+       ],
+       "chance_level": 0.25
+      },
+      "fit_s": 0.7812944590114057,
+      "inference_ms_per_window": 0.4429505206644535
+     },
+     "TE_3class_rest": {
+      "classification": {
+       "n": 432,
+       "accuracy": 0.6712962962962963,
+       "balanced_accuracy": 0.3460648148148148,
+       "f1_macro": 0.29413552375364577,
+       "confusion_matrix": [
+        [
+         287,
+         0,
+         1
+        ],
+        [
+         71,
+         1,
+         0
+        ],
+        [
+         70,
+         0,
+         2
+        ]
+       ],
+       "classes": [
+        "rest",
+        "left_hand",
+        "right_hand"
+       ],
+       "chance_level": 0.3333333333333333
+      },
+      "fit_s": 1.027548249810934,
+      "inference_ms_per_window": 0.6010304787196219,
+      "with_rejection": {
+       "n": 432,
+       "rejection_rate": 0.13888888888888884,
+       "accuracy_accepted": 0.6666666666666666,
+       "false_action_rate": 0.0,
+       "rest_false_positive_rate": 0.0,
+       "rest_windows": 288
+      }
+     }
+    },
+    "fbcsp_lda": {
+     "cv5_T_2class": {
+      "classification": {
+       "n": 144,
+       "accuracy": 0.8958333333333334,
+       "balanced_accuracy": 0.8958333333333333,
+       "f1_macro": 0.8957881024750325,
+       "confusion_matrix": [
+        [
+         66,
+         6
+        ],
+        [
+         9,
+         63
+        ]
+       ],
+       "classes": [
+        "left_hand",
+        "right_hand"
+       ],
+       "chance_level": 0.5
+      },
+      "with_rejection": {
+       "n": 144,
+       "rejection_rate": 0.06944444444444442,
+       "accuracy_accepted": 0.8955223880597015,
+       "false_action_rate": 0.09722222222222222
+      },
+      "origin": "recorded",
+      "n_splits": 5
+     },
+     "TE_2class": {
+      "classification": {
+       "n": 144,
+       "accuracy": 0.7847222222222222,
+       "balanced_accuracy": 0.7847222222222222,
+       "f1_macro": 0.7829532746632957,
+       "confusion_matrix": [
+        [
+         50,
+         22
+        ],
+        [
+         9,
+         63
+        ]
+       ],
+       "classes": [
+        "left_hand",
+        "right_hand"
+       ],
+       "chance_level": 0.5
+      },
+      "fit_s": 1.7237007501535118,
+      "inference_ms_per_window": 1.6198683458949543
+     },
+     "TE_4class": {
+      "classification": {
+       "n": 288,
+       "accuracy": 0.5694444444444444,
+       "balanced_accuracy": 0.5694444444444444,
+       "f1_macro": 0.5645417429326824,
+       "confusion_matrix": [
+        [
+         31,
+         12,
+         25,
+         4
+        ],
+        [
+         6,
+         53,
+         13,
+         0
+        ],
+        [
+         8,
+         6,
+         52,
+         6
+        ],
+        [
+         8,
+         6,
+         30,
+         28
+        ]
+       ],
+       "classes": [
+        "left_hand",
+        "right_hand",
+        "feet",
+        "tongue"
+       ],
+       "chance_level": 0.25
+      },
+      "fit_s": 4.516493582632393,
+      "inference_ms_per_window": 1.822345340365751
+     },
+     "TE_3class_rest": {
+      "classification": {
+       "n": 432,
+       "accuracy": 0.7314814814814815,
+       "balanced_accuracy": 0.5324074074074074,
+       "f1_macro": 0.5662395743757539,
+       "confusion_matrix": [
+        [
+         268,
+         14,
+         6
+        ],
+        [
+         47,
+         19,
+         6
+        ],
+        [
+         40,
+         3,
+         29
+        ]
+       ],
+       "classes": [
+        "rest",
+        "left_hand",
+        "right_hand"
+       ],
+       "chance_level": 0.3333333333333333
+      },
+      "fit_s": 6.34372258419171,
+      "inference_ms_per_window": 1.663626447595932,
+      "with_rejection": {
+       "n": 432,
+       "rejection_rate": 0.36342592592592593,
+       "accuracy_accepted": 0.8181818181818182,
+       "false_action_rate": 0.018518518518518517,
+       "rest_false_positive_rate": 0.020833333333333332,
+       "rest_windows": 288
+      }
+     }
+    },
+    "mdm": {
+     "cv5_T_2class": {
+      "classification": {
+       "n": 144,
+       "accuracy": 0.625,
+       "balanced_accuracy": 0.625,
+       "f1_macro": 0.6243478260869566,
+       "confusion_matrix": [
+        [
+         48,
+         24
+        ],
+        [
+         30,
+         42
+        ]
+       ],
+       "classes": [
+        "left_hand",
+        "right_hand"
+       ],
+       "chance_level": 0.5
+      },
+      "with_rejection": {
+       "n": 144,
+       "rejection_rate": 0.9027777777777778,
+       "accuracy_accepted": 0.5,
+       "false_action_rate": 0.04861111111111111
+      },
+      "origin": "recorded",
+      "n_splits": 5
+     },
+     "TE_2class": {
+      "classification": {
+       "n": 144,
+       "accuracy": 0.5972222222222222,
+       "balanced_accuracy": 0.5972222222222222,
+       "f1_macro": 0.5762987012987013,
+       "confusion_matrix": [
+        [
+         27,
+         45
+        ],
+        [
+         13,
+         59
+        ]
+       ],
+       "classes": [
+        "left_hand",
+        "right_hand"
+       ],
+       "chance_level": 0.5
+      },
+      "fit_s": 0.187308750115335,
+      "inference_ms_per_window": 0.6008292871734334
+     },
+     "TE_4class": {
+      "classification": {
+       "n": 288,
+       "accuracy": 0.4861111111111111,
+       "balanced_accuracy": 0.48611111111111116,
+       "f1_macro": 0.4820711482631402,
+       "confusion_matrix": [
+        [
+         26,
+         19,
+         15,
+         12
+        ],
+        [
+         11,
+         40,
+         12,
+         9
+        ],
+        [
+         10,
+         11,
+         32,
+         19
+        ],
+        [
+         8,
+         12,
+         10,
+         42
+        ]
+       ],
+       "classes": [
+        "left_hand",
+        "right_hand",
+        "feet",
+        "tongue"
+       ],
+       "chance_level": 0.25
+      },
+      "fit_s": 0.3623655838891864,
+      "inference_ms_per_window": 0.7918441842775792
+     },
+     "TE_3class_rest": {
+      "classification": {
+       "n": 432,
+       "accuracy": 0.5625,
+       "balanced_accuracy": 0.4756944444444445,
+       "f1_macro": 0.4603369562301894,
+       "confusion_matrix": [
+        [
+         187,
+         56,
+         45
+        ],
+        [
+         30,
+         26,
+         16
+        ],
+        [
+         31,
+         11,
+         30
+        ]
+       ],
+       "classes": [
+        "rest",
+        "left_hand",
+        "right_hand"
+       ],
+       "chance_level": 0.3333333333333333
+      },
+      "fit_s": 0.5486447918228805,
+      "inference_ms_per_window": 0.7664531251605324,
+      "with_rejection": {
+       "n": 432,
+       "rejection_rate": 0.962962962962963,
+       "accuracy_accepted": 0.9375,
+       "false_action_rate": 0.0,
+       "rest_false_positive_rate": 0.0,
+       "rest_windows": 288
+      }
+     }
+    },
+    "tangent_space_lr": {
+     "cv5_T_2class": {
+      "classification": {
+       "n": 144,
+       "accuracy": 0.5902777777777778,
+       "balanced_accuracy": 0.5902777777777778,
+       "f1_macro": 0.5897832069914538,
+       "confusion_matrix": [
+        [
+         45,
+         27
+        ],
+        [
+         32,
+         40
+        ]
+       ],
+       "classes": [
+        "left_hand",
+        "right_hand"
+       ],
+       "chance_level": 0.5
+      },
+      "with_rejection": {
+       "n": 144,
+       "rejection_rate": 0.6805555555555556,
+       "accuracy_accepted": 0.6521739130434783,
+       "false_action_rate": 0.1111111111111111
+      },
+      "origin": "recorded",
+      "n_splits": 5
+     },
+     "TE_2class": {
+      "classification": {
+       "n": 144,
+       "accuracy": 0.7013888888888888,
+       "balanced_accuracy": 0.7013888888888888,
+       "f1_macro": 0.7013744875813841,
+       "confusion_matrix": [
+        [
+         50,
+         22
+        ],
+        [
+         21,
+         51
+        ]
+       ],
+       "classes": [
+        "left_hand",
+        "right_hand"
+       ],
+       "chance_level": 0.5
+      },
+      "fit_s": 0.18418674962595105,
+      "inference_ms_per_window": 0.7714450217059089
+     },
+     "TE_4class": {
+      "classification": {
+       "n": 288,
+       "accuracy": 0.4513888888888889,
+       "balanced_accuracy": 0.4513888888888889,
+       "f1_macro": 0.44938434748561334,
+       "confusion_matrix": [
+        [
+         39,
+         16,
+         8,
+         9
+        ],
+        [
+         19,
+         33,
+         11,
+         9
+        ],
+        [
+         15,
+         13,
+         26,
+         18
+        ],
+        [
+         13,
+         9,
+         18,
+         32
+        ]
+       ],
+       "classes": [
+        "left_hand",
+        "right_hand",
+        "feet",
+        "tongue"
+       ],
+       "chance_level": 0.25
+      },
+      "fit_s": 0.3419338329695165,
+      "inference_ms_per_window": 0.7322245332438292
+     },
+     "TE_3class_rest": {
+      "classification": {
+       "n": 432,
+       "accuracy": 0.6805555555555556,
+       "balanced_accuracy": 0.45138888888888884,
+       "f1_macro": 0.4679476405946994,
+       "confusion_matrix": [
+        [
+         262,
+         19,
+         7
+        ],
+        [
+         47,
+         17,
+         8
+        ],
+        [
+         53,
+         4,
+         15
+        ]
+       ],
+       "classes": [
+        "rest",
+        "left_hand",
+        "right_hand"
+       ],
+       "chance_level": 0.3333333333333333
+      },
+      "fit_s": 0.5701054590754211,
+      "inference_ms_per_window": 0.6231706205720978,
+      "with_rejection": {
+       "n": 432,
+       "rejection_rate": 0.4004629629629629,
+       "accuracy_accepted": 0.7567567567567568,
+       "false_action_rate": 0.013888888888888888,
+       "rest_false_positive_rate": 0.010416666666666666,
+       "rest_windows": 288
+      }
+     }
+    }
+   },
+   "recentered_ts_lr": {
+    "TE_2class": {
+     "classification": {
+      "n": 144,
+      "accuracy": 0.6944444444444444,
+      "balanced_accuracy": 0.6944444444444444,
+      "f1_macro": 0.6944444444444444,
+      "confusion_matrix": [
+       [
+        50,
+        22
+       ],
+       [
+        22,
+        50
+       ]
+      ],
+      "classes": [
+       "left_hand",
+       "right_hand"
+      ],
+      "chance_level": 0.5
+     }
+    },
+    "TE_4class": {
+     "classification": {
+      "n": 288,
+      "accuracy": 0.4479166666666667,
+      "balanced_accuracy": 0.4479166666666667,
+      "f1_macro": 0.44797837567702636,
+      "confusion_matrix": [
+       [
+        32,
+        18,
+        10,
+        12
+       ],
+       [
+        13,
+        34,
+        16,
+        9
+       ],
+       [
+        12,
+        12,
+        28,
+        20
+       ],
+       [
+        9,
+        9,
+        19,
+        35
+       ]
+      ],
+      "classes": [
+       "left_hand",
+       "right_hand",
+       "feet",
+       "tongue"
+      ],
+      "chance_level": 0.25
+     }
+    }
+   },
+   "session_adaptation_3class": {
+    "n_adapt_windows": 96,
+    "n_test": 288,
+    "not_adapted": {
+     "classification": {
+      "n": 288,
+      "accuracy": 0.65625,
+      "balanced_accuracy": 0.421875,
+      "f1_macro": 0.43235052927842416,
+      "confusion_matrix": [
+       [
+        171,
+        15,
+        6
+       ],
+       [
+        35,
+        8,
+        5
+       ],
+       [
+        36,
+        2,
+        10
+       ]
+      ],
+      "classes": [
+       "rest",
+       "left_hand",
+       "right_hand"
+      ],
+      "chance_level": 0.3333333333333333
+     },
+     "with_rejection": {
+      "n": 288,
+      "rejection_rate": 0.42708333333333337,
+      "accuracy_accepted": 0.7151515151515152,
+      "false_action_rate": 0.020833333333333332,
+      "rest_false_positive_rate": 0.015625,
+      "rest_windows": 192
+     }
+    },
+    "adapted": {
+     "classification": {
+      "n": 288,
+      "accuracy": 0.625,
+      "balanced_accuracy": 0.40625,
+      "f1_macro": 0.4096368145148633,
+      "confusion_matrix": [
+       [
+        162,
+        15,
+        15
+       ],
+       [
+        33,
+        7,
+        8
+       ],
+       [
+        33,
+        4,
+        11
+       ]
+      ],
+      "classes": [
+       "rest",
+       "left_hand",
+       "right_hand"
+      ],
+      "chance_level": 0.3333333333333333
+     },
+     "with_rejection": {
+      "n": 288,
+      "rejection_rate": 0.4097222222222222,
+      "accuracy_accepted": 0.7588235294117647,
+      "false_action_rate": 0.020833333333333332,
+      "rest_false_positive_rate": 0.015625,
+      "rest_windows": 192
+     }
+    }
+   }
+  },
+  {
+   "subject": 6,
+   "origin": "recorded",
+   "n_epochs_T": {
+    "rest": 288,
+    "left_hand": 72,
+    "right_hand": 72,
+    "feet": 72,
+    "tongue": 72
+   },
+   "n_epochs_E": {
+    "rest": 288,
+    "left_hand": 72,
+    "right_hand": 72,
+    "feet": 72,
+    "tongue": 72
+   },
+   "session_shift": {
+    "riemann_distance_between_means": 1.2294086678410676,
+    "mean_within_session_dispersion": 2.822134530592445,
+    "shift_ratio": 0.4356307803593546,
+    "log_power_change_per_channel": [
+     -0.10580445825861506,
+     -0.10684589355743057,
+     -0.06199657779479084,
+     -0.07640216154344648,
+     -0.09827972120643391,
+     -0.1275163076370105,
+     -0.13017312086966681,
+     -0.1308768789176562,
+     -0.10027534985111286,
+     -0.07316962925998283,
+     -0.09486949430533143,
+     -0.1456843843705622,
+     -0.14708021762602952,
+     -0.10813232617819057,
+     -0.10616893001712802,
+     -0.07589464744373275,
+     -0.09031663152704805,
+     -0.10473401212787081,
+     -0.08045733531566501,
+     -0.04839282772390607,
+     -0.07761886883053837,
+     -0.06096386057559444
+    ],
+    "mean_abs_log_power_change": 0.0978024379517156
+   },
+   "pipelines": {
+    "csp_lda": {
+     "cv5_T_2class": {
+      "classification": {
+       "n": 144,
+       "accuracy": 0.6805555555555556,
+       "balanced_accuracy": 0.6805555555555556,
+       "f1_macro": 0.6803088803088803,
+       "confusion_matrix": [
+        [
+         47,
+         25
+        ],
+        [
+         21,
+         51
+        ]
+       ],
+       "classes": [
+        "left_hand",
+        "right_hand"
+       ],
+       "chance_level": 0.5
+      },
+      "with_rejection": {
+       "n": 144,
+       "rejection_rate": 0.3402777777777778,
+       "accuracy_accepted": 0.8,
+       "false_action_rate": 0.13194444444444445
+      },
+      "origin": "recorded",
+      "n_splits": 5
+     },
+     "TE_2class": {
+      "classification": {
+       "n": 144,
+       "accuracy": 0.6944444444444444,
+       "balanced_accuracy": 0.6944444444444444,
+       "f1_macro": 0.694385491028362,
+       "confusion_matrix": [
+        [
+         49,
+         23
+        ],
+        [
+         21,
+         51
+        ]
+       ],
+       "classes": [
+        "left_hand",
+        "right_hand"
+       ],
+       "chance_level": 0.5
+      },
+      "fit_s": 0.37632462522014976,
+      "inference_ms_per_window": 0.4405598964593891
+     },
+     "TE_4class": {
+      "classification": {
+       "n": 288,
+       "accuracy": 0.4548611111111111,
+       "balanced_accuracy": 0.4548611111111111,
+       "f1_macro": 0.4474476841616801,
+       "confusion_matrix": [
+        [
+         37,
+         20,
+         4,
+         11
+        ],
+        [
+         10,
+         43,
+         7,
+         12
+        ],
+        [
+         13,
+         24,
+         18,
+         17
+        ],
+        [
+         8,
+         28,
+         3,
+         33
+        ]
+       ],
+       "classes": [
+        "left_hand",
+        "right_hand",
+        "feet",
+        "tongue"
+       ],
+       "chance_level": 0.25
+      },
+      "fit_s": 1.0672322502359748,
+      "inference_ms_per_window": 1.2130379068872168
+     },
+     "TE_3class_rest": {
+      "classification": {
+       "n": 432,
+       "accuracy": 0.6041666666666666,
+       "balanced_accuracy": 0.4895833333333333,
+       "f1_macro": 0.485598405438884,
+       "confusion_matrix": [
+        [
+         207,
+         18,
+         63
+        ],
+        [
+         32,
+         22,
+         18
+        ],
+        [
+         34,
+         6,
+         32
+        ]
+       ],
+       "classes": [
+        "rest",
+        "left_hand",
+        "right_hand"
+       ],
+       "chance_level": 0.3333333333333333
+      },
+      "fit_s": 1.6550628328695893,
+      "inference_ms_per_window": 0.640461707479079,
+      "with_rejection": {
+       "n": 432,
+       "rejection_rate": 0.5046296296296297,
+       "accuracy_accepted": 0.6869158878504673,
+       "false_action_rate": 0.09259259259259259,
+       "rest_false_positive_rate": 0.1111111111111111,
+       "rest_windows": 288
+      }
+     }
+    },
+    "csp_svm": {
+     "cv5_T_2class": {
+      "classification": {
+       "n": 144,
+       "accuracy": 0.7013888888888888,
+       "balanced_accuracy": 0.7013888888888888,
+       "f1_macro": 0.7010284389937714,
+       "confusion_matrix": [
+        [
+         48,
+         24
+        ],
+        [
+         19,
+         53
+        ]
+       ],
+       "classes": [
+        "left_hand",
+        "right_hand"
+       ],
+       "chance_level": 0.5
+      },
+      "with_rejection": {
+       "n": 144,
+       "rejection_rate": 0.32638888888888884,
+       "accuracy_accepted": 0.7938144329896907,
+       "false_action_rate": 0.1388888888888889
+      },
+      "origin": "recorded",
+      "n_splits": 5
+     },
+     "TE_2class": {
+      "classification": {
+       "n": 144,
+       "accuracy": 0.6736111111111112,
+       "balanced_accuracy": 0.6736111111111112,
+       "f1_macro": 0.6716953674508852,
+       "confusion_matrix": [
+        [
+         54,
+         18
+        ],
+        [
+         29,
+         43
+        ]
+       ],
+       "classes": [
+        "left_hand",
+        "right_hand"
+       ],
+       "chance_level": 0.5
+      },
+      "fit_s": 0.34360820800065994,
+      "inference_ms_per_window": 0.5095260405343853
+     },
+     "TE_4class": {
+      "classification": {
+       "n": 288,
+       "accuracy": 0.4652777777777778,
+       "balanced_accuracy": 0.4652777777777778,
+       "f1_macro": 0.4616111037250279,
+       "confusion_matrix": [
+        [
+         40,
+         18,
+         4,
+         10
+        ],
+        [
+         11,
+         41,
+         8,
+         12
+        ],
+        [
+         13,
+         20,
+         22,
+         17
+        ],
+        [
+         9,
+         28,
+         4,
+         31
+        ]
+       ],
+       "classes": [
+        "left_hand",
+        "right_hand",
+        "feet",
+        "tongue"
+       ],
+       "chance_level": 0.25
+      },
+      "fit_s": 0.6932494170032442,
+      "inference_ms_per_window": 0.5711963264426837
+     },
+     "TE_3class_rest": {
+      "classification": {
+       "n": 432,
+       "accuracy": 0.6712962962962963,
+       "balanced_accuracy": 0.5127314814814815,
+       "f1_macro": 0.5270893483185584,
+       "confusion_matrix": [
+        [
+         239,
+         19,
+         30
+        ],
+        [
+         39,
+         26,
+         7
+        ],
+        [
+         40,
+         7,
+         25
+        ]
+       ],
+       "classes": [
+        "rest",
+        "left_hand",
+        "right_hand"
+       ],
+       "chance_level": 0.3333333333333333
+      },
+      "fit_s": 1.2289986656978726,
+      "inference_ms_per_window": 0.8102476853377151,
+      "with_rejection": {
+       "n": 432,
+       "rejection_rate": 0.30787037037037035,
+       "accuracy_accepted": 0.7525083612040134,
+       "false_action_rate": 0.0,
+       "rest_false_positive_rate": 0.0,
+       "rest_windows": 288
+      }
+     }
+    },
+    "fbcsp_lda": {
+     "cv5_T_2class": {
+      "classification": {
+       "n": 144,
+       "accuracy": 0.7430555555555556,
+       "balanced_accuracy": 0.7430555555555556,
+       "f1_macro": 0.743043163732819,
+       "confusion_matrix": [
+        [
+         54,
+         18
+        ],
+        [
+         19,
+         53
+        ]
+       ],
+       "classes": [
+        "left_hand",
+        "right_hand"
+       ],
+       "chance_level": 0.5
+      },
+      "with_rejection": {
+       "n": 144,
+       "rejection_rate": 0.11805555555555558,
+       "accuracy_accepted": 0.7322834645669292,
+       "false_action_rate": 0.2361111111111111
+      },
+      "origin": "recorded",
+      "n_splits": 5
+     },
+     "TE_2class": {
+      "classification": {
+       "n": 144,
+       "accuracy": 0.6111111111111112,
+       "balanced_accuracy": 0.6111111111111112,
+       "f1_macro": 0.5881511746680286,
+       "confusion_matrix": [
+        [
+         27,
+         45
+        ],
+        [
+         11,
+         61
+        ]
+       ],
+       "classes": [
+        "left_hand",
+        "right_hand"
+       ],
+       "chance_level": 0.5
+      },
+      "fit_s": 1.7027768329717219,
+      "inference_ms_per_window": 1.7292748897388164
+     },
+     "TE_4class": {
+      "classification": {
+       "n": 288,
+       "accuracy": 0.4756944444444444,
+       "balanced_accuracy": 0.4756944444444445,
+       "f1_macro": 0.4738548100318174,
+       "confusion_matrix": [
+        [
+         36,
+         17,
+         13,
+         6
+        ],
+        [
+         14,
+         27,
+         19,
+         12
+        ],
+        [
+         4,
+         14,
+         44,
+         10
+        ],
+        [
+         11,
+         14,
+         17,
+         30
+        ]
+       ],
+       "classes": [
+        "left_hand",
+        "right_hand",
+        "feet",
+        "tongue"
+       ],
+       "chance_level": 0.25
+      },
+      "fit_s": 4.120280582923442,
+      "inference_ms_per_window": 1.6983438965528168
+     },
+     "TE_3class_rest": {
+      "classification": {
+       "n": 432,
+       "accuracy": 0.6504629629629629,
+       "balanced_accuracy": 0.4849537037037037,
+       "f1_macro": 0.4847987908332736,
+       "confusion_matrix": [
+        [
+         235,
+         35,
+         18
+        ],
+        [
+         32,
+         30,
+         10
+        ],
+        [
+         37,
+         19,
+         16
+        ]
+       ],
+       "classes": [
+        "rest",
+        "left_hand",
+        "right_hand"
+       ],
+       "chance_level": 0.3333333333333333
+      },
+      "fit_s": 6.687939540948719,
+      "inference_ms_per_window": 1.7062598371585072,
+      "with_rejection": {
+       "n": 432,
+       "rejection_rate": 0.375,
+       "accuracy_accepted": 0.7296296296296296,
+       "false_action_rate": 0.08564814814814815,
+       "rest_false_positive_rate": 0.0763888888888889,
+       "rest_windows": 288
+      }
+     }
+    },
+    "mdm": {
+     "cv5_T_2class": {
+      "classification": {
+       "n": 144,
+       "accuracy": 0.6875,
+       "balanced_accuracy": 0.6875,
+       "f1_macro": 0.6871227849934818,
+       "confusion_matrix": [
+        [
+         47,
+         25
+        ],
+        [
+         20,
+         52
+        ]
+       ],
+       "classes": [
+        "left_hand",
+        "right_hand"
+       ],
+       "chance_level": 0.5
+      },
+      "with_rejection": {
+       "n": 144,
+       "rejection_rate": 0.6666666666666667,
+       "accuracy_accepted": 0.8125,
+       "false_action_rate": 0.0625
+      },
+      "origin": "recorded",
+      "n_splits": 5
+     },
+     "TE_2class": {
+      "classification": {
+       "n": 144,
+       "accuracy": 0.6944444444444444,
+       "balanced_accuracy": 0.6944444444444444,
+       "f1_macro": 0.6923076923076923,
+       "confusion_matrix": [
+        [
+         56,
+         16
+        ],
+        [
+         28,
+         44
+        ]
+       ],
+       "classes": [
+        "left_hand",
+        "right_hand"
+       ],
+       "chance_level": 0.5
+      },
+      "fit_s": 0.17190079111605883,
+      "inference_ms_per_window": 0.8005928830243647
+     },
+     "TE_4class": {
+      "classification": {
+       "n": 288,
+       "accuracy": 0.4444444444444444,
+       "balanced_accuracy": 0.4444444444444445,
+       "f1_macro": 0.4321979178315982,
+       "confusion_matrix": [
+        [
+         50,
+         7,
+         8,
+         7
+        ],
+        [
+         26,
+         22,
+         20,
+         4
+        ],
+        [
+         20,
+         8,
+         35,
+         9
+        ],
+        [
+         34,
+         6,
+         11,
+         21
+        ]
+       ],
+       "classes": [
+        "left_hand",
+        "right_hand",
+        "feet",
+        "tongue"
+       ],
+       "chance_level": 0.25
+      },
+      "fit_s": 0.3999442080967128,
+      "inference_ms_per_window": 0.9417796601256769
+     },
+     "TE_3class_rest": {
+      "classification": {
+       "n": 432,
+       "accuracy": 0.5231481481481481,
+       "balanced_accuracy": 0.525462962962963,
+       "f1_macro": 0.4598519339972473,
+       "confusion_matrix": [
+        [
+         150,
+         95,
+         43
+        ],
+        [
+         14,
+         54,
+         4
+        ],
+        [
+         24,
+         26,
+         22
+        ]
+       ],
+       "classes": [
+        "rest",
+        "left_hand",
+        "right_hand"
+       ],
+       "chance_level": 0.3333333333333333
+      },
+      "fit_s": 0.5175093342550099,
+      "inference_ms_per_window": 0.8850145645232664,
+      "with_rejection": {
+       "n": 432,
+       "rejection_rate": 0.7337962962962963,
+       "accuracy_accepted": 0.6869565217391305,
+       "false_action_rate": 0.06018518518518518,
+       "rest_false_positive_rate": 0.059027777777777776,
+       "rest_windows": 288
+      }
+     }
+    },
+    "tangent_space_lr": {
+     "cv5_T_2class": {
+      "classification": {
+       "n": 144,
+       "accuracy": 0.7013888888888888,
+       "balanced_accuracy": 0.7013888888888888,
+       "f1_macro": 0.7012592270950934,
+       "confusion_matrix": [
+        [
+         49,
+         23
+        ],
+        [
+         20,
+         52
+        ]
+       ],
+       "classes": [
+        "left_hand",
+        "right_hand"
+       ],
+       "chance_level": 0.5
+      },
+      "with_rejection": {
+       "n": 144,
+       "rejection_rate": 0.4652777777777778,
+       "accuracy_accepted": 0.7792207792207793,
+       "false_action_rate": 0.11805555555555555
+      },
+      "origin": "recorded",
+      "n_splits": 5
+     },
+     "TE_2class": {
+      "classification": {
+       "n": 144,
+       "accuracy": 0.7152777777777778,
+       "balanced_accuracy": 0.7152777777777778,
+       "f1_macro": 0.712938201974036,
+       "confusion_matrix": [
+        [
+         45,
+         27
+        ],
+        [
+         14,
+         58
+        ]
+       ],
+       "classes": [
+        "left_hand",
+        "right_hand"
+       ],
+       "chance_level": 0.5
+      },
+      "fit_s": 0.23318045772612095,
+      "inference_ms_per_window": 1.1401637780687048
+     },
+     "TE_4class": {
+      "classification": {
+       "n": 288,
+       "accuracy": 0.5243055555555556,
+       "balanced_accuracy": 0.5243055555555556,
+       "f1_macro": 0.5241998442285873,
+       "confusion_matrix": [
+        [
+         34,
+         24,
+         8,
+         6
+        ],
+        [
+         12,
+         48,
+         6,
+         6
+        ],
+        [
+         14,
+         16,
+         33,
+         9
+        ],
+        [
+         11,
+         18,
+         7,
+         36
+        ]
+       ],
+       "classes": [
+        "left_hand",
+        "right_hand",
+        "feet",
+        "tongue"
+       ],
+       "chance_level": 0.25
+      },
+      "fit_s": 0.40760349994525313,
+      "inference_ms_per_window": 0.774271124909218
+     },
+     "TE_3class_rest": {
+      "classification": {
+       "n": 432,
+       "accuracy": 0.6921296296296297,
+       "balanced_accuracy": 0.5856481481481483,
+       "f1_macro": 0.5783830340418467,
+       "confusion_matrix": [
+        [
+         230,
+         24,
+         34
+        ],
+        [
+         26,
+         30,
+         16
+        ],
+        [
+         22,
+         11,
+         39
+        ]
+       ],
+       "classes": [
+        "rest",
+        "left_hand",
+        "right_hand"
+       ],
+       "chance_level": 0.3333333333333333
+      },
+      "fit_s": 0.5864300830289721,
+      "inference_ms_per_window": 0.6549403942362578,
+      "with_rejection": {
+       "n": 432,
+       "rejection_rate": 0.37731481481481477,
+       "accuracy_accepted": 0.8029739776951673,
+       "false_action_rate": 0.06481481481481481,
+       "rest_false_positive_rate": 0.04861111111111111,
+       "rest_windows": 288
+      }
+     }
+    }
+   },
+   "recentered_ts_lr": {
+    "TE_2class": {
+     "classification": {
+      "n": 144,
+      "accuracy": 0.7083333333333334,
+      "balanced_accuracy": 0.7083333333333334,
+      "f1_macro": 0.7081081081081081,
+      "confusion_matrix": [
+       [
+        49,
+        23
+       ],
+       [
+        19,
+        53
+       ]
+      ],
+      "classes": [
+       "left_hand",
+       "right_hand"
+      ],
+      "chance_level": 0.5
+     }
+    },
+    "TE_4class": {
+     "classification": {
+      "n": 288,
+      "accuracy": 0.5173611111111112,
+      "balanced_accuracy": 0.5173611111111112,
+      "f1_macro": 0.5175906379031883,
+      "confusion_matrix": [
+       [
+        37,
+        14,
+        12,
+        9
+       ],
+       [
+        16,
+        34,
+        13,
+        9
+       ],
+       [
+        12,
+        8,
+        38,
+        14
+       ],
+       [
+        15,
+        10,
+        7,
+        40
+       ]
+      ],
+      "classes": [
+       "left_hand",
+       "right_hand",
+       "feet",
+       "tongue"
+      ],
+      "chance_level": 0.25
+     }
+    }
+   },
+   "session_adaptation_3class": {
+    "n_adapt_windows": 96,
+    "n_test": 288,
+    "not_adapted": {
+     "classification": {
+      "n": 288,
+      "accuracy": 0.6631944444444444,
+      "balanced_accuracy": 0.5243055555555556,
+      "f1_macro": 0.5204672133650968,
+      "confusion_matrix": [
+       [
+        154,
+        16,
+        22
+       ],
+       [
+        20,
+        14,
+        14
+       ],
+       [
+        18,
+        7,
+        23
+       ]
+      ],
+      "classes": [
+       "rest",
+       "left_hand",
+       "right_hand"
+      ],
+      "chance_level": 0.3333333333333333
+     },
+     "with_rejection": {
+      "n": 288,
+      "rejection_rate": 0.3784722222222222,
+      "accuracy_accepted": 0.776536312849162,
+      "false_action_rate": 0.06597222222222222,
+      "rest_false_positive_rate": 0.026041666666666668,
+      "rest_windows": 192
+     }
+    },
+    "adapted": {
+     "classification": {
+      "n": 288,
+      "accuracy": 0.7013888888888888,
+      "balanced_accuracy": 0.46527777777777773,
+      "f1_macro": 0.48120989751675564,
+      "confusion_matrix": [
+       [
+        180,
+        7,
+        5
+       ],
+       [
+        31,
+        9,
+        8
+       ],
+       [
+        30,
+        5,
+        13
+       ]
+      ],
+      "classes": [
+       "rest",
+       "left_hand",
+       "right_hand"
+      ],
+      "chance_level": 0.3333333333333333
+     },
+     "with_rejection": {
+      "n": 288,
+      "rejection_rate": 0.26736111111111116,
+      "accuracy_accepted": 0.7725118483412322,
+      "false_action_rate": 0.027777777777777776,
+      "rest_false_positive_rate": 0.0,
+      "rest_windows": 192
+     }
+    }
+   }
+  },
+  {
+   "subject": 7,
+   "origin": "recorded",
+   "n_epochs_T": {
+    "rest": 288,
+    "left_hand": 72,
+    "right_hand": 72,
+    "feet": 72,
+    "tongue": 72
+   },
+   "n_epochs_E": {
+    "rest": 288,
+    "left_hand": 72,
+    "right_hand": 72,
+    "feet": 72,
+    "tongue": 72
+   },
+   "session_shift": {
+    "riemann_distance_between_means": 1.5974983678966637,
+    "mean_within_session_dispersion": 2.5408587559764886,
+    "shift_ratio": 0.6287237982587985,
+    "log_power_change_per_channel": [
+     0.30490533530002395,
+     0.265595159133988,
+     0.2830827661194948,
+     0.29600089163486265,
+     0.2774650588439842,
+     0.25232756881530616,
+     0.11295251398941675,
+     0.2205703993674688,
+     0.25915094679948325,
+     0.27211412942372837,
+     0.27328469743665806,
+     0.281564132916444,
+     0.25723525912010103,
+     0.20440433516702683,
+     0.23701945171263672,
+     0.24427594714173484,
+     0.2659095470834276,
+     0.23890227258791485,
+     0.2257782678492415,
+     0.2846005526611961,
+     0.30102011324281364,
+     0.2655495678857491
+    ],
+    "mean_abs_log_power_change": 0.25562313246512275
+   },
+   "pipelines": {
+    "csp_lda": {
+     "cv5_T_2class": {
+      "classification": {
+       "n": 144,
+       "accuracy": 0.7013888888888888,
+       "balanced_accuracy": 0.7013888888888888,
+       "f1_macro": 0.7013744875813841,
+       "confusion_matrix": [
+        [
+         50,
+         22
+        ],
+        [
+         21,
+         51
+        ]
+       ],
+       "classes": [
+        "left_hand",
+        "right_hand"
+       ],
+       "chance_level": 0.5
+      },
+      "with_rejection": {
+       "n": 144,
+       "rejection_rate": 0.2152777777777778,
+       "accuracy_accepted": 0.7876106194690266,
+       "false_action_rate": 0.16666666666666666
+      },
+      "origin": "recorded",
+      "n_splits": 5
+     },
+     "TE_2class": {
+      "classification": {
+       "n": 144,
+       "accuracy": 0.7916666666666666,
+       "balanced_accuracy": 0.7916666666666666,
+       "f1_macro": 0.7916666666666666,
+       "confusion_matrix": [
+        [
+         57,
+         15
+        ],
+        [
+         15,
+         57
+        ]
+       ],
+       "classes": [
+        "left_hand",
+        "right_hand"
+       ],
+       "chance_level": 0.5
+      },
+      "fit_s": 0.2489576251246035,
+      "inference_ms_per_window": 0.602408561260543
+     },
+     "TE_4class": {
+      "classification": {
+       "n": 288,
+       "accuracy": 0.6805555555555556,
+       "balanced_accuracy": 0.6805555555555556,
+       "f1_macro": 0.6587378294146574,
+       "confusion_matrix": [
+        [
+         21,
+         37,
+         0,
+         14
+        ],
+        [
+         4,
+         61,
+         0,
+         7
+        ],
+        [
+         0,
+         0,
+         50,
+         22
+        ],
+        [
+         0,
+         0,
+         8,
+         64
+        ]
+       ],
+       "classes": [
+        "left_hand",
+        "right_hand",
+        "feet",
+        "tongue"
+       ],
+       "chance_level": 0.25
+      },
+      "fit_s": 1.1319066663272679,
+      "inference_ms_per_window": 0.9625337083384188
+     },
+     "TE_3class_rest": {
+      "classification": {
+       "n": 432,
+       "accuracy": 0.8171296296296297,
+       "balanced_accuracy": 0.6377314814814815,
+       "f1_macro": 0.6082633334288964,
+       "confusion_matrix": [
+        [
+         287,
+         0,
+         1
+        ],
+        [
+         15,
+         10,
+         47
+        ],
+        [
+         14,
+         2,
+         56
+        ]
+       ],
+       "classes": [
+        "rest",
+        "left_hand",
+        "right_hand"
+       ],
+       "chance_level": 0.3333333333333333
+      },
+      "fit_s": 1.7463352079503238,
+      "inference_ms_per_window": 0.8731086984173291,
+      "with_rejection": {
+       "n": 432,
+       "rejection_rate": 0.31481481481481477,
+       "accuracy_accepted": 0.8885135135135135,
+       "false_action_rate": 0.023148148148148147,
+       "rest_false_positive_rate": 0.0,
+       "rest_windows": 288
+      }
+     }
+    },
+    "csp_svm": {
+     "cv5_T_2class": {
+      "classification": {
+       "n": 144,
+       "accuracy": 0.7152777777777778,
+       "balanced_accuracy": 0.7152777777777778,
+       "f1_macro": 0.7152640462985291,
+       "confusion_matrix": [
+        [
+         51,
+         21
+        ],
+        [
+         20,
+         52
+        ]
+       ],
+       "classes": [
+        "left_hand",
+        "right_hand"
+       ],
+       "chance_level": 0.5
+      },
+      "with_rejection": {
+       "n": 144,
+       "rejection_rate": 0.25,
+       "accuracy_accepted": 0.7777777777777778,
+       "false_action_rate": 0.16666666666666666
+      },
+      "origin": "recorded",
+      "n_splits": 5
+     },
+     "TE_2class": {
+      "classification": {
+       "n": 144,
+       "accuracy": 0.7847222222222222,
+       "balanced_accuracy": 0.7847222222222222,
+       "f1_macro": 0.7846287451150673,
+       "confusion_matrix": [
+        [
+         58,
+         14
+        ],
+        [
+         17,
+         55
+        ]
+       ],
+       "classes": [
+        "left_hand",
+        "right_hand"
+       ],
+       "chance_level": 0.5
+      },
+      "fit_s": 0.31157316733151674,
+      "inference_ms_per_window": 0.47715393076133394
+     },
+     "TE_4class": {
+      "classification": {
+       "n": 288,
+       "accuracy": 0.6493055555555556,
+       "balanced_accuracy": 0.6493055555555556,
+       "f1_macro": 0.6335500955169737,
+       "confusion_matrix": [
+        [
+         23,
+         34,
+         2,
+         13
+        ],
+        [
+         3,
+         51,
+         2,
+         16
+        ],
+        [
+         0,
+         0,
+         46,
+         26
+        ],
+        [
+         0,
+         0,
+         5,
+         67
+        ]
+       ],
+       "classes": [
+        "left_hand",
+        "right_hand",
+        "feet",
+        "tongue"
+       ],
+       "chance_level": 0.25
+      },
+      "fit_s": 0.7871083747595549,
+      "inference_ms_per_window": 0.3967238121226223
+     },
+     "TE_3class_rest": {
+      "classification": {
+       "n": 432,
+       "accuracy": 0.7962962962962963,
+       "balanced_accuracy": 0.5960648148148148,
+       "f1_macro": 0.6017028793499383,
+       "confusion_matrix": [
+        [
+         287,
+         0,
+         1
+        ],
+        [
+         26,
+         13,
+         33
+        ],
+        [
+         28,
+         0,
+         44
+        ]
+       ],
+       "classes": [
+        "rest",
+        "left_hand",
+        "right_hand"
+       ],
+       "chance_level": 0.3333333333333333
+      },
+      "fit_s": 1.0738707077689469,
+      "inference_ms_per_window": 0.8006186345247207,
+      "with_rejection": {
+       "n": 432,
+       "rejection_rate": 0.21990740740740744,
+       "accuracy_accepted": 0.8011869436201781,
+       "false_action_rate": 0.04861111111111111,
+       "rest_false_positive_rate": 0.0,
+       "rest_windows": 288
+      }
+     }
+    },
+    "fbcsp_lda": {
+     "cv5_T_2class": {
+      "classification": {
+       "n": 144,
+       "accuracy": 0.9305555555555556,
+       "balanced_accuracy": 0.9305555555555556,
+       "f1_macro": 0.9305555555555556,
+       "confusion_matrix": [
+        [
+         67,
+         5
+        ],
+        [
+         5,
+         67
+        ]
+       ],
+       "classes": [
+        "left_hand",
+        "right_hand"
+       ],
+       "chance_level": 0.5
+      },
+      "with_rejection": {
+       "n": 144,
+       "rejection_rate": 0.04166666666666663,
+       "accuracy_accepted": 0.9492753623188406,
+       "false_action_rate": 0.04861111111111111
+      },
+      "origin": "recorded",
+      "n_splits": 5
+     },
+     "TE_2class": {
+      "classification": {
+       "n": 144,
+       "accuracy": 0.8888888888888888,
+       "balanced_accuracy": 0.8888888888888888,
+       "f1_macro": 0.8883504555146347,
+       "confusion_matrix": [
+        [
+         59,
+         13
+        ],
+        [
+         3,
+         69
+        ]
+       ],
+       "classes": [
+        "left_hand",
+        "right_hand"
+       ],
+       "chance_level": 0.5
+      },
+      "fit_s": 1.6295110839419067,
+      "inference_ms_per_window": 1.6570176457106653
+     },
+     "TE_4class": {
+      "classification": {
+       "n": 288,
+       "accuracy": 0.6979166666666666,
+       "balanced_accuracy": 0.6979166666666666,
+       "f1_macro": 0.700357491965478,
+       "confusion_matrix": [
+        [
+         50,
+         3,
+         14,
+         5
+        ],
+        [
+         1,
+         64,
+         5,
+         2
+        ],
+        [
+         0,
+         0,
+         27,
+         45
+        ],
+        [
+         0,
+         0,
+         12,
+         60
+        ]
+       ],
+       "classes": [
+        "left_hand",
+        "right_hand",
+        "feet",
+        "tongue"
+       ],
+       "chance_level": 0.25
+      },
+      "fit_s": 4.184828625060618,
+      "inference_ms_per_window": 1.5376652219048184
+     },
+     "TE_3class_rest": {
+      "classification": {
+       "n": 432,
+       "accuracy": 0.9074074074074074,
+       "balanced_accuracy": 0.8148148148148149,
+       "f1_macro": 0.8294577397583245,
+       "confusion_matrix": [
+        [
+         288,
+         0,
+         0
+        ],
+        [
+         11,
+         40,
+         21
+        ],
+        [
+         6,
+         2,
+         64
+        ]
+       ],
+       "classes": [
+        "rest",
+        "left_hand",
+        "right_hand"
+       ],
+       "chance_level": 0.3333333333333333
+      },
+      "fit_s": 6.578916749916971,
+      "inference_ms_per_window": 1.6713674768753763,
+      "with_rejection": {
+       "n": 432,
+       "rejection_rate": 0.2754629629629629,
+       "accuracy_accepted": 0.9456869009584664,
+       "false_action_rate": 0.016203703703703703,
+       "rest_false_positive_rate": 0.0,
+       "rest_windows": 288
+      }
+     }
+    },
+    "mdm": {
+     "cv5_T_2class": {
+      "classification": {
+       "n": 144,
+       "accuracy": 0.6736111111111112,
+       "balanced_accuracy": 0.6736111111111112,
+       "f1_macro": 0.673469387755102,
+       "confusion_matrix": [
+        [
+         47,
+         25
+        ],
+        [
+         22,
+         50
+        ]
+       ],
+       "classes": [
+        "left_hand",
+        "right_hand"
+       ],
+       "chance_level": 0.5
+      },
+      "with_rejection": {
+       "n": 144,
+       "rejection_rate": 0.9305555555555556,
+       "accuracy_accepted": 0.7,
+       "false_action_rate": 0.020833333333333332
+      },
+      "origin": "recorded",
+      "n_splits": 5
+     },
+     "TE_2class": {
+      "classification": {
+       "n": 144,
+       "accuracy": 0.5833333333333334,
+       "balanced_accuracy": 0.5833333333333334,
+       "f1_macro": 0.5445920303605313,
+       "confusion_matrix": [
+        [
+         21,
+         51
+        ],
+        [
+         9,
+         63
+        ]
+       ],
+       "classes": [
+        "left_hand",
+        "right_hand"
+       ],
+       "chance_level": 0.5
+      },
+      "fit_s": 0.17124891700223088,
+      "inference_ms_per_window": 0.783344902124049
+     },
+     "TE_4class": {
+      "classification": {
+       "n": 288,
+       "accuracy": 0.5069444444444444,
+       "balanced_accuracy": 0.5069444444444444,
+       "f1_macro": 0.48300761218969757,
+       "confusion_matrix": [
+        [
+         20,
+         21,
+         2,
+         29
+        ],
+        [
+         9,
+         21,
+         9,
+         33
+        ],
+        [
+         0,
+         0,
+         36,
+         36
+        ],
+        [
+         0,
+         0,
+         3,
+         69
+        ]
+       ],
+       "classes": [
+        "left_hand",
+        "right_hand",
+        "feet",
+        "tongue"
+       ],
+       "chance_level": 0.25
+      },
+      "fit_s": 0.36564287496730685,
+      "inference_ms_per_window": 0.778260705475178
+     },
+     "TE_3class_rest": {
+      "classification": {
+       "n": 432,
+       "accuracy": 0.7916666666666666,
+       "balanced_accuracy": 0.5972222222222222,
+       "f1_macro": 0.6185698784115908,
+       "confusion_matrix": [
+        [
+         284,
+         2,
+         2
+        ],
+        [
+         25,
+         21,
+         26
+        ],
+        [
+         26,
+         9,
+         37
+        ]
+       ],
+       "classes": [
+        "rest",
+        "left_hand",
+        "right_hand"
+       ],
+       "chance_level": 0.3333333333333333
+      },
+      "fit_s": 0.5414497498422861,
+      "inference_ms_per_window": 0.6851774696433158,
+      "with_rejection": {
+       "n": 432,
+       "rejection_rate": 0.4375,
+       "accuracy_accepted": 0.9012345679012346,
+       "false_action_rate": 0.0,
+       "rest_false_positive_rate": 0.0,
+       "rest_windows": 288
+      }
+     }
+    },
+    "tangent_space_lr": {
+     "cv5_T_2class": {
+      "classification": {
+       "n": 144,
+       "accuracy": 0.7083333333333334,
+       "balanced_accuracy": 0.7083333333333334,
+       "f1_macro": 0.7081081081081081,
+       "confusion_matrix": [
+        [
+         53,
+         19
+        ],
+        [
+         23,
+         49
+        ]
+       ],
+       "classes": [
+        "left_hand",
+        "right_hand"
+       ],
+       "chance_level": 0.5
+      },
+      "with_rejection": {
+       "n": 144,
+       "rejection_rate": 0.5625,
+       "accuracy_accepted": 0.8571428571428571,
+       "false_action_rate": 0.0625
+      },
+      "origin": "recorded",
+      "n_splits": 5
+     },
+     "TE_2class": {
+      "classification": {
+       "n": 144,
+       "accuracy": 0.7986111111111112,
+       "balanced_accuracy": 0.7986111111111112,
+       "f1_macro": 0.7983680169957993,
+       "confusion_matrix": [
+        [
+         55,
+         17
+        ],
+        [
+         12,
+         60
+        ]
+       ],
+       "classes": [
+        "left_hand",
+        "right_hand"
+       ],
+       "chance_level": 0.5
+      },
+      "fit_s": 0.18217566702514887,
+      "inference_ms_per_window": 0.6269105910582261
+     },
+     "TE_4class": {
+      "classification": {
+       "n": 288,
+       "accuracy": 0.7638888888888888,
+       "balanced_accuracy": 0.7638888888888888,
+       "f1_macro": 0.7649213689902833,
+       "confusion_matrix": [
+        [
+         55,
+         8,
+         0,
+         9
+        ],
+        [
+         14,
+         49,
+         2,
+         7
+        ],
+        [
+         0,
+         0,
+         51,
+         21
+        ],
+        [
+         0,
+         0,
+         7,
+         65
+        ]
+       ],
+       "classes": [
+        "left_hand",
+        "right_hand",
+        "feet",
+        "tongue"
+       ],
+       "chance_level": 0.25
+      },
+      "fit_s": 0.42377120861783624,
+      "inference_ms_per_window": 0.7556105313900238
+     },
+     "TE_3class_rest": {
+      "classification": {
+       "n": 432,
+       "accuracy": 0.8726851851851852,
+       "balanced_accuracy": 0.7488425925925926,
+       "f1_macro": 0.7761754770794805,
+       "confusion_matrix": [
+        [
+         287,
+         1,
+         0
+        ],
+        [
+         11,
+         54,
+         7
+        ],
+        [
+         20,
+         16,
+         36
+        ]
+       ],
+       "classes": [
+        "rest",
+        "left_hand",
+        "right_hand"
+       ],
+       "chance_level": 0.3333333333333333
+      },
+      "fit_s": 0.5871641249395907,
+      "inference_ms_per_window": 0.8770491899836257,
+      "with_rejection": {
+       "n": 432,
+       "rejection_rate": 0.36111111111111116,
+       "accuracy_accepted": 0.9492753623188406,
+       "false_action_rate": 0.011574074074074073,
+       "rest_false_positive_rate": 0.0,
+       "rest_windows": 288
+      }
+     }
+    }
+   },
+   "recentered_ts_lr": {
+    "TE_2class": {
+     "classification": {
+      "n": 144,
+      "accuracy": 0.8333333333333334,
+      "balanced_accuracy": 0.8333333333333333,
+      "f1_macro": 0.8328173374613003,
+      "confusion_matrix": [
+       [
+        64,
+        8
+       ],
+       [
+        16,
+        56
+       ]
+      ],
+      "classes": [
+       "left_hand",
+       "right_hand"
+      ],
+      "chance_level": 0.5
+     }
+    },
+    "TE_4class": {
+     "classification": {
+      "n": 288,
+      "accuracy": 0.8125,
+      "balanced_accuracy": 0.8125,
+      "f1_macro": 0.8121727867162148,
+      "confusion_matrix": [
+       [
+        62,
+        8,
+        0,
+        2
+       ],
+       [
+        15,
+        56,
+        0,
+        1
+       ],
+       [
+        1,
+        0,
+        61,
+        10
+       ],
+       [
+        0,
+        1,
+        16,
+        55
+       ]
+      ],
+      "classes": [
+       "left_hand",
+       "right_hand",
+       "feet",
+       "tongue"
+      ],
+      "chance_level": 0.25
+     }
+    }
+   },
+   "session_adaptation_3class": {
+    "n_adapt_windows": 96,
+    "n_test": 288,
+    "not_adapted": {
+     "classification": {
+      "n": 288,
+      "accuracy": 0.8611111111111112,
+      "balanced_accuracy": 0.7274305555555555,
+      "f1_macro": 0.7546391347761211,
+      "confusion_matrix": [
+       [
+        191,
+        1,
+        0
+       ],
+       [
+        8,
+        36,
+        4
+       ],
+       [
+        16,
+        11,
+        21
+       ]
+      ],
+      "classes": [
+       "rest",
+       "left_hand",
+       "right_hand"
+      ],
+      "chance_level": 0.3333333333333333
+     },
+     "with_rejection": {
+      "n": 288,
+      "rejection_rate": 0.3680555555555556,
+      "accuracy_accepted": 0.945054945054945,
+      "false_action_rate": 0.010416666666666666,
+      "rest_false_positive_rate": 0.0,
+      "rest_windows": 192
+     }
+    },
+    "adapted": {
+     "classification": {
+      "n": 288,
+      "accuracy": 0.9270833333333334,
+      "balanced_accuracy": 0.859375,
+      "f1_macro": 0.8632124352331606,
+      "confusion_matrix": [
+       [
+        191,
+        1,
+        0
+       ],
+       [
+        2,
+        40,
+        6
+       ],
+       [
+        1,
+        11,
+        36
+       ]
+      ],
+      "classes": [
+       "rest",
+       "left_hand",
+       "right_hand"
+      ],
+      "chance_level": 0.3333333333333333
+     },
+     "with_rejection": {
+      "n": 288,
+      "rejection_rate": 0.17013888888888884,
+      "accuracy_accepted": 0.9790794979079498,
+      "false_action_rate": 0.013888888888888888,
+      "rest_false_positive_rate": 0.0,
+      "rest_windows": 192
+     }
+    }
+   }
+  },
+  {
+   "subject": 8,
+   "origin": "recorded",
+   "n_epochs_T": {
+    "rest": 288,
+    "left_hand": 72,
+    "right_hand": 72,
+    "feet": 72,
+    "tongue": 72
+   },
+   "n_epochs_E": {
+    "rest": 288,
+    "left_hand": 72,
+    "right_hand": 72,
+    "feet": 72,
+    "tongue": 72
+   },
+   "session_shift": {
+    "riemann_distance_between_means": 1.4253955494856454,
+    "mean_within_session_dispersion": 2.6539899491803944,
+    "shift_ratio": 0.5370764685547645,
+    "log_power_change_per_channel": [
+     -0.14031659095512072,
+     -0.1114124475610927,
+     -0.15138006418981664,
+     -0.1629609767311253,
+     -0.17815323917806936,
+     -0.19078129205601613,
+     -0.00820879629441773,
+     -0.070029796237419,
+     -0.13791633869116193,
+     -0.16466280092365881,
+     -0.15680289975111705,
+     -0.14467646754685415,
+     -0.1758168968924707,
+     -0.09886531697225198,
+     -0.11729113220203491,
+     -0.12475531996574407,
+     -0.12429122077338128,
+     -0.16003953079887712,
+     -0.11857203221483648,
+     -0.12065954724108074,
+     -0.1290458352043693,
+     -0.176221717783843
+    ],
+    "mean_abs_log_power_change": 0.1346754663711254
+   },
+   "pipelines": {
+    "csp_lda": {
+     "cv5_T_2class": {
+      "classification": {
+       "n": 144,
+       "accuracy": 0.9513888888888888,
+       "balanced_accuracy": 0.9513888888888888,
+       "f1_macro": 0.9513865444899927,
+       "confusion_matrix": [
+        [
+         69,
+         3
+        ],
+        [
+         4,
+         68
+        ]
+       ],
+       "classes": [
+        "left_hand",
+        "right_hand"
+       ],
+       "chance_level": 0.5
+      },
+      "with_rejection": {
+       "n": 144,
+       "rejection_rate": 0.02777777777777779,
+       "accuracy_accepted": 0.9642857142857143,
+       "false_action_rate": 0.034722222222222224
+      },
+      "origin": "recorded",
+      "n_splits": 5
+     },
+     "TE_2class": {
+      "classification": {
+       "n": 144,
+       "accuracy": 0.9652777777777778,
+       "balanced_accuracy": 0.9652777777777778,
+       "f1_macro": 0.9652761032071377,
+       "confusion_matrix": [
+        [
+         70,
+         2
+        ],
+        [
+         3,
+         69
+        ]
+       ],
+       "classes": [
+        "left_hand",
+        "right_hand"
+       ],
+       "chance_level": 0.5
+      },
+      "fit_s": 0.331884166225791,
+      "inference_ms_per_window": 0.5008932300067196
+     },
+     "TE_4class": {
+      "classification": {
+       "n": 288,
+       "accuracy": 0.7777777777777778,
+       "balanced_accuracy": 0.7777777777777778,
+       "f1_macro": 0.7789792772535465,
+       "confusion_matrix": [
+        [
+         64,
+         0,
+         7,
+         1
+        ],
+        [
+         0,
+         59,
+         10,
+         3
+        ],
+        [
+         8,
+         4,
+         53,
+         7
+        ],
+        [
+         1,
+         8,
+         15,
+         48
+        ]
+       ],
+       "classes": [
+        "left_hand",
+        "right_hand",
+        "feet",
+        "tongue"
+       ],
+       "chance_level": 0.25
+      },
+      "fit_s": 1.0321641666814685,
+      "inference_ms_per_window": 0.5375669829340445
+     },
+     "TE_3class_rest": {
+      "classification": {
+       "n": 432,
+       "accuracy": 0.8310185185185185,
+       "balanced_accuracy": 0.8425925925925926,
+       "f1_macro": 0.8062510094040908,
+       "confusion_matrix": [
+        [
+         236,
+         45,
+         7
+        ],
+        [
+         5,
+         66,
+         1
+        ],
+        [
+         14,
+         1,
+         57
+        ]
+       ],
+       "classes": [
+        "rest",
+        "left_hand",
+        "right_hand"
+       ],
+       "chance_level": 0.3333333333333333
+      },
+      "fit_s": 1.3575193327851593,
+      "inference_ms_per_window": 0.6015404144784918,
+      "with_rejection": {
+       "n": 432,
+       "rejection_rate": 0.20833333333333337,
+       "accuracy_accepted": 0.8742690058479532,
+       "false_action_rate": 0.07175925925925926,
+       "rest_false_positive_rate": 0.10416666666666667,
+       "rest_windows": 288
+      }
+     }
+    },
+    "csp_svm": {
+     "cv5_T_2class": {
+      "classification": {
+       "n": 144,
+       "accuracy": 0.9444444444444444,
+       "balanced_accuracy": 0.9444444444444444,
+       "f1_macro": 0.9444444444444444,
+       "confusion_matrix": [
+        [
+         68,
+         4
+        ],
+        [
+         4,
+         68
+        ]
+       ],
+       "classes": [
+        "left_hand",
+        "right_hand"
+       ],
+       "chance_level": 0.5
+      },
+      "with_rejection": {
+       "n": 144,
+       "rejection_rate": 0.03472222222222221,
+       "accuracy_accepted": 0.9712230215827338,
+       "false_action_rate": 0.027777777777777776
+      },
+      "origin": "recorded",
+      "n_splits": 5
+     },
+     "TE_2class": {
+      "classification": {
+       "n": 144,
+       "accuracy": 0.9652777777777778,
+       "balanced_accuracy": 0.9652777777777778,
+       "f1_macro": 0.9652761032071377,
+       "confusion_matrix": [
+        [
+         69,
+         3
+        ],
+        [
+         2,
+         70
+        ]
+       ],
+       "classes": [
+        "left_hand",
+        "right_hand"
+       ],
+       "chance_level": 0.5
+      },
+      "fit_s": 0.21211591735482216,
+      "inference_ms_per_window": 0.4605251726590925
+     },
+     "TE_4class": {
+      "classification": {
+       "n": 288,
+       "accuracy": 0.7881944444444444,
+       "balanced_accuracy": 0.7881944444444444,
+       "f1_macro": 0.7924330114375868,
+       "confusion_matrix": [
+        [
+         61,
+         0,
+         10,
+         1
+        ],
+        [
+         0,
+         57,
+         12,
+         3
+        ],
+        [
+         2,
+         5,
+         59,
+         6
+        ],
+        [
+         1,
+         7,
+         14,
+         50
+        ]
+       ],
+       "classes": [
+        "left_hand",
+        "right_hand",
+        "feet",
+        "tongue"
+       ],
+       "chance_level": 0.25
+      },
+      "fit_s": 0.6942502497695386,
+      "inference_ms_per_window": 0.4428389753835897
+     },
+     "TE_3class_rest": {
+      "classification": {
+       "n": 432,
+       "accuracy": 0.8564814814814815,
+       "balanced_accuracy": 0.7685185185185185,
+       "f1_macro": 0.8060506580268042,
+       "confusion_matrix": [
+        [
+         272,
+         12,
+         4
+        ],
+        [
+         22,
+         50,
+         0
+        ],
+        [
+         24,
+         0,
+         48
+        ]
+       ],
+       "classes": [
+        "rest",
+        "left_hand",
+        "right_hand"
+       ],
+       "chance_level": 0.3333333333333333
+      },
+      "fit_s": 1.1146210418082774,
+      "inference_ms_per_window": 0.4400142750927006,
+      "with_rejection": {
+       "n": 432,
+       "rejection_rate": 0.03935185185185186,
+       "accuracy_accepted": 0.8650602409638555,
+       "false_action_rate": 0.037037037037037035,
+       "rest_false_positive_rate": 0.05555555555555555,
+       "rest_windows": 288
+      }
+     }
+    },
+    "fbcsp_lda": {
+     "cv5_T_2class": {
+      "classification": {
+       "n": 144,
+       "accuracy": 0.9513888888888888,
+       "balanced_accuracy": 0.9513888888888888,
+       "f1_macro": 0.9513865444899927,
+       "confusion_matrix": [
+        [
+         68,
+         4
+        ],
+        [
+         3,
+         69
+        ]
+       ],
+       "classes": [
+        "left_hand",
+        "right_hand"
+       ],
+       "chance_level": 0.5
+      },
+      "with_rejection": {
+       "n": 144,
+       "rejection_rate": 0.03472222222222221,
+       "accuracy_accepted": 0.9568345323741008,
+       "false_action_rate": 0.041666666666666664
+      },
+      "origin": "recorded",
+      "n_splits": 5
+     },
+     "TE_2class": {
+      "classification": {
+       "n": 144,
+       "accuracy": 0.9583333333333334,
+       "balanced_accuracy": 0.9583333333333334,
+       "f1_macro": 0.9583011583011583,
+       "confusion_matrix": [
+        [
+         71,
+         1
+        ],
+        [
+         5,
+         67
+        ]
+       ],
+       "classes": [
+        "left_hand",
+        "right_hand"
+       ],
+       "chance_level": 0.5
+      },
+      "fit_s": 1.616692999843508,
+      "inference_ms_per_window": 1.5663596600966736
+     },
+     "TE_4class": {
+      "classification": {
+       "n": 288,
+       "accuracy": 0.7708333333333334,
+       "balanced_accuracy": 0.7708333333333333,
+       "f1_macro": 0.7706945991424536,
+       "confusion_matrix": [
+        [
+         62,
+         2,
+         7,
+         1
+        ],
+        [
+         4,
+         55,
+         10,
+         3
+        ],
+        [
+         8,
+         4,
+         57,
+         3
+        ],
+        [
+         3,
+         11,
+         10,
+         48
+        ]
+       ],
+       "classes": [
+        "left_hand",
+        "right_hand",
+        "feet",
+        "tongue"
+       ],
+       "chance_level": 0.25
+      },
+      "fit_s": 4.203556708060205,
+      "inference_ms_per_window": 1.838186778412718
+     },
+     "TE_3class_rest": {
+      "classification": {
+       "n": 432,
+       "accuracy": 0.8171296296296297,
+       "balanced_accuracy": 0.8009259259259259,
+       "f1_macro": 0.7757531087043722,
+       "confusion_matrix": [
+        [
+         240,
+         32,
+         16
+        ],
+        [
+         13,
+         55,
+         4
+        ],
+        [
+         13,
+         1,
+         58
+        ]
+       ],
+       "classes": [
+        "rest",
+        "left_hand",
+        "right_hand"
+       ],
+       "chance_level": 0.3333333333333333
+      },
+      "fit_s": 6.597175457980484,
+      "inference_ms_per_window": 2.0132966822496168,
+      "with_rejection": {
+       "n": 432,
+       "rejection_rate": 0.2129629629629629,
+       "accuracy_accepted": 0.8794117647058823,
+       "false_action_rate": 0.05787037037037037,
+       "rest_false_positive_rate": 0.0798611111111111,
+       "rest_windows": 288
+      }
+     }
+    },
+    "mdm": {
+     "cv5_T_2class": {
+      "classification": {
+       "n": 144,
+       "accuracy": 0.9722222222222222,
+       "balanced_accuracy": 0.9722222222222223,
+       "f1_macro": 0.9722168628207601,
+       "confusion_matrix": [
+        [
+         69,
+         3
+        ],
+        [
+         1,
+         71
+        ]
+       ],
+       "classes": [
+        "left_hand",
+        "right_hand"
+       ],
+       "chance_level": 0.5
+      },
+      "with_rejection": {
+       "n": 144,
+       "rejection_rate": 0.10416666666666663,
+       "accuracy_accepted": 0.9922480620155039,
+       "false_action_rate": 0.006944444444444444
+      },
+      "origin": "recorded",
+      "n_splits": 5
+     },
+     "TE_2class": {
+      "classification": {
+       "n": 144,
+       "accuracy": 0.9583333333333334,
+       "balanced_accuracy": 0.9583333333333334,
+       "f1_macro": 0.9583011583011583,
+       "confusion_matrix": [
+        [
+         71,
+         1
+        ],
+        [
+         5,
+         67
+        ]
+       ],
+       "classes": [
+        "left_hand",
+        "right_hand"
+       ],
+       "chance_level": 0.5
+      },
+      "fit_s": 0.17397674964740872,
+      "inference_ms_per_window": 0.7778478061987294
+     },
+     "TE_4class": {
+      "classification": {
+       "n": 288,
+       "accuracy": 0.7152777777777778,
+       "balanced_accuracy": 0.7152777777777778,
+       "f1_macro": 0.7074156251544328,
+       "confusion_matrix": [
+        [
+         67,
+         0,
+         5,
+         0
+        ],
+        [
+         4,
+         61,
+         4,
+         3
+        ],
+        [
+         25,
+         4,
+         36,
+         7
+        ],
+        [
+         1,
+         10,
+         19,
+         42
+        ]
+       ],
+       "classes": [
+        "left_hand",
+        "right_hand",
+        "feet",
+        "tongue"
+       ],
+       "chance_level": 0.25
+      },
+      "fit_s": 0.3314246670342982,
+      "inference_ms_per_window": 0.758010994306662
+     },
+     "TE_3class_rest": {
+      "classification": {
+       "n": 432,
+       "accuracy": 0.6273148148148148,
+       "balanced_accuracy": 0.7754629629629631,
+       "f1_macro": 0.6294025234025235,
+       "confusion_matrix": [
+        [
+         138,
+         102,
+         48
+        ],
+        [
+         1,
+         71,
+         0
+        ],
+        [
+         5,
+         5,
+         62
+        ]
+       ],
+       "classes": [
+        "rest",
+        "left_hand",
+        "right_hand"
+       ],
+       "chance_level": 0.3333333333333333
+      },
+      "fit_s": 0.4676656248047948,
+      "inference_ms_per_window": 0.7662867471851684,
+      "with_rejection": {
+       "n": 432,
+       "rejection_rate": 0.3657407407407407,
+       "accuracy_accepted": 0.7773722627737226,
+       "false_action_rate": 0.13425925925925927,
+       "rest_false_positive_rate": 0.19791666666666666,
+       "rest_windows": 288
+      }
+     }
+    },
+    "tangent_space_lr": {
+     "cv5_T_2class": {
+      "classification": {
+       "n": 144,
+       "accuracy": 0.9722222222222222,
+       "balanced_accuracy": 0.9722222222222222,
+       "f1_macro": 0.9722222222222222,
+       "confusion_matrix": [
+        [
+         70,
+         2
+        ],
+        [
+         2,
+         70
+        ]
+       ],
+       "classes": [
+        "left_hand",
+        "right_hand"
+       ],
+       "chance_level": 0.5
+      },
+      "with_rejection": {
+       "n": 144,
+       "rejection_rate": 0.0625,
+       "accuracy_accepted": 1.0,
+       "false_action_rate": 0.0
+      },
+      "origin": "recorded",
+      "n_splits": 5
+     },
+     "TE_2class": {
+      "classification": {
+       "n": 144,
+       "accuracy": 0.9722222222222222,
+       "balanced_accuracy": 0.9722222222222223,
+       "f1_macro": 0.9722168628207601,
+       "confusion_matrix": [
+        [
+         71,
+         1
+        ],
+        [
+         3,
+         69
+        ]
+       ],
+       "classes": [
+        "left_hand",
+        "right_hand"
+       ],
+       "chance_level": 0.5
+      },
+      "fit_s": 0.17941929074004292,
+      "inference_ms_per_window": 0.7580726232845336
+     },
+     "TE_4class": {
+      "classification": {
+       "n": 288,
+       "accuracy": 0.78125,
+       "balanced_accuracy": 0.78125,
+       "f1_macro": 0.7903573035151983,
+       "confusion_matrix": [
+        [
+         52,
+         0,
+         20,
+         0
+        ],
+        [
+         0,
+         54,
+         15,
+         3
+        ],
+        [
+         0,
+         2,
+         67,
+         3
+        ],
+        [
+         2,
+         2,
+         16,
+         52
+        ]
+       ],
+       "classes": [
+        "left_hand",
+        "right_hand",
+        "feet",
+        "tongue"
+       ],
+       "chance_level": 0.25
+      },
+      "fit_s": 0.3713934998959303,
+      "inference_ms_per_window": 0.6658334750682116
+     },
+     "TE_3class_rest": {
+      "classification": {
+       "n": 432,
+       "accuracy": 0.8402777777777778,
+       "balanced_accuracy": 0.7465277777777778,
+       "f1_macro": 0.7802428256070639,
+       "confusion_matrix": [
+        [
+         269,
+         17,
+         2
+        ],
+        [
+         22,
+         49,
+         1
+        ],
+        [
+         25,
+         2,
+         45
+        ]
+       ],
+       "classes": [
+        "rest",
+        "left_hand",
+        "right_hand"
+       ],
+       "chance_level": 0.3333333333333333
+      },
+      "fit_s": 0.5227026659995317,
+      "inference_ms_per_window": 0.7597544377117798,
+      "with_rejection": {
+       "n": 432,
+       "rejection_rate": 0.2152777777777778,
+       "accuracy_accepted": 0.887905604719764,
+       "false_action_rate": 0.027777777777777776,
+       "rest_false_positive_rate": 0.041666666666666664,
+       "rest_windows": 288
+      }
+     }
+    }
+   },
+   "recentered_ts_lr": {
+    "TE_2class": {
+     "classification": {
+      "n": 144,
+      "accuracy": 0.9722222222222222,
+      "balanced_accuracy": 0.9722222222222222,
+      "f1_macro": 0.9722222222222222,
+      "confusion_matrix": [
+       [
+        70,
+        2
+       ],
+       [
+        2,
+        70
+       ]
+      ],
+      "classes": [
+       "left_hand",
+       "right_hand"
+      ],
+      "chance_level": 0.5
+     }
+    },
+    "TE_4class": {
+     "classification": {
+      "n": 288,
+      "accuracy": 0.8298611111111112,
+      "balanced_accuracy": 0.8298611111111112,
+      "f1_macro": 0.8299334567582742,
+      "confusion_matrix": [
+       [
+        59,
+        1,
+        9,
+        3
+       ],
+       [
+        2,
+        62,
+        4,
+        4
+       ],
+       [
+        3,
+        8,
+        55,
+        6
+       ],
+       [
+        1,
+        5,
+        3,
+        63
+       ]
+      ],
+      "classes": [
+       "left_hand",
+       "right_hand",
+       "feet",
+       "tongue"
+      ],
+      "chance_level": 0.25
+     }
+    }
+   },
+   "session_adaptation_3class": {
+    "n_adapt_windows": 96,
+    "n_test": 288,
+    "not_adapted": {
+     "classification": {
+      "n": 288,
+      "accuracy": 0.8541666666666666,
+      "balanced_accuracy": 0.7708333333333334,
+      "f1_macro": 0.8024164272862149,
+      "confusion_matrix": [
+       [
+        180,
+        11,
+        1
+       ],
+       [
+        12,
+        36,
+        0
+       ],
+       [
+        17,
+        1,
+        30
+       ]
+      ],
+      "classes": [
+       "rest",
+       "left_hand",
+       "right_hand"
+      ],
+      "chance_level": 0.3333333333333333
+     },
+     "with_rejection": {
+      "n": 288,
+      "rejection_rate": 0.20138888888888884,
+      "accuracy_accepted": 0.8869565217391304,
+      "false_action_rate": 0.027777777777777776,
+      "rest_false_positive_rate": 0.041666666666666664,
+      "rest_windows": 192
+     }
+    },
+    "adapted": {
+     "classification": {
+      "n": 288,
+      "accuracy": 0.84375,
+      "balanced_accuracy": 0.7395833333333334,
+      "f1_macro": 0.7835272035761033,
+      "confusion_matrix": [
+       [
+        182,
+        9,
+        1
+       ],
+       [
+        15,
+        33,
+        0
+       ],
+       [
+        20,
+        0,
+        28
+       ]
+      ],
+      "classes": [
+       "rest",
+       "left_hand",
+       "right_hand"
+      ],
+      "chance_level": 0.3333333333333333
+     },
+     "with_rejection": {
+      "n": 288,
+      "rejection_rate": 0.16666666666666663,
+      "accuracy_accepted": 0.8833333333333333,
+      "false_action_rate": 0.017361111111111112,
+      "rest_false_positive_rate": 0.026041666666666668,
+      "rest_windows": 192
+     }
+    }
+   }
+  },
+  {
+   "subject": 9,
+   "origin": "recorded",
+   "n_epochs_T": {
+    "rest": 288,
+    "left_hand": 72,
+    "right_hand": 72,
+    "feet": 72,
+    "tongue": 72
+   },
+   "n_epochs_E": {
+    "rest": 288,
+    "left_hand": 72,
+    "right_hand": 72,
+    "feet": 72,
+    "tongue": 72
+   },
+   "session_shift": {
+    "riemann_distance_between_means": 1.0564310653207616,
+    "mean_within_session_dispersion": 3.316217849336337,
+    "shift_ratio": 0.31856503803939823,
+    "log_power_change_per_channel": [
+     -0.050634287782964194,
+     -0.06294160416630445,
+     -0.04882620630510992,
+     -0.0190744905141651,
+     -0.01673850154859835,
+     -0.0065810172295828195,
+     -0.031136467397283596,
+     -0.007490680980374087,
+     0.012084648915745788,
+     0.020358029359567986,
+     0.04243354902928509,
+     0.200890125160063,
+     0.21063384251641182,
+     0.1443716959487551,
+     0.05528450130719076,
+     0.06262636617988182,
+     0.08257577571572572,
+     0.12259315815058525,
+     0.05839418963530374,
+     0.07632863378900012,
+     0.10146177653860189,
+     0.0860099548869
+    ],
+    "mean_abs_log_power_change": 0.06906679559351821
+   },
+   "pipelines": {
+    "csp_lda": {
+     "cv5_T_2class": {
+      "classification": {
+       "n": 144,
+       "accuracy": 0.9444444444444444,
+       "balanced_accuracy": 0.9444444444444444,
+       "f1_macro": 0.9444444444444444,
+       "confusion_matrix": [
+        [
+         68,
+         4
+        ],
+        [
+         4,
+         68
+        ]
+       ],
+       "classes": [
+        "left_hand",
+        "right_hand"
+       ],
+       "chance_level": 0.5
+      },
+      "with_rejection": {
+       "n": 144,
+       "rejection_rate": 0.00694444444444442,
+       "accuracy_accepted": 0.9440559440559441,
+       "false_action_rate": 0.05555555555555555
+      },
+      "origin": "recorded",
+      "n_splits": 5
+     },
+     "TE_2class": {
+      "classification": {
+       "n": 144,
+       "accuracy": 0.9166666666666666,
+       "balanced_accuracy": 0.9166666666666667,
+       "f1_macro": 0.9164086687306501,
+       "confusion_matrix": [
+        [
+         62,
+         10
+        ],
+        [
+         2,
+         70
+        ]
+       ],
+       "classes": [
+        "left_hand",
+        "right_hand"
+       ],
+       "chance_level": 0.5
+      },
+      "fit_s": 0.08379200007766485,
+      "inference_ms_per_window": 0.19247193186957803
+     },
+     "TE_4class": {
+      "classification": {
+       "n": 288,
+       "accuracy": 0.7708333333333334,
+       "balanced_accuracy": 0.7708333333333334,
+       "f1_macro": 0.7691495405179616,
+       "confusion_matrix": [
+        [
+         59,
+         11,
+         2,
+         0
+        ],
+        [
+         1,
+         49,
+         7,
+         15
+        ],
+        [
+         1,
+         13,
+         44,
+         14
+        ],
+        [
+         0,
+         2,
+         0,
+         70
+        ]
+       ],
+       "classes": [
+        "left_hand",
+        "right_hand",
+        "feet",
+        "tongue"
+       ],
+       "chance_level": 0.25
+      },
+      "fit_s": 0.23174279229715466,
+      "inference_ms_per_window": 0.19261212502088812
+     },
+     "TE_3class_rest": {
+      "classification": {
+       "n": 432,
+       "accuracy": 0.7824074074074074,
+       "balanced_accuracy": 0.6273148148148149,
+       "f1_macro": 0.6468609672845728,
+       "confusion_matrix": [
+        [
+         270,
+         9,
+         9
+        ],
+        [
+         9,
+         52,
+         11
+        ],
+        [
+         55,
+         1,
+         16
+        ]
+       ],
+       "classes": [
+        "rest",
+        "left_hand",
+        "right_hand"
+       ],
+       "chance_level": 0.3333333333333333
+      },
+      "fit_s": 0.3479669583030045,
+      "inference_ms_per_window": 0.21909895844550598,
+      "with_rejection": {
+       "n": 432,
+       "rejection_rate": 0.1435185185185185,
+       "accuracy_accepted": 0.8405405405405405,
+       "false_action_rate": 0.034722222222222224,
+       "rest_false_positive_rate": 0.03125,
+       "rest_windows": 288
+      }
+     }
+    },
+    "csp_svm": {
+     "cv5_T_2class": {
+      "classification": {
+       "n": 144,
+       "accuracy": 0.9305555555555556,
+       "balanced_accuracy": 0.9305555555555556,
+       "f1_macro": 0.9305555555555556,
+       "confusion_matrix": [
+        [
+         67,
+         5
+        ],
+        [
+         5,
+         67
+        ]
+       ],
+       "classes": [
+        "left_hand",
+        "right_hand"
+       ],
+       "chance_level": 0.5
+      },
+      "with_rejection": {
+       "n": 144,
+       "rejection_rate": 0.02777777777777779,
+       "accuracy_accepted": 0.9357142857142857,
+       "false_action_rate": 0.0625
+      },
+      "origin": "recorded",
+      "n_splits": 5
+     },
+     "TE_2class": {
+      "classification": {
+       "n": 144,
+       "accuracy": 0.8958333333333334,
+       "balanced_accuracy": 0.8958333333333334,
+       "f1_macro": 0.8954248366013071,
+       "confusion_matrix": [
+        [
+         60,
+         12
+        ],
+        [
+         3,
+         69
+        ]
+       ],
+       "classes": [
+        "left_hand",
+        "right_hand"
+       ],
+       "chance_level": 0.5
+      },
+      "fit_s": 0.0809413748793304,
+      "inference_ms_per_window": 0.1930940424143854
+     },
+     "TE_4class": {
+      "classification": {
+       "n": 288,
+       "accuracy": 0.7465277777777778,
+       "balanced_accuracy": 0.7465277777777778,
+       "f1_macro": 0.7437383499390594,
+       "confusion_matrix": [
+        [
+         60,
+         10,
+         2,
+         0
+        ],
+        [
+         2,
+         40,
+         6,
+         24
+        ],
+        [
+         1,
+         13,
+         45,
+         13
+        ],
+        [
+         0,
+         2,
+         0,
+         70
+        ]
+       ],
+       "classes": [
+        "left_hand",
+        "right_hand",
+        "feet",
+        "tongue"
+       ],
+       "chance_level": 0.25
+      },
+      "fit_s": 0.21808912511914968,
+      "inference_ms_per_window": 0.1981087940900276
+     },
+     "TE_3class_rest": {
+      "classification": {
+       "n": 432,
+       "accuracy": 0.7731481481481481,
+       "balanced_accuracy": 0.5914351851851852,
+       "f1_macro": 0.6145265907695604,
+       "confusion_matrix": [
+        [
+         275,
+         7,
+         6
+        ],
+        [
+         15,
+         47,
+         10
+        ],
+        [
+         59,
+         1,
+         12
+        ]
+       ],
+       "classes": [
+        "rest",
+        "left_hand",
+        "right_hand"
+       ],
+       "chance_level": 0.3333333333333333
+      },
+      "fit_s": 0.31610562512651086,
+      "inference_ms_per_window": 0.1987904122668422,
+      "with_rejection": {
+       "n": 432,
+       "rejection_rate": 0.02314814814814814,
+       "accuracy_accepted": 0.7725118483412322,
+       "false_action_rate": 0.05092592592592592,
+       "rest_false_positive_rate": 0.04513888888888889,
+       "rest_windows": 288
+      }
+     }
+    },
+    "fbcsp_lda": {
+     "cv5_T_2class": {
+      "classification": {
+       "n": 144,
+       "accuracy": 0.9444444444444444,
+       "balanced_accuracy": 0.9444444444444444,
+       "f1_macro": 0.9444337256415203,
+       "confusion_matrix": [
+        [
+         67,
+         5
+        ],
+        [
+         3,
+         69
+        ]
+       ],
+       "classes": [
+        "left_hand",
+        "right_hand"
+       ],
+       "chance_level": 0.5
+      },
+      "with_rejection": {
+       "n": 144,
+       "rejection_rate": 0.02083333333333337,
+       "accuracy_accepted": 0.9432624113475178,
+       "false_action_rate": 0.05555555555555555
+      },
+      "origin": "recorded",
+      "n_splits": 5
+     },
+     "TE_2class": {
+      "classification": {
+       "n": 144,
+       "accuracy": 0.8541666666666666,
+       "balanced_accuracy": 0.8541666666666666,
+       "f1_macro": 0.8529683473525551,
+       "confusion_matrix": [
+        [
+         55,
+         17
+        ],
+        [
+         4,
+         68
+        ]
+       ],
+       "classes": [
+        "left_hand",
+        "right_hand"
+       ],
+       "chance_level": 0.5
+      },
+      "fit_s": 0.5434003747068346,
+      "inference_ms_per_window": 0.9224210063823395
+     },
+     "TE_4class": {
+      "classification": {
+       "n": 288,
+       "accuracy": 0.6805555555555556,
+       "balanced_accuracy": 0.6805555555555556,
+       "f1_macro": 0.6802352755551044,
+       "confusion_matrix": [
+        [
+         56,
+         9,
+         7,
+         0
+        ],
+        [
+         2,
+         36,
+         19,
+         15
+        ],
+        [
+         1,
+         19,
+         41,
+         11
+        ],
+        [
+         0,
+         1,
+         8,
+         63
+        ]
+       ],
+       "classes": [
+        "left_hand",
+        "right_hand",
+        "feet",
+        "tongue"
+       ],
+       "chance_level": 0.25
+      },
+      "fit_s": 1.5832477496005595,
+      "inference_ms_per_window": 0.9233433164707903
+     },
+     "TE_3class_rest": {
+      "classification": {
+       "n": 432,
+       "accuracy": 0.7962962962962963,
+       "balanced_accuracy": 0.6550925925925926,
+       "f1_macro": 0.6726337524725453,
+       "confusion_matrix": [
+        [
+         270,
+         13,
+         5
+        ],
+        [
+         9,
+         55,
+         8
+        ],
+        [
+         52,
+         1,
+         19
+        ]
+       ],
+       "classes": [
+        "rest",
+        "left_hand",
+        "right_hand"
+       ],
+       "chance_level": 0.3333333333333333
+      },
+      "fit_s": 2.221133042126894,
+      "inference_ms_per_window": 0.9270284531844987,
+      "with_rejection": {
+       "n": 432,
+       "rejection_rate": 0.13657407407407407,
+       "accuracy_accepted": 0.8471849865951743,
+       "false_action_rate": 0.034722222222222224,
+       "rest_false_positive_rate": 0.03819444444444445,
+       "rest_windows": 288
+      }
+     }
+    },
+    "mdm": {
+     "cv5_T_2class": {
+      "classification": {
+       "n": 144,
+       "accuracy": 0.8888888888888888,
+       "balanced_accuracy": 0.8888888888888888,
+       "f1_macro": 0.8888674512830408,
+       "confusion_matrix": [
+        [
+         65,
+         7
+        ],
+        [
+         9,
+         63
+        ]
+       ],
+       "classes": [
+        "left_hand",
+        "right_hand"
+       ],
+       "chance_level": 0.5
+      },
+      "with_rejection": {
+       "n": 144,
+       "rejection_rate": 0.02777777777777779,
+       "accuracy_accepted": 0.9,
+       "false_action_rate": 0.09722222222222222
+      },
+      "origin": "recorded",
+      "n_splits": 5
+     },
+     "TE_2class": {
+      "classification": {
+       "n": 144,
+       "accuracy": 0.8958333333333334,
+       "balanced_accuracy": 0.8958333333333333,
+       "f1_macro": 0.8952219257821974,
+       "confusion_matrix": [
+        [
+         59,
+         13
+        ],
+        [
+         2,
+         70
+        ]
+       ],
+       "classes": [
+        "left_hand",
+        "right_hand"
+       ],
+       "chance_level": 0.5
+      },
+      "fit_s": 0.10102250007912517,
+      "inference_ms_per_window": 0.41402633521809346
+     },
+     "TE_4class": {
+      "classification": {
+       "n": 288,
+       "accuracy": 0.6493055555555556,
+       "balanced_accuracy": 0.6493055555555556,
+       "f1_macro": 0.6329312852068198,
+       "confusion_matrix": [
+        [
+         59,
+         8,
+         5,
+         0
+        ],
+        [
+         2,
+         24,
+         18,
+         28
+        ],
+        [
+         1,
+         10,
+         34,
+         27
+        ],
+        [
+         0,
+         1,
+         1,
+         70
+        ]
+       ],
+       "classes": [
+        "left_hand",
+        "right_hand",
+        "feet",
+        "tongue"
+       ],
+       "chance_level": 0.25
+      },
+      "fit_s": 0.19562125019729137,
+      "inference_ms_per_window": 0.44499667031535256
+     },
+     "TE_3class_rest": {
+      "classification": {
+       "n": 432,
+       "accuracy": 0.7569444444444444,
+       "balanced_accuracy": 0.6631944444444444,
+       "f1_macro": 0.6642938336565902,
+       "confusion_matrix": [
+        [
+         245,
+         13,
+         30
+        ],
+        [
+         6,
+         59,
+         7
+        ],
+        [
+         47,
+         2,
+         23
+        ]
+       ],
+       "classes": [
+        "rest",
+        "left_hand",
+        "right_hand"
+       ],
+       "chance_level": 0.3333333333333333
+      },
+      "fit_s": 0.2903945832513273,
+      "inference_ms_per_window": 0.4172093931292356,
+      "with_rejection": {
+       "n": 432,
+       "rejection_rate": 0.09259259259259256,
+       "accuracy_accepted": 0.7857142857142857,
+       "false_action_rate": 0.08796296296296297,
+       "rest_false_positive_rate": 0.1111111111111111,
+       "rest_windows": 288
+      }
+     }
+    },
+    "tangent_space_lr": {
+     "cv5_T_2class": {
+      "classification": {
+       "n": 144,
+       "accuracy": 0.9444444444444444,
+       "balanced_accuracy": 0.9444444444444444,
+       "f1_macro": 0.9444444444444444,
+       "confusion_matrix": [
+        [
+         68,
+         4
+        ],
+        [
+         4,
+         68
+        ]
+       ],
+       "classes": [
+        "left_hand",
+        "right_hand"
+       ],
+       "chance_level": 0.5
+      },
+      "with_rejection": {
+       "n": 144,
+       "rejection_rate": 0.05555555555555558,
+       "accuracy_accepted": 0.9632352941176471,
+       "false_action_rate": 0.034722222222222224
+      },
+      "origin": "recorded",
+      "n_splits": 5
+     },
+     "TE_2class": {
+      "classification": {
+       "n": 144,
+       "accuracy": 0.8888888888888888,
+       "balanced_accuracy": 0.8888888888888888,
+       "f1_macro": 0.8883504555146347,
+       "confusion_matrix": [
+        [
+         59,
+         13
+        ],
+        [
+         3,
+         69
+        ]
+       ],
+       "classes": [
+        "left_hand",
+        "right_hand"
+       ],
+       "chance_level": 0.5
+      },
+      "fit_s": 0.10133708314970136,
+      "inference_ms_per_window": 0.39734142935938305
+     },
+     "TE_4class": {
+      "classification": {
+       "n": 288,
+       "accuracy": 0.8125,
+       "balanced_accuracy": 0.8125,
+       "f1_macro": 0.8175175175175176,
+       "confusion_matrix": [
+        [
+         53,
+         18,
+         1,
+         0
+        ],
+        [
+         1,
+         57,
+         13,
+         1
+        ],
+        [
+         0,
+         9,
+         60,
+         3
+        ],
+        [
+         0,
+         6,
+         2,
+         64
+        ]
+       ],
+       "classes": [
+        "left_hand",
+        "right_hand",
+        "feet",
+        "tongue"
+       ],
+       "chance_level": 0.25
+      },
+      "fit_s": 0.20199883403256536,
+      "inference_ms_per_window": 0.39362022653222084
+     },
+     "TE_3class_rest": {
+      "classification": {
+       "n": 432,
+       "accuracy": 0.7893518518518519,
+       "balanced_accuracy": 0.6342592592592592,
+       "f1_macro": 0.6675953674135938,
+       "confusion_matrix": [
+        [
+         272,
+         7,
+         9
+        ],
+        [
+         14,
+         45,
+         13
+        ],
+        [
+         47,
+         1,
+         24
+        ]
+       ],
+       "classes": [
+        "rest",
+        "left_hand",
+        "right_hand"
+       ],
+       "chance_level": 0.3333333333333333
+      },
+      "fit_s": 0.30549208307638764,
+      "inference_ms_per_window": 0.39176061033719667,
+      "with_rejection": {
+       "n": 432,
+       "rejection_rate": 0.17361111111111116,
+       "accuracy_accepted": 0.8487394957983193,
+       "false_action_rate": 0.02546296296296296,
+       "rest_false_positive_rate": 0.020833333333333332,
+       "rest_windows": 288
+      }
+     }
+    }
+   },
+   "recentered_ts_lr": {
+    "TE_2class": {
+     "classification": {
+      "n": 144,
+      "accuracy": 0.9027777777777778,
+      "balanced_accuracy": 0.9027777777777777,
+      "f1_macro": 0.9027590198726606,
+      "confusion_matrix": [
+       [
+        66,
+        6
+       ],
+       [
+        8,
+        64
+       ]
+      ],
+      "classes": [
+       "left_hand",
+       "right_hand"
+      ],
+      "chance_level": 0.5
+     }
+    },
+    "TE_4class": {
+     "classification": {
+      "n": 288,
+      "accuracy": 0.8194444444444444,
+      "balanced_accuracy": 0.8194444444444444,
+      "f1_macro": 0.8140810907450843,
+      "confusion_matrix": [
+       [
+        65,
+        6,
+        1,
+        0
+       ],
+       [
+        7,
+        41,
+        19,
+        5
+       ],
+       [
+        1,
+        6,
+        62,
+        3
+       ],
+       [
+        0,
+        4,
+        0,
+        68
+       ]
+      ],
+      "classes": [
+       "left_hand",
+       "right_hand",
+       "feet",
+       "tongue"
+      ],
+      "chance_level": 0.25
+     }
+    }
+   },
+   "session_adaptation_3class": {
+    "n_adapt_windows": 96,
+    "n_test": 288,
+    "not_adapted": {
+     "classification": {
+      "n": 288,
+      "accuracy": 0.7604166666666666,
+      "balanced_accuracy": 0.578125,
+      "f1_macro": 0.6041113517145913,
+      "confusion_matrix": [
+       [
+        181,
+        6,
+        5
+       ],
+       [
+        11,
+        28,
+        9
+       ],
+       [
+        37,
+        1,
+        10
+       ]
+      ],
+      "classes": [
+       "rest",
+       "left_hand",
+       "right_hand"
+      ],
+      "chance_level": 0.3333333333333333
+     },
+     "with_rejection": {
+      "n": 288,
+      "rejection_rate": 0.17361111111111116,
+      "accuracy_accepted": 0.8235294117647058,
+      "false_action_rate": 0.027777777777777776,
+      "rest_false_positive_rate": 0.020833333333333332,
+      "rest_windows": 192
+     }
+    },
+    "adapted": {
+     "classification": {
+      "n": 288,
+      "accuracy": 0.78125,
+      "balanced_accuracy": 0.6302083333333334,
+      "f1_macro": 0.6374461281186238,
+      "confusion_matrix": [
+       [
+        179,
+        8,
+        5
+       ],
+       [
+        6,
+        37,
+        5
+       ],
+       [
+        37,
+        2,
+        9
+       ]
+      ],
+      "classes": [
+       "rest",
+       "left_hand",
+       "right_hand"
+      ],
+      "chance_level": 0.3333333333333333
+     },
+     "with_rejection": {
+      "n": 288,
+      "rejection_rate": 0.16319444444444442,
+      "accuracy_accepted": 0.8464730290456431,
+      "false_action_rate": 0.024305555555555556,
+      "rest_false_positive_rate": 0.03125,
+      "rest_windows": 192
+     }
+    }
+   }
+  }
+ ]
+}

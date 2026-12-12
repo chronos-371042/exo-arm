@@ -357,11 +357,19 @@ def cmd_run(args) -> int:
         try:
             viewer = mujoco.viewer.launch_passive(system.sim.model, system.sim.data)
         except RuntimeError as e:
-            raise SystemExit(f"{e}\nOn macOS the viewer needs mjpython:  .venv/bin/mjpython -m exoarm.cli run --view")
+            raise SystemExit(f"{e}\nOn macOS the viewer needs mjpython:  .venv/bin/mjpython -m exoarm.cli run --view\n"
+                             "(see README: uv-managed Python also needs DYLD_LIBRARY_PATH; use --frames as a "
+                             "GUI-free alternative)")
 
     print(HELP_KEYS)
     t0 = clock()
     last_status = -1.0
+    last_frame = -1e9
+    n_frames = 0
+    if args.frames:
+        if system.sim is None:
+            raise SystemExit("--frames needs the simulator transport")
+        Path(args.frames).mkdir(parents=True, exist_ok=True)
     n_steps = int(round(args.seconds / system.dt))
     with _Keys(args.script) as keys, contextlib.ExitStack() as stack:
         if viewer is not None:
@@ -381,6 +389,10 @@ def cmd_run(args) -> int:
                 if not viewer.is_running():
                     break
                 viewer.sync()
+            if args.frames and t - last_frame >= args.frame_every:
+                last_frame = t
+                system.sim.render(str(Path(args.frames) / f"frame_{n_frames:04d}.png"), 640, 480)
+                n_frames += 1
             if t - last_status >= args.status_every:
                 last_status = t
                 print(_status_line(system, decoder, t), flush=True)
@@ -398,6 +410,8 @@ def cmd_run(args) -> int:
         "transitions": [(round(tr.t - t0, 2), tr.src.value, tr.dst.value, tr.reason) for tr in system.sup.sm.history],
         "loop_ms_p99": 1000 * float(np.percentile(m.loop_time_s, 99)) if m.loop_time_s else None,
     }
+    if args.frames:
+        summary["frames"] = {"dir": args.frames, "count": n_frames}
     if args.render_end and system.sim is not None:
         system.sim.render(args.render_end)
         summary["render"] = args.render_end
@@ -453,13 +467,20 @@ def cmd_faults(args) -> int:
 
 # ----------------------------------------------------------------- evaluate
 def cmd_evaluate(args) -> int:
+    from exoarm.evaluation.datasets import PHYSIONET_BAD_SUBJECTS
+    subjects = _parse_subjects(args.subjects)
+    if args.what == "replay" or args.dataset == "physionet":
+        dropped = [s for s in subjects if s in PHYSIONET_BAD_SUBJECTS]
+        subjects = [s for s in subjects if s not in PHYSIONET_BAD_SUBJECTS]
+        if dropped:
+            print(f"excluding PhysioNet subjects with known recording irregularities: {dropped}")
     if args.what == "offline":
         from exoarm.evaluation import offline
         pipes = tuple(args.pipelines.split(",")) if args.pipelines else offline.PIPELINES
-        p = offline.run(args.dataset, _parse_subjects(args.subjects), pipes, n_jobs=args.jobs)
+        p = offline.run(args.dataset, subjects, pipes, n_jobs=args.jobs)
     elif args.what == "replay":
         from exoarm.evaluation import online_replay
-        p = online_replay.run(_parse_subjects(args.subjects), n_jobs=args.jobs)
+        p = online_replay.run(subjects, n_jobs=args.jobs)
     else:
         from exoarm.evaluation import closed_loop
         p = closed_loop.run(args.seconds)
@@ -560,6 +581,8 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--script", help='scripted keys "t:key,..." e.g. "1:x,1.2:c,2:d,4:space"')
     p.add_argument("--status-every", type=float, default=1.0)
     p.add_argument("--render-end", help="write a PNG of the final scene")
+    p.add_argument("--frames", help="directory: write offscreen PNG frames during the run (no GUI needed)")
+    p.add_argument("--frame-every", type=float, default=0.5)
     p.add_argument("--verbose", action="store_true")
     p.add_argument("--audio", action="store_true", help="earcons via afplay")
     p.add_argument("--transport", choices=("sim", "serial", "udp", "mqtt", "ble"), default="sim")

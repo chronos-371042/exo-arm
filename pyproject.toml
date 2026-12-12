@@ -29,7 +29,7 @@ exoarm = "exoarm.cli:main"
 
 [dependency-groups]
 dev = [
-    "edfio>=0.4.18",
+    "edfio==0.4.18",
     "pytest==9.2.0",
 ]
 

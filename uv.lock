@@ -241,7 +241,7 @@ provides-extras = ["transport"]
 
 [package.metadata.requires-dev]
 dev = [
-    { name = "edfio", specifier = ">=0.4.18" },
+    { name = "edfio", specifier = "==0.4.18" },
     { name = "pytest", specifier = "==9.2.0" },
 ]
 
