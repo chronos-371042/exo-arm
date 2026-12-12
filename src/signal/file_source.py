@@ -45,17 +45,19 @@ def write_csv(path: str | Path, data: np.ndarray, timestamps: np.ndarray, info: 
 def load_csv(path: str | Path, origin: SignalOrigin | None = None, fs: float | None = None):
     meta: dict[str, str] = {}
     header = None
+    rows: list[str] = []
     with open(path, "r", encoding="utf-8") as f:
         for line in f:
-            if line.startswith("#"):
+            if header is None and line.startswith("#"):
                 k, _, v = line[1:].strip().partition("=")
                 meta[k.strip()] = v.strip()
-            else:
+            elif header is None:
                 header = [h.strip() for h in line.strip().split(",")]
-                break
+            elif line.strip():
+                rows.append(line)
     if header is None:
         raise ValueError("CSV has no column header")
-    arr = np.loadtxt(path, delimiter=",", comments="#", skiprows=1, ndmin=2)
+    arr = np.loadtxt(rows, delimiter=",", ndmin=2)
     declared = meta.get("origin")
     if origin is None:
         if declared is None:

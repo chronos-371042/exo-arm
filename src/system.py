@@ -240,7 +240,7 @@ class ExoArmSystem:
         t = self.clock()
         c = self.executor.last_cmd
         if p["t_cmd_zero"] is None and c is not None and c.kind in ("stop", "hold") and c.t >= p["t_press"]:
-            p["t_first_stop_cmd"] = t - p["t_press"]
+            p.setdefault("t_first_stop_cmd", t - p["t_press"])
             if np.max(np.abs(c.qd)) < 1e-6:
                 p["t_cmd_zero"] = t - p["t_press"]
         if p["t_still"] is None and self.telemetry is not None and c is not None and c.t >= p["t_press"] \

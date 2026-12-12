@@ -51,6 +51,7 @@ class OnlineDecoder:
         broad, _ = mi_filter_bank(fs, filter_cfg or {})
         self.filter = OnlineFilter(broad, info.n_channels, settle_samples=int(1.0 * fs))
         self.buffer = RingBuffer(info.n_channels, self.win + self.pad + int(fs))
+        self.raw_buffer = RingBuffer(info.n_channels, self.buffer.capacity)
         self.gap_buffer = RingBuffer(1, self.buffer.capacity)
         req = [profile.meta.ch_names[i] for i in profile.meta.eeg_idx]
         self.quality = QualityAssessor(info, quality_cfg, required_channels=req)
@@ -64,6 +65,7 @@ class OnlineDecoder:
     def push(self, chunk: SignalChunk) -> None:
         y = self.filter.process(chunk.data)
         self.buffer.push(y, chunk.timestamps)
+        self.raw_buffer.push(chunk.data, chunk.timestamps)
         gaps = np.zeros((1, chunk.n_samples))
         if chunk.gap_samples:
             gaps[0, 0] = chunk.gap_samples
@@ -103,8 +105,9 @@ class OnlineDecoder:
         gaps = int(g.sum())
         win = x[:, self.pad:]
         corrected = self._eog.transform(win[None])[0] if self._eog is not None else None
+        raw, _ = self.raw_buffer.latest(self.win)
         rep = self.quality.assess(win, gap_samples=gaps, max_gap=self.cfg.max_gap_samples,
-                                  eog_corrected=corrected)
+                                  eog_corrected=corrected, raw=raw)
         self.last_report = rep
         if not rep.ok:
             return self._reject("quality: " + "; ".join(rep.reasons), t0, rep.score, end_t=float(ts[-1]))

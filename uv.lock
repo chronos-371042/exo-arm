@@ -182,6 +182,18 @@ wheels = [
 ]
 
 [[package]]
+name = "edfio"
+version = "0.4.18"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "numpy" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/70/a7/a17605d671d18f45d274235e4d5ae04d8a7c4298817079a3cd75aadc095b/edfio-0.4.18.tar.gz", hash = "sha256:d3bb8bf44966b38499646d4fcd37d8edbfa174ce14f92b6389e6f1fbb101968e", size = 28793, upload-time = "2026-10-01T07:40:35.938Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/01/90/e5c48bbc186630d2a925a2507b60b66fb2efd33fb28254babb43f75b73b1/edfio-0.4.18-py3-none-any.whl", hash = "sha256:6987fcb8d58314ef0d9716bc042bceb005abd4730cdd6ef2d3307d4191a8c6ab", size = 31865, upload-time = "2026-10-01T07:40:34.874Z" },
+]
+
+[[package]]
 name = "exo-arm"
 version = "0.1.0"
 source = { editable = "." }
@@ -206,6 +218,7 @@ transport = [
 
 [package.dev-dependencies]
 dev = [
+    { name = "edfio" },
     { name = "pytest" },
 ]
 
@@ -227,7 +240,10 @@ requires-dist = [
 provides-extras = ["transport"]
 
 [package.metadata.requires-dev]
-dev = [{ name = "pytest", specifier = "==9.2.0" }]
+dev = [
+    { name = "edfio", specifier = ">=0.4.18" },
+    { name = "pytest", specifier = "==9.2.0" },
+]
 
 [[package]]
 name = "fonttools"

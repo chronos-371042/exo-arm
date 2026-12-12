@@ -118,7 +118,9 @@ class QualityAssessor:
         self._lp = sps.butter(2, 4.0, "lowpass", fs=info.fs, output="sos")
 
     def assess(self, x: np.ndarray, gap_samples: int = 0, max_gap: int = 5,
-               eog_corrected: np.ndarray | None = None) -> QualityReport:
+               eog_corrected: np.ndarray | None = None, raw: np.ndarray | None = None) -> QualityReport:
+        """x: high-passed window; raw: the same window unfiltered (used for flat-line and
+        saturation checks, which filtering would mask). If raw is None, x is used."""
         c, fs = self.cfg, self.info.fs
         names = self.info.ch_names
         reasons: list[str] = []
@@ -137,14 +139,14 @@ class QualityAssessor:
             flags["gap"] = True
             reasons.append(f"{gap_samples} missing samples in window")
 
-        eeg = xf[self.eeg]
-        std = eeg.std(axis=1)
+        rawf = xf if raw is None else np.where(np.isfinite(raw), raw, 0.0)
+        std = rawf[self.eeg].std(axis=1)
         flat = [self.eeg[i] for i in np.where(std < c.flat_std_uv)[0]]
         if flat:
             flags["flat"] = True
             bad.update(flat)
             reasons.append("flat channel " + ",".join(names[i] for i in flat))
-        run = _longest_constant_run(x[self.eeg])
+        run = _longest_constant_run((x if raw is None else raw)[self.eeg])
         clip = [self.eeg[i] for i in np.where(run >= c.clip_run_samples)[0] if self.eeg[i] not in flat]
         if clip:
             flags["clip"] = True

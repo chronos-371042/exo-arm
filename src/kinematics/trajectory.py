@@ -109,7 +109,10 @@ def cartesian_line(kin: ArmKinematics, q_start, p_goal, n: int = 40) -> np.ndarr
 
 
 class SetpointLimiter:
-    """Online jerk-free-ish tracking of a target with |v|<=vmax, |a|<=amax per joint."""
+    """Online tracking of a target with |v| <= vmax and |a| <= amax per joint.
+
+    Known discretisation effect: on the single step where a joint arrives at its target
+    the velocity is set to zero, which can be a change of up to 2·amax·dt (tested)."""
 
     def __init__(self, q0, vmax, amax):
         self.q = np.asarray(q0, float).copy()
@@ -123,8 +126,11 @@ class SetpointLimiter:
     def step(self, target, dt: float, vmax_scale: float = 1.0):
         vmax = self.vmax * vmax_scale
         err = np.asarray(target, float) - self.q
-        # velocity that can still stop at the target with amax: v = sqrt(2 a |e|)
-        v_des = np.sign(err) * np.minimum(vmax, np.sqrt(2 * self.amax * np.abs(err)))
+        # largest velocity that can still stop at the target in discrete time with amax:
+        # solve v^2/(2a) + v*dt/2 = |e|  ->  v = -a dt/2 + sqrt((a dt/2)^2 + 2 a |e|)
+        adt = 0.5 * self.amax * dt
+        v_stop = -adt + np.sqrt(adt ** 2 + 2 * self.amax * np.abs(err))
+        v_des = np.sign(err) * np.minimum(vmax, v_stop)
         dv = np.clip(v_des - self.v, -self.amax * dt, self.amax * dt)
         self.v = self.v + dv
         step = self.v * dt
