@@ -1,0 +1,32 @@
+# Virtual 3-DOF arm + parallel gripper (initial model).
+# Geometry, joint count and limits are read from here by kinematics, URDF export
+# and the MuJoCo simulator, so all three always describe the same machine.
+arm:
+  name: exo_arm_3dof
+  base_height: 0.12          # m, shoulder axis height above the mount plate
+  mount_position: [0.0, 0.0, 0.0]
+  links:                      # radius used for self-collision capsules and sim geoms
+    base:      {radius: 0.045}
+    upper_arm: {length: 0.26, radius: 0.028, mass: 0.45}
+    forearm:   {length: 0.22, radius: 0.024, mass: 0.30}
+    gripper:   {length: 0.09, radius: 0.022, mass: 0.15}   # wrist -> grasp centre
+  joints:
+    # axis follows URDF convention, expressed in the parent link frame.
+    # q = 0: arm stretched horizontally along +x.  Pitch joints use axis -y so
+    # positive angle lifts the link.
+    - {name: base_yaw,       axis: [0, 0, 1],  lower_deg: -150, upper_deg: 150, vmax_deg: 90,  amax_deg: 240, torque_max: 6.0}
+    - {name: shoulder_pitch, axis: [0, -1, 0], lower_deg: -20,  upper_deg: 110, vmax_deg: 75,  amax_deg: 200, torque_max: 8.0}
+    - {name: elbow_pitch,    axis: [0, -1, 0], lower_deg: -145, upper_deg: 145, vmax_deg: 90,  amax_deg: 240, torque_max: 5.0}
+  gripper:
+    stroke: 0.035             # m, travel per finger (fully open)
+    finger_length: 0.055
+    max_force: 12.0           # N, grip force limit
+    speed: 0.08               # m/s finger speed
+  home_deg: [0, 75, -125]     # folded posture, gripper clear of the table
+  workspace:
+    min_z: 0.01               # m, never command the grasp centre below the table plane
+    min_radius: 0.08          # m, keep away from own base column
+  self_collision:
+    margin: 0.01              # m, extra clearance required between capsules
+  singularity:
+    manipulability_min: 0.002 # sqrt(det(Jp Jp^T)) below this = near-singular

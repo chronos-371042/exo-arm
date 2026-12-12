@@ -1,0 +1,67 @@
+[project]
+name = "exo-arm"
+version = "0.1.0"
+description = "EXO ARM — Neural Interface System: non-invasive BCI -> intent decoding -> safe control of a supernumerary robot arm (simulation-first)."
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "brainflow==5.24.0",
+    "mne==1.13.2",
+    "mujoco==4.1.0",
+    "numpy==2.5.5",
+    "psutil==7.2.2",
+    "pyriemann==0.12",
+    "pyyaml==6.0.4",
+    "scikit-learn==1.10.0",
+    "scipy==1.18.1",
+]
+
+[project.optional-dependencies]
+# Hardware transports. Code paths exist; serial is tested against a pseudo-terminal,
+# MQTT/BLE are NOT verified against real devices (see HARDWARE.md).
+transport = [
+    "bleak==3.1.0",
+    "paho-mqtt==2.2.0",
+    "pyserial==3.5",
+]
+
+[project.scripts]
+exoarm = "exoarm.cli:main"
+
+[dependency-groups]
+dev = [
+    "pytest==9.2.0",
+]
+
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+# The repository keeps the requested layout (src/signal, src/filter, ...), but the
+# installed package is named `exoarm` so that `exoarm.signal` never shadows the
+# Python standard-library module `signal`.
+[tool.setuptools]
+package-dir = {"exoarm" = "src"}
+packages = [
+    "exoarm",
+    "exoarm.core",
+    "exoarm.signal",
+    "exoarm.filter",
+    "exoarm.calibration",
+    "exoarm.decoder",
+    "exoarm.kinematics",
+    "exoarm.safety",
+    "exoarm.feedback",
+    "exoarm.autonomy",
+    "exoarm.transport",
+    "exoarm.simulator",
+    "exoarm.hardware",
+    "exoarm.evaluation",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+markers = [
+    "dataset: requires a downloaded public EEG dataset (skipped if absent)",
+    "slow: long-running test",
+]

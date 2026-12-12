@@ -1,0 +1,22 @@
+safety:
+  confidence_threshold: 0.70     # intents below this never move the arm
+  persistence:
+    required: 3                  # consecutive identical accepted intents (~0.75 s at 4 Hz)
+    window_s: 1.5
+  quality_min: 0.6
+  watchdog:
+    signal_timeout_s: 0.75       # no fresh signal window
+    decoder_timeout_s: 0.75      # no decoder output
+    telemetry_timeout_s: 0.2     # no robot telemetry (communication)
+    command_timeout_s: 0.5       # actuator holds position if no command refresh
+  limits:
+    joint_margin_deg: 3.0        # soft margin inside hard joint limits
+    velocity_scale: 1.0          # fraction of configured vmax
+    acceleration_scale: 1.0
+  anomaly:
+    tracking_error_max_deg: 15.0 # |q_cmd - q_meas| beyond this => FAULT
+    velocity_spike_deg_s: 400.0  # measured joint speed beyond this => FAULT
+    nan_is_fault: true
+  stop:
+    decel_deg_s2: 600.0          # controlled stop deceleration
+  manual_override_hold_s: 2.0    # BCI ignored this long after last manual input

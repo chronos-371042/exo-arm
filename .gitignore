@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+build/
+# downloaded public datasets and trained per-user models are not versioned
+datasets/*
+!datasets/README.md
+models/*
+!models/README.md
+results/raw/
+.DS_Store

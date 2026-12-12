@@ -1,0 +1,58 @@
+include:
+  - arm.yaml
+  - safety.yaml
+
+signal:
+  window_s: 2.0              # decoder window length
+  step_s: 0.25               # decision rate = 4 Hz
+  stall_timeout_s: 0.5       # no new samples for this long => STALLED
+  max_gap_samples: 5         # tolerated missing samples (interpolated); more => window invalid
+
+filter:
+  bandpass: [8.0, 30.0]      # Hz, motor-imagery band (mu + beta)
+  bandpass_order: 4
+  notch: [50.0, 60.0]        # both mains frequencies (Japan uses both)
+  notch_q: 30.0
+  bands:                     # Hz
+    delta: [1.0, 4.0]
+    theta: [4.0, 8.0]
+    alpha: [8.0, 13.0]
+    mu: [8.0, 12.0]
+    beta: [13.0, 30.0]
+    gamma: [30.0, 45.0]
+
+quality:
+  amplitude_max_uv: 150.0    # |x| above this => artefact (after high-pass)
+  flat_std_uv: 0.5           # std below this => flat / disconnected electrode
+  blink_threshold_uv: 80.0   # frontal/EOG low-frequency deflection
+  emg_ratio_max: 0.6         # (30-45 Hz power) / (8-30 Hz power) above this => muscle
+  line_ratio_max: 0.5        # mains power relative to broadband
+  bad_channel_fraction_max: 0.25
+  min_score: 0.6             # windows below this score are never decoded
+
+decoder:
+  pipeline: tangent_space_lr # csp_lda | csp_svm | fbcsp_lda | mdm | tangent_space_lr
+  confidence_threshold: 0.70
+  margin_threshold: 0.15     # p(top1) - p(top2)
+  ood_zscore_max: 3.0        # Riemannian distance z-score above this => REJECT
+
+intent_mapping:
+  # Only a few separable mental states exist. They are mapped to *mode-dependent*
+  # commands; STOP is never mapped from EEG (independent stop input only).
+  default:
+    left_hand: MOVE_LEFT
+    right_hand: MOVE_RIGHT
+    feet: EXTEND
+    both_hands: GRASP
+    rest: IDLE
+
+autonomy:
+  step_m: 0.03               # cartesian increment per accepted directional intent
+  assist_alpha_max: 0.7      # maximum weight of autonomy in blended goal
+  goal_confidence_min: 0.6   # posterior over objects needed before assistance
+
+hardware:
+  # Sending motion commands to a physical device is disabled by default.
+  # Enabling it also requires the CLI flag --enable-hardware-actuation.
+  enable_actuation: false
+  transport: sim             # sim | serial | udp | mqtt | ble
