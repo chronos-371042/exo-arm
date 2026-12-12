@@ -102,7 +102,7 @@ def test_drift_and_recentering(es):
     assert d["riemann_distance_between_means"] > 0
     C = epoch_covariances(b)
     rc = Recentering().fit(C)
-    from pyriemann.utils.mean import mean_riemann
+    from pyriemann.geometry.mean import mean_riemann
     assert np.allclose(mean_riemann(rc.transform(C)), np.eye(C.shape[1]), atol=1e-3)
 
 
@@ -176,3 +176,68 @@ def test_online_decoder_rejects_unknown_input(synthetic_profile):
     src.gen.cfg.mu_uv *= 0.2
     ests = _run(dec, clk, 4.0)
     assert all(e.rejected and e.reject_reason.startswith("out-of-distribution") for e in ests[-8:])
+
+
+# ------------------------------------------------------------- session adaptation
+@pytest.fixture(scope="module")
+def adaptive_profile():
+    """rc_tangent_space_lr profile calibrated on synthetic session 0 (fast generator path)."""
+    from exoarm.calibration.profile import train_profile
+    rec = _recording(3, "s0", n_trials=14)
+    es0 = epochs_from_recordings([rec], CLASSES, step_s=0.5)
+    return train_profile(es0, "adaptive-user", "rc_tangent_space_lr", validate=False)
+
+
+def _cross_session_decoder(profile, schedule, session=1):
+    clk = VirtualClock()
+    src = SyntheticMISource(SyntheticConfig(seed=3, session=session, run=1, blink_rate_hz=0, emg_rate_hz=0),
+                            schedule=schedule, clock=clk)
+    src.start()
+    return OnlineDecoder(profile, src, DecoderConfig()), src, clk
+
+
+def test_rc_pipeline_without_adaptation_equals_base(es):
+    eeg = [i for i, t in enumerate(es.ch_types) if t is ChannelType.EEG]
+    a = build_pipeline("tangent_space_lr", es.fs, es.pad, eeg, (), n_classes=3).fit(es.X, es.y)
+    b = build_pipeline("rc_tangent_space_lr", es.fs, es.pad, eeg, (), n_classes=3, reference_label=0).fit(es.X, es.y)
+    assert np.array_equal(a.predict(es.X), b.predict(es.X))
+
+
+def test_session_adaptation_gates_and_recovers(adaptive_profile):
+    # new session: without adaptation the shift makes (nearly) everything out-of-distribution
+    dec, src, clk = _cross_session_decoder(adaptive_profile, lambda t: Intent.REST)
+    ests = _run(dec, clk, 12.0)[12:]
+    ood = np.mean([(e.reject_reason or "").startswith("out-of-distribution") for e in ests])
+    assert ood > 0.8, [e.reject_reason for e in ests]
+    # adaptation: everything is rejected while collecting the unlabelled rest baseline
+    original_ref = adaptive_profile.pipeline.named_steps["recenter"].reference_.copy()
+    dec.begin_adaptation(20.0)
+    during = []
+    while dec.adapting and clk() < 120:
+        during += _run(dec, clk, 1.0)
+    assert not dec.adapting and dec.adaptation["state"] == "done"
+    done = next(i for i, e in enumerate(during) if e.reject_reason == "session adaptation completed")
+    assert all(e.rejected for e in during[:done + 1])
+    assert any("adaptation in progress" in (e.reject_reason or "") for e in during)
+    # stored profile object is not modified (decoder adapted a deep copy)
+    assert np.array_equal(adaptive_profile.pipeline.named_steps["recenter"].reference_, original_ref)
+    # after adaptation the same session is decodable again
+    src.schedule = lambda t: Intent.RIGHT_HAND
+    after = _run(dec, clk, 16.0)[16:]
+    ood_after = np.mean([(e.reject_reason or "").startswith("out-of-distribution") for e in after])
+    hits = np.mean([e.intent is Intent.RIGHT_HAND for e in after])
+    assert ood_after < 0.3 and hits > 0.4, (ood_after, hits)
+
+
+def test_adaptation_refused_for_non_adaptive_profile(synthetic_profile):
+    dec, _, _ = _decoder(synthetic_profile, lambda t: Intent.REST)
+    with pytest.raises(ValueError, match="not adaptive"):
+        dec.begin_adaptation(10.0)
+
+
+def test_epoching_refuses_to_drop_a_class_silently():
+    rec = _recording(0, "s1", n_trials=3)
+    rec.events.append(Event(10, 100, "rest", 999))          # far too short for tmin + window
+    rec.events = [e for e in rec.events if e.label != "rest" or e.trial_id == 999]
+    with pytest.raises(ValueError, match="no event fits"):
+        epochs_from_recordings([rec], CLASSES)

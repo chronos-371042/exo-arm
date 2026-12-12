@@ -55,6 +55,7 @@ class SyntheticConfig:
     fs: float = 250.0
     seed: int = 0
     session: int = 0                 # changes electrode gains / rhythm power (session drift)
+    run: int = 0                     # independent noise realisation within the same session
     background_uv: float = 9.0       # 1/f background RMS
     mu_uv: float = 9.0               # mu source RMS at its peak electrode
     beta_uv: float = 4.0
@@ -76,7 +77,8 @@ class MotorImageryGenerator:
     def __init__(self, cfg: SyntheticConfig | None = None):
         self.cfg = cfg or SyntheticConfig()
         c = self.cfg
-        self.rng = np.random.default_rng(c.seed * 1000 + c.session)
+        base = c.seed * 1000 + c.session
+        self.rng = np.random.default_rng([base, c.run] if c.run else base)
         subj = np.random.default_rng(c.seed)           # subject traits: stable across sessions
         sess = np.random.default_rng(10_000 + c.seed * 97 + c.session)
         self.eeg_names = tuple(c.channels)

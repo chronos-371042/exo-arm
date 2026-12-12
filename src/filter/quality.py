@@ -106,10 +106,11 @@ class QualityAssessor:
     """Assess one window of *high-passed* (≥1 Hz) data, before band-pass."""
 
     def __init__(self, info: StreamInfo, cfg: QualityConfig | None = None,
-                 required_channels: list[str] | None = None):
+                 required_channels: list[str] | None = None, ignore_channels: list[str] | None = None):
         self.info = info
         self.cfg = cfg or QualityConfig()
-        self.eeg = info.picks(ChannelType.EEG)
+        ignore = {info.index(n) for n in (ignore_channels or [])}
+        self.eeg = [i for i in info.picks(ChannelType.EEG) if i not in ignore]
         self.eog = info.picks(ChannelType.EOG)
         self.emg = info.picks(ChannelType.EMG)
         self.frontal = [info.index(n) for n in FRONTAL if n in info.ch_names]

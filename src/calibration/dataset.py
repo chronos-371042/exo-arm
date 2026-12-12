@@ -89,6 +89,7 @@ def epochs_from_recordings(recs: list[Recording], classes: tuple[str, ...], wind
     fs = info0.fs
     win, pad, t0 = int(round(window_s * fs)), int(round(pad_s * fs)), int(round(tmin_s * fs))
     Xs, ys, tids, sess = [], [], [], []
+    seen: dict[str, int] = {}
     for r in recs:
         if r.info.ch_names != info0.ch_names or r.info.fs != fs:
             raise ValueError("recordings have different channel layouts or sampling rates")
@@ -97,6 +98,7 @@ def epochs_from_recordings(recs: list[Recording], classes: tuple[str, ...], wind
         for ev in r.events:
             if ev.label not in classes:
                 continue
+            seen[ev.label] = seen.get(ev.label, 0) + 1
             starts = [ev.onset + t0]
             if step_s:
                 st = int(round(step_s * fs))
@@ -111,6 +113,12 @@ def epochs_from_recordings(recs: list[Recording], classes: tuple[str, ...], wind
                 sess.append(r.session)
     if not Xs:
         raise ValueError("no epochs could be extracted")
+    got = set(ys)
+    lost = [c for c in seen if classes.index(c) not in got]
+    if lost:
+        # events of these classes exist but none is long enough for tmin + window: silently
+        # dropping a class would turn e.g. a 3-class rest/left/right task into a 2-class one.
+        raise ValueError(f"classes {lost} have events but no event fits tmin={tmin_s}s + window={window_s}s")
     return EpochSet(np.stack(Xs), np.array(ys), tuple(classes), np.array(tids), np.array(sess), recs[0].subject,
                     fs, info0.ch_names, info0.ch_types, info0.origin, pad,
                     {"window_s": window_s, "tmin_s": tmin_s, "device": info0.device})

@@ -182,6 +182,8 @@ class SafetySupervisor:
         if self.state is SafetyState.ESTOP:
             self._log("fault_during_estop", reason)
             return
+        if self.state is SafetyState.FAULT:
+            return                      # already latched; keep the original cause
         if self.sm.request(SafetyState.FAULT, "system", reason):
             self.fault_reasons.append(reason)
             self._grants.clear()
@@ -234,7 +236,7 @@ class SafetySupervisor:
             return False
         return self.sm.request(SafetyState.READY, "operator", "armed")
 
-    def activate(self) -> bool:
+    def activate(self, reason: str = "activated") -> bool:
         if self.state is not SafetyState.READY:
             return False
         problems = self._preconditions()
@@ -244,7 +246,7 @@ class SafetySupervisor:
         self._intent_hist.clear()
         if self._telemetry is not None:
             self._stopper.reset(self._telemetry.q)
-        return self.sm.request(SafetyState.ACTIVE, "operator", "activated")
+        return self.sm.request(SafetyState.ACTIVE, "operator", reason)
 
     def pause(self, reason: str = "operator pause", actor: str = "operator") -> bool:
         ok = self.sm.request(SafetyState.READY, actor, reason)

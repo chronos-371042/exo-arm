@@ -11,13 +11,11 @@ from __future__ import annotations
 
 import numpy as np
 from pyriemann.estimation import Covariances
-from pyriemann.utils.base import invsqrtm
-from pyriemann.utils.distance import distance_riemann
-from pyriemann.utils.mean import mean_riemann
-from sklearn.base import BaseEstimator, TransformerMixin
+from pyriemann.geometry.distance import distance_riemann
+from pyriemann.geometry.mean import mean_riemann
 
 from exoarm.calibration.dataset import EpochSet
-from exoarm.decoder.pipelines import CausalBandpass
+from exoarm.decoder.pipelines import CausalBandpass, Recentering  # noqa: F401  (re-exported)
 
 
 def epoch_covariances(es: EpochSet, band=(8.0, 30.0)) -> np.ndarray:
@@ -37,22 +35,3 @@ def session_shift(a: EpochSet, b: EpochSet, band=(8.0, 30.0)) -> dict:
             "shift_ratio": between / max(within, 1e-9),
             "log_power_change_per_channel": (pb - pa).tolist(),
             "mean_abs_log_power_change": float(np.abs(pb - pa).mean())}
-
-
-class Recentering(BaseEstimator, TransformerMixin):
-    """Whiten covariance matrices by a reference mean: C -> M^-1/2 C M^-1/2."""
-
-    def __init__(self):
-        self.reference_ = None
-
-    def fit(self, C, y=None):
-        self.reference_ = invsqrtm(mean_riemann(C))
-        return self
-
-    def set_reference(self, C_unlabelled) -> "Recentering":
-        """Adapt to a new session from unlabelled covariances (no labels used)."""
-        return self.fit(C_unlabelled)
-
-    def transform(self, C):
-        W = self.reference_
-        return W @ C @ W

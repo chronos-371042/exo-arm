@@ -18,10 +18,11 @@ import pyriemann
 import sklearn
 
 from exoarm.calibration.dataset import EpochSet, grouped_folds
+from exoarm.calibration.quality_calib import detect_bad_channels, fit_quality_thresholds
 from exoarm.core.config import MODELS_DIR
 from exoarm.core.types import ChannelType, SignalOrigin
 from exoarm.decoder.ood import RiemannianOOD
-from exoarm.decoder.pipelines import build_pipeline
+from exoarm.decoder.pipelines import ADAPTIVE_PIPELINES, build_pipeline
 from exoarm.evaluation.metrics import apply_rejection, classification_report, rejection_report
 
 PROFILE_FORMAT = 1
@@ -47,6 +48,8 @@ class ProfileMeta:
     class_counts: dict
     cv_metrics: dict = field(default_factory=dict)
     versions: dict = field(default_factory=dict)
+    excluded_channels: list = field(default_factory=list)   # abnormal at calibration, not used
+    quality: dict = field(default_factory=dict)              # per-user QualityConfig
     format: int = PROFILE_FORMAT
 
 
@@ -60,6 +63,24 @@ class UserProfile:
     def origin(self) -> SignalOrigin:
         return SignalOrigin(self.meta.origin)
 
+    @property
+    def adaptive(self) -> bool:
+        return hasattr(self.pipeline, "named_steps") and "recenter" in self.pipeline.named_steps
+
+    def adapt(self, X_rest) -> None:
+        """Re-center classifier and OOD detector on unlabelled rest windows of a new session.
+
+        `X_rest` has the epoch layout (n, n_ch, pad + window). Mutates this profile object;
+        the saved profile on disk is unchanged."""
+        if not self.adaptive:
+            raise ValueError(f"pipeline {self.meta.pipeline} does not support session adaptation")
+        steps = self.pipeline.named_steps
+        Z = X_rest
+        for name in ("eog", "pick", "bandpass", "cov"):
+            Z = steps[name].transform(Z)
+        steps["recenter"].set_reference(Z)
+        self.ood.set_reference(X_rest)
+
     def check_compatible(self, fs: float, ch_names) -> None:
         if abs(fs - self.meta.fs) > 1e-6:
             raise ValueError(f"profile trained at {self.meta.fs} Hz, stream is {fs} Hz")
@@ -71,19 +92,26 @@ def _versions() -> dict:
     return {"sklearn": sklearn.__version__, "pyriemann": pyriemann.__version__, "numpy": np.__version__}
 
 
-def channel_roles(es: EpochSet) -> tuple[list[int], list[int]]:
+def channel_roles(es: EpochSet, exclude_bad: bool = True) -> tuple[list[int], list[int]]:
+    """(decoder EEG channels, EOG channels). Channels abnormal throughout `es` (label-free
+    criterion, so safe to apply inside a training fold) are excluded."""
     eeg = [i for i, t in enumerate(es.ch_types) if t is ChannelType.EEG]
     eog = [i for i, t in enumerate(es.ch_types) if t is ChannelType.EOG]
+    if exclude_bad:
+        bad = detect_bad_channels(es.X, eeg, es.pad)
+        eeg = [i for i in eeg if i not in bad]
     return eeg, eog
 
 
 def cross_validate(es: EpochSet, pipeline: str, n_splits: int = 5, conf_thr: float = 0.7,
                    margin_thr: float = 0.0, ood_max: float = np.inf, band=(8.0, 30.0), seed: int = 0) -> dict:
     """Trial-grouped stratified CV. Returns pooled metrics over all folds."""
-    eeg, eog = channel_roles(es)
     yt, yp, yr = [], [], []
     for tr, te in grouped_folds(es, n_splits=n_splits, seed=seed):
-        pipe = build_pipeline(pipeline, es.fs, es.pad, eeg, eog, band, len(es.classes), seed).fit(tr.X, tr.y)
+        eeg, eog = channel_roles(tr)          # bad-channel detection on the training fold only
+        ref = es.classes.index("rest") if "rest" in es.classes else None
+        pipe = build_pipeline(pipeline, es.fs, es.pad, eeg, eog, band, len(es.classes), seed,
+                              reference_label=ref).fit(tr.X, tr.y)
         proba = pipe.predict_proba(te.X)
         z = RiemannianOOD(es.fs, es.pad, tuple(eeg), tuple(eog), tuple(band)).fit(tr.X, tr.y).zscore(te.X) \
             if np.isfinite(ood_max) else None
@@ -102,15 +130,23 @@ def train_profile(es: EpochSet, user: str, pipeline: str = "tangent_space_lr", b
     eeg, eog = channel_roles(es)
     if not eeg:
         raise ValueError("no EEG channels in epoch set")
+    all_eeg = [i for i, t in enumerate(es.ch_types) if t is ChannelType.EEG]
+    excluded = [i for i in all_eeg if i not in eeg]
+    qcfg = fit_quality_thresholds(es.X, es.fs, es.pad, eeg)
     cv = cross_validate(es, pipeline, conf_thr=conf_thr, band=band, seed=seed) if validate else {}
-    pipe = build_pipeline(pipeline, es.fs, es.pad, eeg, eog, band, len(es.classes), seed).fit(es.X, es.y)
-    ood = RiemannianOOD(es.fs, es.pad, tuple(eeg), tuple(eog), tuple(band)).fit(es.X, es.y)
+    ref = es.classes.index("rest") if "rest" in es.classes else None
+    adaptive = pipeline in ADAPTIVE_PIPELINES
+    pipe = build_pipeline(pipeline, es.fs, es.pad, eeg, eog, band, len(es.classes), seed,
+                          reference_label=ref).fit(es.X, es.y)
+    ood = RiemannianOOD(es.fs, es.pad, tuple(eeg), tuple(eog), tuple(band), recenter=adaptive,
+                        reference_label=ref).fit(es.X, es.y)
     meta = ProfileMeta(
         user=user, pipeline=pipeline, classes=list(es.classes), fs=es.fs, ch_names=list(es.ch_names),
         ch_types=[t.value for t in es.ch_types], eeg_idx=eeg, eog_idx=eog,
         window_s=es.window_samples / es.fs, pad_s=es.pad / es.fs, band=list(band), origin=es.origin.value,
         sessions=sorted(set(es.session.tolist())), created=dt.datetime.now().isoformat(timespec="seconds"),
-        n_epochs=len(es), class_counts=es.class_counts(), cv_metrics=cv, versions=_versions())
+        n_epochs=len(es), class_counts=es.class_counts(), cv_metrics=cv, versions=_versions(),
+        excluded_channels=excluded, quality=dict(qcfg.__dict__))
     return UserProfile(meta, pipe, ood)
 
 

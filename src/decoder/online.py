@@ -6,9 +6,17 @@ Decision rules (any one => Intent.REJECT, which never produces a robot command):
   * signal-quality report not ok (artefacts that could not be removed, gaps, NaN)
   * top posterior < confidence threshold or top-2 margin < margin threshold
   * Riemannian out-of-distribution z-score above limit (unknown input)
+  * session adaptation in progress (adaptive pipelines only)
+
+Session adaptation (pipelines rc_*): `begin_adaptation(seconds)` is called while the
+user is instructed to rest. Every quality-ok window is collected (no labels used)
+and, once `seconds` of clean data are available, classifier and OOD detector are
+re-centred on that baseline. Until then every decision is REJECT. The profile object
+is deep-copied first, so the stored calibration is never modified.
 """
 from __future__ import annotations
 
+import copy
 from dataclasses import dataclass
 
 import numpy as np
@@ -28,6 +36,8 @@ class DecoderConfig:
     ood_zscore_max: float = 3.0
     step_s: float = 0.25
     max_gap_samples: int = 5
+    adaptation_min_windows: int = 20          # clean, non-overlapping-ish rest windows
+    adaptation_timeout_factor: float = 3.0    # give up after factor x requested duration
 
     @classmethod
     def from_dict(cls, d: dict | None) -> "DecoderConfig":
@@ -54,13 +64,50 @@ class OnlineDecoder:
         self.raw_buffer = RingBuffer(info.n_channels, self.buffer.capacity)
         self.gap_buffer = RingBuffer(1, self.buffer.capacity)
         req = [profile.meta.ch_names[i] for i in profile.meta.eeg_idx]
-        self.quality = QualityAssessor(info, quality_cfg, required_channels=req)
+        ignore = [profile.meta.ch_names[i] for i in profile.meta.excluded_channels]
+        if quality_cfg is None and profile.meta.quality:
+            quality_cfg = QualityConfig(**profile.meta.quality)       # per-user thresholds
+        self.quality = QualityAssessor(info, quality_cfg, required_channels=req, ignore_channels=ignore)
         eog = profile.pipeline.named_steps["eog"]
         self._eog = eog if getattr(eog, "B_", None) is not None else None
         self.classes = [Intent(c) for c in profile.meta.classes]
         self._next_decision = None
         self.last_report: QualityReport | None = None
         self.history: list[IntentEstimate] = []
+        self.adaptation: dict | None = None        # status of the current / last adaptation
+
+    # ------------------------------------------------------------ adaptation
+    def begin_adaptation(self, seconds: float = 60.0) -> None:
+        """Start collecting an unlabelled rest baseline for session re-centering."""
+        if not self.profile.adaptive:
+            raise ValueError(f"pipeline {self.profile.meta.pipeline} is not adaptive; recalibrate instead")
+        self.profile = copy.deepcopy(self.profile)
+        self.adaptation = {"state": "collecting", "seconds": float(seconds), "t_start": self.source.clock(),
+                           "windows": [], "last_t": -np.inf, "n_rejected": 0}
+
+    @property
+    def adapting(self) -> bool:
+        return self.adaptation is not None and self.adaptation["state"] in ("collecting", "failed")
+
+    def _adapt_step(self, x: np.ndarray, t_end: float, t0: float, score: float) -> IntentEstimate:
+        a = self.adaptation
+        if a["state"] == "failed":
+            return self._reject("session adaptation failed: insufficient clean rest data", t0, score)
+        # take windows at most every half window, so the baseline is not dominated by overlap
+        if t_end - a["last_t"] >= 0.5 * self.profile.meta.window_s:
+            a["windows"].append(x.copy())
+            a["last_t"] = t_end
+        elapsed = self.source.clock() - a["t_start"]
+        need = max(self.cfg.adaptation_min_windows,
+                   int(a["seconds"] / (0.5 * self.profile.meta.window_s)))
+        if len(a["windows"]) >= need:
+            self.profile.adapt(np.stack(a["windows"]))
+            a.update(state="done", n_windows=len(a["windows"]), t_done=self.source.clock())
+            a.pop("windows")
+            return self._reject("session adaptation completed", t0, score)
+        if elapsed > self.cfg.adaptation_timeout_factor * a["seconds"]:
+            a["state"] = "failed"
+        return self._reject(f"session adaptation in progress ({len(a['windows'])}/{need})", t0, score)
 
     def push(self, chunk: SignalChunk) -> None:
         y = self.filter.process(chunk.data)
@@ -111,6 +158,8 @@ class OnlineDecoder:
         self.last_report = rep
         if not rep.ok:
             return self._reject("quality: " + "; ".join(rep.reasons), t0, rep.score, end_t=float(ts[-1]))
+        if self.adapting:
+            return self._adapt_step(x, float(ts[-1]), t0, rep.score)
         X = x[None]
         proba = self.profile.pipeline.predict_proba(X)[0]
         z = float(self.profile.ood.zscore(X)[0])

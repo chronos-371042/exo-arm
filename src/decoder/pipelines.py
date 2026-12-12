@@ -17,6 +17,8 @@ from mne.decoding import CSP
 from pyriemann.classification import MDM
 from pyriemann.estimation import Covariances
 from pyriemann.tangentspace import TangentSpace
+from pyriemann.geometry.base import invsqrtm
+from pyriemann.geometry.mean import mean_riemann
 from sklearn.base import BaseEstimator, TransformerMixin
 from sklearn.calibration import CalibratedClassifierCV
 from sklearn.discriminant_analysis import LinearDiscriminantAnalysis
@@ -30,8 +32,51 @@ from exoarm.filter.design import causal_filter, design_bandpass
 
 mne.set_log_level("ERROR")
 
-PIPELINES = ("csp_lda", "csp_svm", "fbcsp_lda", "mdm", "tangent_space_lr")
+PIPELINES = ("csp_lda", "csp_svm", "fbcsp_lda", "mdm", "tangent_space_lr", "rc_mdm", "rc_tangent_space_lr")
+# Pipelines that can be adapted to a new session from unlabelled rest data (Riemannian re-centering).
+ADAPTIVE_PIPELINES = ("rc_mdm", "rc_tangent_space_lr")
+# Without adaptation rc_* are mathematically identical to mdm / tangent_space_lr (congruence
+# invariance of the Riemannian metric), so offline benchmarks loop over the base set only.
+BASE_PIPELINES = ("csp_lda", "csp_svm", "fbcsp_lda", "mdm", "tangent_space_lr")
 FB_BANDS = ((4, 8), (8, 12), (12, 16), (16, 20), (20, 24), (24, 28), (28, 32))
+
+
+class Recentering(BaseEstimator, TransformerMixin):
+    """Riemannian re-centering (Zanini et al. 2018): C -> M^-1/2 C M^-1/2.
+
+    At training time M is the Riemannian mean of the *reference* epochs (the rest
+    class if `reference_label` is given and present, otherwise all epochs). In a new
+    session `set_reference` replaces M with the mean of unlabelled covariances
+    recorded in the same condition (a rest baseline), so the classifier sees data
+    whitened the same way as in calibration. No labels of the new session are used.
+    """
+
+    def __init__(self, reference_label=None):
+        self.reference_label = reference_label
+
+    def fit(self, C, y=None):
+        sel = C
+        if self.reference_label is not None and y is not None:
+            m = np.asarray(y) == self.reference_label
+            if m.sum() >= 2:
+                sel = C[m]
+        self.reference_ = invsqrtm(mean_riemann(sel))
+        self.train_reference_ = self.reference_
+        self.n_reference_ = len(sel)
+        return self
+
+    def set_reference(self, C_unlabelled) -> "Recentering":
+        self.reference_ = invsqrtm(mean_riemann(C_unlabelled))
+        self.n_reference_ = len(C_unlabelled)
+        return self
+
+    def reset_reference(self) -> "Recentering":
+        self.reference_ = self.train_reference_
+        return self
+
+    def transform(self, C):
+        W = self.reference_
+        return W @ C @ W
 
 
 class EOGRegressor(BaseEstimator, TransformerMixin):
@@ -103,7 +148,7 @@ class FilterBankCSP(BaseEstimator, TransformerMixin):
 
 
 def build_pipeline(name: str, fs: float, pad: int, eeg_idx, eog_idx=(), band=(8.0, 30.0),
-                   n_classes: int = 2, seed: int = 0) -> Pipeline:
+                   n_classes: int = 2, seed: int = 0, reference_label=None) -> Pipeline:
     pre = [("eog", EOGRegressor(tuple(eog_idx), tuple(eeg_idx))),
            ("pick", ChannelPicker(tuple(eeg_idx)))]
     bp = ("bandpass", CausalBandpass(fs, tuple(band), pad))
@@ -125,6 +170,12 @@ def build_pipeline(name: str, fs: float, pad: int, eeg_idx, eog_idx=(), band=(8.
     elif name == "tangent_space_lr":
         steps = pre + [bp, ("cov", Covariances(estimator="oas")), ("ts", TangentSpace(metric="riemann")),
                        ("clf", LogisticRegression(max_iter=2000))]
+    elif name == "rc_mdm":
+        steps = pre + [bp, ("cov", Covariances(estimator="oas")), ("recenter", Recentering(reference_label)),
+                       ("clf", MDM(metric="riemann"))]
+    elif name == "rc_tangent_space_lr":
+        steps = pre + [bp, ("cov", Covariances(estimator="oas")), ("recenter", Recentering(reference_label)),
+                       ("ts", TangentSpace(metric="riemann")), ("clf", LogisticRegression(max_iter=2000))]
     else:
         raise ValueError(f"unknown pipeline {name!r}; choose from {PIPELINES}")
     return Pipeline(steps)
