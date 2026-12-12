@@ -16,6 +16,8 @@ safety:
   anomaly:
     tracking_error_max_deg: 15.0 # |q_cmd - q_meas| beyond this => FAULT
     velocity_spike_deg_s: 400.0  # measured joint speed beyond this => FAULT
+    stall_command_deg: 6.0       # command travelled this far while the joint did not move => FAULT
+    stall_motion_deg: 0.5
     nan_is_fault: true
   stop:
     decel_deg_s2: 600.0          # controlled stop deceleration

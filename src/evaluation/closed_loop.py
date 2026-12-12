@@ -161,8 +161,9 @@ def stop_campaign(n: int = 20, seed: int = 0) -> dict:
         s.planner.goals.set_goals({})
         s.run(0.05)
         s.sup.arm(); s.sup.activate()
-        s.manual([RC.MOVE_LEFT, RC.MOVE_RIGHT, RC.EXTEND, RC.MOVE_UP][k % 4])
-        s.run(float(rng.uniform(0.15, 0.5)))
+        # GRASP = long approach motion, so the stop hits the arm at a range of speeds
+        s.manual([RC.GRASP, RC.MOVE_LEFT, RC.GRASP, RC.EXTEND][k % 4])
+        s.run(float(rng.uniform(0.2, 1.2)))
         v0 = float(np.degrees(np.max(np.abs(s.telemetry.joint.qd))))
         s.press_stop()
         s.run(1.5)
@@ -170,7 +171,9 @@ def stop_campaign(n: int = 20, seed: int = 0) -> dict:
         res.append({"speed_at_stop_deg_s": v0, **{k2: st.get(k2) for k2 in ("t_first_stop_cmd", "t_cmd_zero", "t_still")},
                     "state": s.sup.state.value})
     arr = lambda k: np.array([r[k] for r in res if r[k] is not None], float)
-    return {"n": n, "first_stop_command_ms_max": 1000 * float(arr("t_first_stop_cmd").max()),
+    v = arr("speed_at_stop_deg_s")
+    return {"n": n, "speed_at_stop_deg_s": {"min": float(v.min()), "median": float(np.median(v)), "max": float(v.max())},
+            "first_stop_command_ms_max": 1000 * float(arr("t_first_stop_cmd").max()),
             "commanded_zero_velocity_ms_mean": 1000 * float(arr("t_cmd_zero").mean()),
             "commanded_zero_velocity_ms_max": 1000 * float(arr("t_cmd_zero").max()),
             "arm_still_ms_mean": 1000 * float(arr("t_still").mean()),
@@ -217,12 +220,13 @@ def fault_campaign() -> list[dict]:
 
 def run(seconds: float = 180.0) -> Path:
     t0 = time.time()
-    prof = synthetic_profile()
+    prof = synthetic_profile(pipeline="rc_tangent_space_lr")     # == tangent_space_lr unless adapted
     payload = {"origin": "synthetic",
                "note": "SYNTHETIC EEG + simulated arm. Decoding numbers here do not indicate real-EEG performance.",
                "calibration_cv": prof.meta.cv_metrics,
                "bci_session": bci_session(prof, seconds, session=0, run=1),
                "bci_session_cross_session": bci_session(prof, seconds, session=1, run=1),
+               "bci_session_cross_session_adapted": bci_session(prof, seconds, session=1, run=1, adapt_s=60.0),
                "stop_response": stop_campaign(),
                "faults": fault_campaign()}
     payload["elapsed_s"] = time.time() - t0

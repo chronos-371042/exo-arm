@@ -19,6 +19,7 @@ from exoarm.core.types import JointState, Telemetry, now
 
 @dataclass
 class TransportStats:
+    heartbeats: int = 0
     sent: int = 0
     refused_unverified: int = 0
     refused_actuation_disabled: int = 0
@@ -37,13 +38,35 @@ class Transport(abc.ABC):
         self.actuation_enabled = actuation_enabled
         self.stats = TransportStats()
         self.connected = False
+        self.heartbeat_period = 0.2
+        self._hb_seq = 0
+        self._hb_next = -float("inf")
+
+    def maybe_heartbeat(self, t: float) -> bool:
+        """Send a heartbeat frame if one is due. Allowed with actuation disabled (no motion)."""
+        if not self.physical or not self.connected or t < self._hb_next:
+            return False
+        from exoarm.transport.protocol import encode_heartbeat
+        self._hb_next = t + self.heartbeat_period
+        self._hb_seq += 1
+        try:
+            self._send_raw(encode_heartbeat(self._hb_seq, t))
+        except Exception:
+            self.stats.send_errors += 1
+            return False
+        self.stats.heartbeats += 1
+        return True
+
+    def _send_raw(self, frame: bytes) -> None:
+        raise NotImplementedError
 
     def send(self, cmd) -> bool:
         if not self.verifier.verify(cmd, self.clock()):
             self.stats.refused_unverified += 1
             return False
-        if self.physical and not self.actuation_enabled and cmd.kind == "motion":
-            # hold/stop frames are still sent so a device keeps braking/holding
+        if self.physical and not self.actuation_enabled:
+            # Telemetry-only mode: no command frame of any kind reaches the device. Even a
+            # "hold" frame energises a hobby servo, so only heartbeats (no motion) are sent.
             self.stats.refused_actuation_disabled += 1
             return False
         t0 = now()
@@ -126,6 +149,12 @@ class FaultInjectingTransport(Transport):
         self.disconnected = False
         self.rng = np.random.default_rng(seed)
         self._q: deque = deque()
+
+    def _send_raw(self, frame: bytes) -> None:
+        if self.disconnected:
+            raise ConnectionError("link down (injected)")
+        if self.rng.random() >= self.drop_prob:
+            self.inner._send_raw(frame)
 
     def send(self, cmd) -> bool:
         if self.disconnected or self.rng.random() < self.drop_prob:

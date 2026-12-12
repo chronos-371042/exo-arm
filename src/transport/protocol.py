@@ -6,6 +6,10 @@ Little-endian binary frames, CRC-32 protected:
   TELEMETRY'EXT1' u32 seq  f64 t  u8 flags  u8 n  n×f32 q  n×f32 qd  f32 gripper  u32 crc
   HEARTBEAT'EXH1' u32 seq  f64 t  u32 crc
 
+HEARTBEAT is sent by the host at a fixed rate even when actuation is disabled. It
+carries no motion; it tells the device the host is alive (firmware should treat its
+loss like command expiry: hold / brake) and lets a UDP device learn the host address.
+
 kind: 0 motion, 1 hold, 2 stop.  flags bit0: device in fault, bit1: command timed out,
 bit2: device e-stop input engaged.
 
@@ -98,6 +102,20 @@ def decode_telemetry(b: bytes) -> TelemetryFrame:
     qd = np.frombuffer(b, "<f4", n, off + 4 * n).astype(float)
     (g,) = struct.unpack_from("<f", b, off + 8 * n)
     return TelemetryFrame(seq, t, flags, q, qd, g)
+
+
+def encode_heartbeat(seq: int, t: float) -> bytes:
+    body = MAGIC_HB + struct.pack("<Id", seq & 0xFFFFFFFF, t)
+    return body + _crc(body)
+
+
+def decode_heartbeat(b: bytes) -> tuple[int, float]:
+    if len(b) != 4 + 12 + 4 or b[:4] != MAGIC_HB:
+        raise ProtocolError("not a heartbeat frame")
+    if _crc(b[:-4]) != b[-4:]:
+        raise ProtocolError("CRC mismatch")
+    seq, t = struct.unpack("<Id", b[4:16])
+    return seq, t
 
 
 # --- stream framing (serial/BLE): SLIP-style byte stuffing --------------------

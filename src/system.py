@@ -129,7 +129,8 @@ class ExoArmSystem:
         t = self.clock()
         import time as _t
         w0 = _t.perf_counter()
-        # 1 telemetry
+        # 1 telemetry (+ host heartbeat to physical devices; carries no motion)
+        self.transport.maybe_heartbeat(t)
         tel = self.transport.poll_telemetry()
         if tel is not None:
             self.telemetry = tel

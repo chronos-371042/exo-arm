@@ -121,7 +121,7 @@ def test_estop_response_time():
 
 
 @pytest.mark.parametrize("fault,reason", [
-    ("stuck_joint", "tracking error"), ("weak_motor", "tracking error"), ("encoder_nan", "non-finite"),
+    ("stuck_joint", "stalled"), ("weak_motor", "tracking error"), ("encoder_nan", "non-finite"),
     ("telemetry_drop", "communication timeout"), ("encoder_offset", "tracking error")])
 def test_injected_robot_faults_latch_fault_state(fault, reason):
     s = moving_system()

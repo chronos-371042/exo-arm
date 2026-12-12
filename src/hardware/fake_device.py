@@ -14,8 +14,8 @@ import time
 
 import numpy as np
 
-from exoarm.transport.protocol import (ProtocolError, SlipDecoder, decode_command, encode_telemetry,
-                                       slip_encode)
+from exoarm.transport.protocol import (MAGIC_HB, ProtocolError, SlipDecoder, decode_command, decode_heartbeat,
+                                       encode_telemetry, slip_encode)
 
 
 class FakeServoDevice:
@@ -28,12 +28,23 @@ class FakeServoDevice:
         self.last_seq = -1
         self.deadline = 0.0
         self.timed_out = False
-        self.rx_ok = self.rx_bad = self.rx_stale = 0
+        self.rx_ok = self.rx_bad = self.rx_stale = self.rx_heartbeat = 0
+        self.last_heartbeat: float | None = None
+        self.rx_kinds: dict[str, int] = {}
         self.tel_seq = 0
         self._stop = threading.Event()
         self._thread: threading.Thread | None = None
 
     def handle_frame(self, frame: bytes, t: float) -> None:
+        if frame[:4] == MAGIC_HB:
+            try:
+                decode_heartbeat(frame)
+            except ProtocolError:
+                self.rx_bad += 1
+                return
+            self.rx_heartbeat += 1
+            self.last_heartbeat = t
+            return
         try:
             c = decode_command(frame)
         except ProtocolError:
@@ -44,6 +55,7 @@ class FakeServoDevice:
             return
         self.last_seq = c.seq
         self.rx_ok += 1
+        self.rx_kinds[c.kind] = self.rx_kinds.get(c.kind, 0) + 1
         self.target = c.q.copy()
         self.gripper = c.gripper
         self.deadline = t + c.expires_in

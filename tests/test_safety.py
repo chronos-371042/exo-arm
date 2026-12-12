@@ -235,3 +235,36 @@ def test_hold_command_decelerates_to_zero(kin):
         speeds.append(np.max(np.abs(c.qd)))
     assert speeds[0] > 0 and speeds[-1] == 0.0
     assert np.all(np.diff(speeds) <= 1e-12)        # monotone deceleration
+
+
+def test_stall_detector_faults_when_command_moves_but_joint_does_not(kin):
+    from types import SimpleNamespace
+    from exoarm.core.clock import VirtualClock
+    from exoarm.core.types import JointState
+    from exoarm.safety.states import SafetyState
+    from exoarm.safety.supervisor import SafetyConfig, SafetySupervisor
+    clk = VirtualClock()
+    sup = SafetySupervisor(kin, SafetyConfig(require_bci_watchdogs=False), clk, 0.01)
+    q0 = np.radians([0.0, 75.0, -125.0])
+    sup.observe_telemetry(JointState(q0, np.zeros(3), 1.0, clk()))
+    assert sup.arm() and sup.activate()
+    # a normal ramp that the joint follows never trips the detector
+    q = q0.copy()
+    for k in range(200):
+        clk.advance(0.01)
+        q = q + np.radians([0.1, 0, 0])                                # 10 deg/s on joint 0
+        sup._last_cmd = SimpleNamespace(q=q.copy(), gripper=1.0)
+        sup.observe_telemetry(JointState(q - np.radians([0.5, 0, 0]), np.zeros(3), 1.0, clk()))
+    assert sup.state is SafetyState.ACTIVE, sup.fault_reasons
+    # the joint stops following: fault after ~6 deg of commanded travel
+    q_stuck = q.copy()
+    for k in range(100):
+        clk.advance(0.01)
+        q = q + np.radians([0.1, 0, 0])
+        sup._last_cmd = SimpleNamespace(q=q.copy(), gripper=1.0)
+        sup.observe_telemetry(JointState(q_stuck, np.zeros(3), 1.0, clk()))
+        if sup.state is SafetyState.FAULT:
+            break
+    assert sup.state is SafetyState.FAULT
+    assert "stalled" in sup.fault_reasons[-1]
+    assert 5.5 <= k * 0.1 <= 7.5

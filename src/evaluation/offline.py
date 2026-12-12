@@ -163,6 +163,17 @@ def _get(d, path):
     return d
 
 
+def _stats(vals) -> dict:
+    """Mean/std/min/max over subjects, ignoring undefined values (e.g. accuracy on accepted
+    windows when a subject had every window rejected); `nan_subjects` counts those."""
+    v = np.array(vals, float)
+    ok = v[np.isfinite(v)]
+    if ok.size == 0:
+        return {"mean": None, "std": None, "n": int(v.size), "nan_subjects": int(v.size)}
+    return {"mean": float(ok.mean()), "std": float(ok.std()), "n": int(v.size), "nan_subjects": int(v.size - ok.size),
+            "min": float(ok.min()), "max": float(ok.max())}
+
+
 def summarize(results: list[dict], keys: list[tuple], pipelines) -> dict:
     out = {}
     for p in pipelines:
@@ -175,9 +186,7 @@ def summarize(results: list[dict], keys: list[tuple], pipelines) -> dict:
                 except KeyError:
                     pass
             if vals:
-                v = np.array(vals, float)
-                out[p]["/".join(k)] = {"mean": float(v.mean()), "std": float(v.std()), "n": int(v.size),
-                                       "min": float(v.min()), "max": float(v.max())}
+                out[p]["/".join(k)] = _stats(vals)
     return out
 
 
@@ -203,18 +212,14 @@ def run(dataset: str, subjects: list[int], pipelines=PIPELINES, n_jobs: int | No
     summary = summarize(results, keys, pipelines)
     if dataset == "bnci2a":
         for task in ("TE_2class", "TE_4class"):
-            v = np.array([r["recentered_ts_lr"][task]["classification"]["balanced_accuracy"] for r in results])
-            summary.setdefault("recentered_ts_lr", {})[f"{task}/classification/balanced_accuracy"] = {
-                "mean": float(v.mean()), "std": float(v.std()), "n": int(v.size), "min": float(v.min()),
-                "max": float(v.max())}
+            v = [r["recentered_ts_lr"][task]["classification"]["balanced_accuracy"] for r in results]
+            summary.setdefault("recentered_ts_lr", {})[f"{task}/classification/balanced_accuracy"] = _stats(v)
         for variant in ("not_adapted", "adapted"):
             for path_ in (("classification", "balanced_accuracy"), ("with_rejection", "rejection_rate"),
                           ("with_rejection", "accuracy_accepted"), ("with_rejection", "rest_false_positive_rate"),
                           ("with_rejection", "false_action_rate")):
-                v = np.array([_get(r["session_adaptation_3class"][variant], path_) for r in results], float)
-                summary.setdefault("session_adaptation_3class", {})[f"{variant}/{'/'.join(path_)}"] = {
-                    "mean": float(np.nanmean(v)), "std": float(np.nanstd(v)), "n": int(v.size),
-                    "min": float(np.nanmin(v)), "max": float(np.nanmax(v))}
+                v = [_get(r["session_adaptation_3class"][variant], path_) for r in results]
+                summary.setdefault("session_adaptation_3class", {})[f"{variant}/{'/'.join(path_)}"] = _stats(v)
         summary["session_shift_ratio"] = {"mean": float(np.mean([r["session_shift"]["shift_ratio"] for r in results]))}
     out_dir.mkdir(parents=True, exist_ok=True)
     path = out_dir / f"offline_{dataset}.json"

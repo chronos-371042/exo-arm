@@ -47,7 +47,10 @@ class SerialTransport(Transport):
         self.connected = False
 
     def _send(self, cmd) -> None:
-        self._ser.write(slip_encode(_frame(cmd)))
+        self._send_raw(_frame(cmd))
+
+    def _send_raw(self, frame: bytes) -> None:
+        self._ser.write(slip_encode(frame))
 
     def poll_telemetry(self) -> Telemetry | None:
         if self._ser is None:
@@ -90,7 +93,10 @@ class UdpTransport(Transport):
         self.connected = False
 
     def _send(self, cmd) -> None:
-        self._sock.sendto(_frame(cmd), self.addr)
+        self._send_raw(_frame(cmd))
+
+    def _send_raw(self, frame: bytes) -> None:
+        self._sock.sendto(frame, self.addr)
 
     def poll_telemetry(self) -> Telemetry | None:
         tel = None
@@ -135,7 +141,10 @@ class MqttTransport(Transport):
         self.connected = False
 
     def _send(self, cmd) -> None:
-        self._client.publish(f"{self.prefix}/cmd", _frame(cmd), qos=0)
+        self._send_raw(_frame(cmd))
+
+    def _send_raw(self, frame: bytes) -> None:
+        self._client.publish(f"{self.prefix}/cmd", frame, qos=0)
 
     def poll_telemetry(self) -> Telemetry | None:
         tel = None
@@ -185,9 +194,12 @@ class BleTransport(Transport):
         self.connected = False
 
     def _send(self, cmd) -> None:
+        self._send_raw(_frame(cmd))
+
+    def _send_raw(self, frame: bytes) -> None:
         import asyncio
         asyncio.run_coroutine_threadsafe(
-            self._client.write_gatt_char(self.cmd_char, slip_encode(_frame(cmd)), response=False), self._loop)
+            self._client.write_gatt_char(self.cmd_char, slip_encode(frame), response=False), self._loop)
 
     def poll_telemetry(self) -> Telemetry | None:
         tel = None

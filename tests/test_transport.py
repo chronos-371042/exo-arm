@@ -51,7 +51,8 @@ def test_physical_transport_refuses_motion_when_actuation_disabled(kin):
     assert not tr.send(cmd)
     assert tr.stats.refused_actuation_disabled == 1
     hold = sup.hold_command()
-    assert tr.send(hold)                       # hold/stop frames are always allowed out
+    assert not tr.send(hold)                   # telemetry-only: no command frame of any kind
+    assert tr.maybe_heartbeat(clk())           # heartbeats (no motion) still go out
     tr.close()
 
 
@@ -148,3 +149,47 @@ def test_device_profiles_are_marked_unverified():
     assert all(not d.verified for d in DEVICES.values())
     assert {"atoms3", "atomic_motion_base_v1_2", "cardputer_zero_lite", "rpi_pico", "openbci_cyton",
             "external_arm"} <= set(DEVICES)
+
+
+def test_heartbeat_frame_roundtrip_and_crc():
+    from exoarm.transport.protocol import decode_heartbeat, encode_heartbeat
+    b = encode_heartbeat(7, 1.25)
+    assert decode_heartbeat(b) == (7, 1.25)
+    with pytest.raises(ProtocolError):
+        decode_heartbeat(b[:-1] + bytes([b[-1] ^ 1]))
+
+
+def test_udp_telemetry_only_mode_via_heartbeat(kin):
+    """Actuation disabled: no motion frame is ever sent, but heartbeats let the device stream
+    telemetry, so the host can monitor the arm (and the supervisor can arm) without moving it."""
+    from exoarm.core.config import load_config
+    from exoarm.core.clock import WallClock
+    from exoarm.safety.states import SafetyState
+    from exoarm.system import ExoArmSystem
+    from exoarm.transport.links import UdpTransport
+    dev = FakeServoDevice(q0=kin.spec.home)
+    port = dev.serve_udp()
+    try:
+        clk = WallClock()
+        boot = ExoArmSystem(load_config(), clock=clk)          # supervisor only provides a verifier here
+        t = UdpTransport("127.0.0.1", port, boot.sup.verifier, actuation_enabled=False)
+        s = ExoArmSystem(load_config(), clock=clk, transport=t)
+        t.verifier = s.sup.verifier
+        t_end = time.monotonic() + 1.0
+        while time.monotonic() < t_end:
+            s.step()
+            time.sleep(0.01)
+        assert dev.rx_heartbeat >= 3 and dev.rx_ok == 0 and dev.rx_kinds == {}
+        assert s.telemetry is not None and t.stats.telemetry_frames > 10
+        assert s.sup.arm() and s.sup.activate()
+        q0 = dev.q.copy()
+        s.manual(__import__("exoarm.core.types", fromlist=["RobotCommand"]).RobotCommand.MOVE_LEFT)
+        t_end = time.monotonic() + 0.8
+        while time.monotonic() < t_end:
+            s.step()
+            time.sleep(0.01)
+        assert t.stats.refused_actuation_disabled > 0
+        assert np.allclose(dev.q, q0)                         # the device never moved
+        assert s.sup.state in (SafetyState.ACTIVE, SafetyState.FAULT)
+    finally:
+        dev.stop()

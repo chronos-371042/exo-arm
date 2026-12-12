@@ -113,6 +113,8 @@ class SafetyConfig:
     tracking_error_max_deg: float = 15.0
     tracking_error_persist_s: float = 0.25
     velocity_spike_deg_s: float = 400.0
+    stall_command_deg: float = 6.0          # commanded travel without measured motion => stall
+    stall_motion_deg: float = 0.5           # measured travel that counts as "the joint moves"
     decel_deg_s2: float = 600.0
     manual_override_hold_s: float = 2.0
     plan_ttl_s: float = 8.0
@@ -160,6 +162,7 @@ class SafetySupervisor:
         self._last_cmd_v = np.zeros(kin.spec.n)
         self._telemetry: JointState | None = None
         self._track_err_since: float | None = None
+        self._stall_anchor: tuple[np.ndarray, np.ndarray] | None = None   # (q_meas, q_cmd) per joint
         self._stop_latched_input = False
         self._grants: dict[int, PlanGrant] = {}
         self.fault_reasons: list[str] = []
@@ -353,7 +356,12 @@ class SafetySupervisor:
         if np.any(np.abs(js.qd) > np.radians(self.cfg.velocity_spike_deg_s)):
             self.fault("anomaly: joint velocity spike")
             return
-        if self._last_cmd is not None:
+        if self._last_cmd is None:
+            self._stall_anchor = None
+        else:
+            self._check_stall(q, np.asarray(self._last_cmd.q, float))
+            if self.state is SafetyState.FAULT:
+                return
             err = np.max(np.abs(np.asarray(self._last_cmd.q) - q))
             if err > np.radians(self.cfg.tracking_error_max_deg):
                 self._track_err_since = self._track_err_since or t
@@ -361,6 +369,26 @@ class SafetySupervisor:
                     self.fault(f"anomaly: tracking error {np.degrees(err):.1f} deg")
             else:
                 self._track_err_since = None
+
+    def _check_stall(self, q: np.ndarray, q_cmd: np.ndarray) -> None:
+        """Per-joint stall detection: the command has travelled `stall_command_deg` since the
+        joint last moved by `stall_motion_deg`. Catches a stuck joint / dead actuator / commands
+        that never reach the device long before the absolute tracking-error limit is hit."""
+        if self._stall_anchor is None or len(self._stall_anchor[0]) != len(q):
+            self._stall_anchor = (q.copy(), q_cmd.copy())
+            return
+        qa, ca = self._stall_anchor
+        moved = np.abs(q - qa) > np.radians(self.cfg.stall_motion_deg)
+        qa[moved], ca[moved] = q[moved], q_cmd[moved]
+        travel = np.abs(q_cmd - ca)
+        # the command moving *towards* the measured position (e.g. a stop/hold snapping back)
+        # is not a stall: require the commanded travel to also increase the error
+        away = np.abs(q_cmd - q) > np.abs(ca - qa)
+        bad = (travel > np.radians(self.cfg.stall_command_deg)) & away & ~moved
+        if np.any(bad):
+            j = int(np.argmax(np.where(bad, travel, 0)))
+            self.fault(f"anomaly: joint {j} stalled (command moved {np.degrees(travel[j]):.1f} deg, "
+                       f"joint < {self.cfg.stall_motion_deg} deg)")
 
     # --------------------------------------------------------- plans & cmds
     def authorize_plan(self, q_path: np.ndarray, source: CommandSource, intent: Intent | None,

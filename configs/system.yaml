@@ -31,7 +31,9 @@ quality:
   min_score: 0.6             # windows below this score are never decoded
 
 decoder:
-  pipeline: tangent_space_lr # csp_lda | csp_svm | fbcsp_lda | mdm | tangent_space_lr
+  # csp_lda | csp_svm | fbcsp_lda | mdm | tangent_space_lr | rc_mdm | rc_tangent_space_lr
+  # rc_* = identical to the base pipeline unless session adaptation (exoarm run --adapt) is used.
+  pipeline: rc_tangent_space_lr
   confidence_threshold: 0.70
   margin_threshold: 0.15     # p(top1) - p(top2)
   ood_zscore_max: 3.0        # Riemannian distance z-score above this => REJECT
