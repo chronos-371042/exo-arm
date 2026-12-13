@@ -12,6 +12,8 @@
 >   ソフトウェア停止はその代替ではない ([SAFETY.md](SAFETY.md))。
 > * 人体に装着した状態での実機駆動、人体への電気刺激は対象外 (実装していない)。
 > * 実機ドライバ / ファームウェア / 実通信は **未検証** ([HARDWARE.md](HARDWARE.md))。
+>
+> 現状の要点は [STATUS.md](STATUS.md) にまとめている。
 
 ## 動作環境
 
@@ -120,6 +122,7 @@ docs/      DATASETS.md
 
 ## ドキュメント
 
+* [STATUS.md](STATUS.md) — 現状のまとめ (結果の要点、直した問題、未検証事項、最初に試す手順)
 * [ARCHITECTURE.md](ARCHITECTURE.md) — 構成、データフロー、各モジュールの設計判断
 * [SAFETY.md](SAFETY.md) — 安全設計、状態遷移、停止経路、検証結果、限界
 * [HARDWARE.md](HARDWARE.md) — 機器、ワイヤプロトコル仕様、検証状態、ファームウェア要件
